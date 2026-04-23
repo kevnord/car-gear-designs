@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pontiac Gear — 10 Design Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#0a0b10;
+    --bg-2:#13151c;
+    --ink:#f2efe8;
+    --mute:#9aa0b0;
+    --accent:#ff8a00;
+    --line:#272a35;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0; background:var(--bg); color:var(--ink)}
+  body{ font-family:"Archivo", sans-serif; font-size:15px; line-height:1.5 }
+  .wrap{ max-width:1400px; margin:0 auto; padding:0 32px }
+  header{
+    padding:60px 0 30px; border-bottom:1px solid var(--line);
+    display:flex; align-items:flex-end; justify-content:space-between; gap:40px; flex-wrap:wrap;
+  }
+  header .mono{
+    font-family:"JetBrains Mono", monospace; font-size:12px; letter-spacing:.3em;
+    color:var(--mute); text-transform:uppercase; margin-bottom:14px;
+  }
+  header h1{
+    margin:0; font-family:"Archivo Black", sans-serif; font-size: clamp(42px, 5vw, 72px);
+    line-height:.95; letter-spacing:-.02em;
+  }
+  header h1 em{ font-style:normal; color:var(--accent) }
+  header p{ max-width:58ch; color:var(--mute); font-size:16px; margin:14px 0 0 }
+  header .legend{
+    font-family:"JetBrains Mono", monospace; font-size:12px; letter-spacing:.2em;
+    color:var(--mute); text-transform:uppercase; text-align:right; min-width:200px;
+  }
+  header .legend b{ color:var(--accent); font-family:"Archivo Black",sans-serif; font-size:26px; display:block; letter-spacing:0 }
+
+  .grid{
+    margin:40px 0 80px; display:grid; gap:24px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .card{
+    background:var(--bg-2); border:1px solid var(--line); border-radius:14px;
+    overflow:hidden; text-decoration:none; color:inherit;
+    display:flex; flex-direction:column;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{ transform:translateY(-4px); border-color:var(--accent); box-shadow: 0 20px 60px rgba(0,0,0,.45) }
+  .card .preview{
+    aspect-ratio: 16/10; width:100%; background:#000;
+    border-bottom:1px solid var(--line); position:relative; overflow:hidden;
+  }
+  .card .preview iframe{
+    width:1600px; height:1000px; border:0; transform: scale(.38); transform-origin: top left;
+    pointer-events:none;
+  }
+  .card .preview .gradient{
+    position:absolute; inset:0;
+    background: linear-gradient(180deg, transparent 0%, transparent 55%, rgba(10,11,16,.3) 100%);
+    pointer-events:none;
+  }
+  .card .body{ padding:22px 24px 24px; display:flex; flex-direction:column; gap:6px; flex:1 }
+  .card .num{
+    font-family:"JetBrains Mono", monospace; font-size:12px; letter-spacing:.3em; color:var(--accent);
+    text-transform:uppercase;
+  }
+  .card h2{
+    margin:0; font-family:"Archivo Black", sans-serif; font-size:26px; letter-spacing:-.01em; line-height:1.05;
+  }
+  .card .tag{
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.18em; color:var(--mute);
+    text-transform:uppercase;
+  }
+  .card p{ margin:4px 0 0; color:var(--ink); opacity:.85; font-size:14px; line-height:1.55 }
+  .card .palette{ display:flex; gap:4px; margin-top:10px }
+  .card .sw{ width:18px; height:18px; border-radius:4px; border:1px solid rgba(255,255,255,.1) }
+  .card .foot{
+    margin-top:auto; display:flex; justify-content:space-between; align-items:center;
+    padding-top:12px; border-top:1px dashed var(--line);
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.12em; color:var(--mute);
+  }
+  .card .foot .open{ color:var(--accent); text-transform:uppercase; letter-spacing:.2em }
+
+  footer{
+    padding:30px 0 60px; border-top:1px solid var(--line);
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.18em;
+    color:var(--mute); text-transform:uppercase;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  }
+
+  @media (max-width: 960px){
+    .grid{ grid-template-columns:1fr }
+    .card .preview iframe{ transform:scale(.3) }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="mono">PONTIAC<span style="color:var(--accent)">·</span>GEAR · Design Exploration</div>
+      <h1>Ten directions, <em>one nameplate.</em></h1>
+      <p>Ten distinct design directions for pontiacgear.com — each rooted in a specific slice of Pontiac's history (1926–2010) instead of the generic e-commerce template. Click any card to open the full-screen mockup.</p>
+    </div>
+    <div class="legend">
+      <b>10</b>
+      Directions<br>
+      Apr · 2026
+    </div>
+  </header>
+
+  <section class="grid">
+
+    <a class="card" href="01-screaming-chicken.html" target="_blank">
+      <div class="preview" style="background:#07080a"><iframe src="01-screaming-chicken.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 01</div>
+        <h2>Screaming Chicken</h2>
+        <div class="tag">// firebird hood decal · black + firebird gold · dark</div>
+        <p>Dark midnight canvas with the Firebird/Trans Am hood decal as the hero motif. Gradient fire gold headlines, deep red accents, glow effects. Leans all-in on the most iconic piece of '70s Pontiac visual DNA.</p>
+        <div class="palette"><span class="sw" style="background:#07080a"></span><span class="sw" style="background:#ffd84d"></span><span class="sw" style="background:#ff8a00"></span><span class="sw" style="background:#b82d0c"></span></div>
+        <div class="foot"><span>Unbounded · Teko · JetBrains Mono</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="02-muscle-magazine.html" target="_blank">
+      <div class="preview" style="background:#f2eada"><iframe src="02-muscle-magazine.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 02</div>
+        <h2>Muscle Car Magazine</h2>
+        <div class="tag">// '69 Hot Rod editorial · dateline · cover story</div>
+        <p>The whole site reads like a '69 Hot Rod cover and feature spread. Dateline bar, barcode, issue-number masthead, cover photography, pull quotes. Products as "catalog plates" from this issue.</p>
+        <div class="palette"><span class="sw" style="background:#f2eada"></span><span class="sw" style="background:#0c0c0c"></span><span class="sw" style="background:#d00a1c"></span><span class="sw" style="background:#173f80"></span></div>
+        <div class="foot"><span>Druk Wide · DM Serif · Anton</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="03-we-build-excitement.html" target="_blank">
+      <div class="preview" style="background:#0a0b1a"><iframe src="03-we-build-excitement.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 03</div>
+        <h2>We Build Excitement</h2>
+        <div class="tag">// '80s dealership synthwave · neon · chrome</div>
+        <p>The 1987 Pontiac dealership window, translated to the web. Neon pink + cyan + yellow palette, chrome wordmarks, a VHS cassette hero frame, synth grid floor. Plays the Miami Vice era for everything it's worth.</p>
+        <div class="palette"><span class="sw" style="background:#0a0b1a"></span><span class="sw" style="background:#00e5ff"></span><span class="sw" style="background:#ff3ea5"></span><span class="sw" style="background:#fff200"></span></div>
+        <div class="foot"><span>Tourney · Orbitron · Michroma</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="04-race-day-livery.html" target="_blank">
+      <div class="preview" style="background:#f5f3ee"><iframe src="04-race-day-livery.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 04</div>
+        <h2>Race Day Livery</h2>
+        <div class="tag">// NASCAR #43 Petty Blue · checker flag · pit board</div>
+        <p>The pit lane, not the showroom. Petty-blue livery hero, checker strips on every card, numbered door badges on products, a leaderboard "pit board" with drivers and lap times. The SCCA/NASCAR slice of the Pontiac story.</p>
+        <div class="palette"><span class="sw" style="background:#f5f3ee"></span><span class="sw" style="background:#1260b8"></span><span class="sw" style="background:#c8102e"></span><span class="sw" style="background:#ffc72c"></span></div>
+        <div class="foot"><span>Racing Sans One · Bebas Neue · Barlow</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="05-arrowhead-heritage.html" target="_blank">
+      <div class="preview" style="background:#eee9dc"><iframe src="05-arrowhead-heritage.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 05</div>
+        <h2>Arrowhead Heritage</h2>
+        <div class="tag">// art deco · silver streak · 1926 heraldic minimalism</div>
+        <p>The whole 1926–2010 span as a single heritage house. Poiret One + Prata italics, silver-streak gradient band, an 84-year timeline, the arrowhead as centerpiece. For the Grand Prix owner who'd rather wear understated than loud.</p>
+        <div class="palette"><span class="sw" style="background:#eee9dc"></span><span class="sw" style="background:#131212"></span><span class="sw" style="background:#8c1a1f"></span><span class="sw" style="background:#a98942"></span></div>
+        <div class="foot"><span>Poiret One · Prata · Cormorant · Jost</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="06-bandits-run.html" target="_blank">
+      <div class="preview" style="background:#0b0b0b"><iframe src="06-bandits-run.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 06</div>
+        <h2>Bandit's Run</h2>
+        <div class="tag">// '77 TA road movie · CB radio · highway · Bandit</div>
+        <p>Smokey and the Bandit as site brief. Highway-at-night hero with a screaming-chicken TA in the headlights, a CB console, mile markers as stats, a CB glossary poster, handwritten Caveat quotes. Black-and-gold all the way down.</p>
+        <div class="palette"><span class="sw" style="background:#0b0b0b"></span><span class="sw" style="background:#e9b128"></span><span class="sw" style="background:#fff087"></span><span class="sw" style="background:#b01515"></span></div>
+        <div class="foot"><span>Black Ops One · Oswald · Caveat · IBM Plex Mono</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="07-jet-age-wide-track.html" target="_blank">
+      <div class="preview" style="background:#fbf0d6"><iframe src="07-jet-age-wide-track.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 07</div>
+        <h2>Wide Track Jet Age</h2>
+        <div class="tag">// 1959 atomic-age postcard · starbursts · turquoise</div>
+        <p>The 1959 Wide Track launch treated as a reopened Detroit ad agency. Postcard hero with a two-tone Catalina, atomic starbursts, Mr Dafoe script, turquoise/coral/cream palette. Jet-age optimism instead of '80s neon.</p>
+        <div class="palette"><span class="sw" style="background:#fbf0d6"></span><span class="sw" style="background:#e6704c"></span><span class="sw" style="background:#1aa39a"></span><span class="sw" style="background:#ffce4a"></span></div>
+        <div class="foot"><span>Limelight · Mr Dafoe · Libre Bodoni · Kanit</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="08-museum-gallery.html" target="_blank">
+      <div class="preview" style="background:#e8e3d8"><iframe src="08-museum-gallery.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 08</div>
+        <h2>Museum Gallery</h2>
+        <div class="tag">// automotive exhibition · wayfinding · placards · curatorial</div>
+        <p>Petersen-style automotive museum. Taupe gallery walls, hanging artwork with wire and placards, exhibit numbering, four rooms by era, docent commissions. Products shown as "works on loan" with catalog numbers. Quietly serious.</p>
+        <div class="palette"><span class="sw" style="background:#e8e3d8"></span><span class="sw" style="background:#14130f"></span><span class="sw" style="background:#8a2622"></span><span class="sw" style="background:#b7b0a0"></span></div>
+        <div class="foot"><span>Bodoni Moda · Work Sans · JetBrains Mono</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="09-dyno-sheet.html" target="_blank">
+      <div class="preview" style="background:#ebe8e0"><iframe src="09-dyno-sheet.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 09</div>
+        <h2>Dyno Sheet</h2>
+        <div class="tag">// Motor Trend instrumentation · power curves · data cards</div>
+        <p>Grid-paper site treating each SKU as a measured run. Power/torque curves in the hero, skid-pad traces, 0–60 gauges, spec tables on every product card, submission-volume bar chart. Engineering-first and data-dense.</p>
+        <div class="palette"><span class="sw" style="background:#ebe8e0"></span><span class="sw" style="background:#0e1012"></span><span class="sw" style="background:#d4321c"></span><span class="sw" style="background:#0b6fbd"></span></div>
+        <div class="foot"><span>Space Grotesk · JetBrains Mono · Anton</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="10-kitt.html" target="_blank">
+      <div class="preview" style="background:#020304"><iframe src="10-kitt.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 10</div>
+        <h2>KITT Scanner</h2>
+        <div class="tag">// '82 T/A · red scanner lamp · HUD · voice module</div>
+        <p>The Knight Rider cockpit as homepage. Animated red scanner bar at the top, HUD dashboard with gauges and voice-module readouts ("Good evening, Michael."), CRT scanlines, amber VT323 terminal type. A pure '82 F-body tribute — as a fan/parody.</p>
+        <div class="palette"><span class="sw" style="background:#020304"></span><span class="sw" style="background:#ff1b1b"></span><span class="sw" style="background:#ffb037"></span><span class="sw" style="background:#6de4e3"></span></div>
+        <div class="foot"><span>Orbitron · VT323 · Share Tech Mono</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+  </section>
+
+  <footer>
+    <span>// pontiacgear.com · design study · ten directions</span>
+    <span>// open any card to view full-screen</span>
+  </footer>
+
+</div>
+</body>
+</html>

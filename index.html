@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Car Gear — Design Studies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#0a0b10;
+    --bg-2:#13151c;
+    --panel:#1a1d27;
+    --ink:#f2efe8;
+    --mute:#9aa0b0;
+    --line:#272a35;
+    --accent-c10:#ff5a1f;
+    --accent-pontiac:#ff8a00;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0; background:var(--bg); color:var(--ink)}
+  body{
+    font-family:"Archivo",sans-serif;
+    font-size:16px; line-height:1.6;
+    background-image:
+      radial-gradient(ellipse at 18% 10%, rgba(255,90,31,.12), transparent 55%),
+      radial-gradient(ellipse at 82% 90%, rgba(255,138,0,.1), transparent 55%);
+    min-height:100vh;
+  }
+  .wrap{ max-width:1280px; margin:0 auto; padding:0 32px; position:relative; z-index:2 }
+
+  header{
+    padding:80px 0 30px;
+    display:grid; grid-template-columns: 1fr auto; gap:40px; align-items:flex-end;
+    border-bottom:1px solid var(--line);
+  }
+  header .mono{
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.3em;
+    color:var(--mute); text-transform:uppercase; margin-bottom:20px;
+  }
+  header .mono em{ color:var(--accent-c10); font-style:normal }
+  header h1{
+    margin:0;
+    font-family:"Archivo Black",sans-serif;
+    font-size: clamp(48px, 7vw, 96px); line-height:.92; letter-spacing:-.03em;
+  }
+  header h1 em{ font-style:normal; background: linear-gradient(90deg, var(--accent-c10), var(--accent-pontiac)); -webkit-background-clip:text; background-clip:text; color:transparent }
+  header p.lede{ max-width:56ch; color:var(--ink); opacity:.88; font-size:17px; margin:18px 0 0 }
+  header .meta{
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.26em; color:var(--mute); text-transform:uppercase;
+    text-align:right; min-width:200px;
+  }
+  header .meta b{ font-family:"Archivo Black",sans-serif; font-size:44px; color:var(--accent-c10); display:block; letter-spacing:-.02em; line-height:1 }
+
+  .about{
+    padding:40px 0;
+    display:grid; grid-template-columns: repeat(3, 1fr); gap:24px;
+    border-bottom:1px solid var(--line);
+  }
+  .about .cell{
+    padding:22px 24px;
+    background:var(--bg-2); border:1px solid var(--line);
+    border-radius:12px;
+  }
+  .about .num{
+    font-family:"Archivo Black",sans-serif; font-size:32px; color:var(--accent-c10); letter-spacing:-.02em; line-height:1;
+  }
+  .about h4{ margin:8px 0 6px; font-family:"Archivo Black",sans-serif; font-size:17px; letter-spacing:-.01em }
+  .about p{ margin:0; color:var(--mute); font-size:14px; line-height:1.55 }
+
+  .sets{
+    padding:50px 0 80px;
+    display:grid; grid-template-columns:repeat(2, 1fr); gap:28px;
+  }
+  .set{
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    text-decoration:none; color:inherit;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .25s ease;
+    position:relative;
+  }
+  .set:hover{
+    transform:translateY(-4px);
+    border-color:var(--accent-c10);
+    box-shadow: 0 24px 60px rgba(0,0,0,.5);
+  }
+  .set.pontiac:hover{ border-color:var(--accent-pontiac); box-shadow: 0 24px 60px rgba(0,0,0,.5) }
+  .set .cover{
+    aspect-ratio: 16/10;
+    background:#000; position:relative; overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .set .cover iframe{
+    width:1600px; height:1000px; border:0;
+    transform: scale(.39); transform-origin: top left;
+    pointer-events:none;
+  }
+  .set .cover .gradient{
+    position:absolute; inset:0;
+    background: linear-gradient(180deg, transparent 0%, transparent 55%, rgba(10,11,16,.35) 100%);
+    pointer-events:none;
+  }
+  .set .body{
+    padding:26px 28px 28px;
+    display:flex; flex-direction:column; gap:10px; flex:1;
+  }
+  .set .kicker{
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--accent-c10);
+  }
+  .set.pontiac .kicker{ color:var(--accent-pontiac) }
+  .set h2{
+    margin:0; font-family:"Archivo Black",sans-serif; font-size:36px; letter-spacing:-.02em; line-height:1;
+  }
+  .set p{ margin:4px 0 0; color:var(--ink); opacity:.85; font-size:15px; line-height:1.55 }
+  .set .list{
+    margin:14px 0 0; padding:0; list-style:none;
+    display:grid; grid-template-columns:1fr 1fr; gap:4px 18px;
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.06em; color:var(--mute);
+  }
+  .set .list li{ padding:3px 0 }
+  .set .list li b{ color:var(--ink); font-weight:500; margin-right:6px }
+  .set .foot{
+    margin-top:auto; padding-top:18px; border-top:1px dashed var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.18em; color:var(--mute);
+  }
+  .set .foot .enter{
+    padding:10px 16px;
+    background:var(--accent-c10); color:#0a0b10;
+    border-radius:999px;
+    text-transform:uppercase; font-family:"Archivo Black",sans-serif; font-size:13px; letter-spacing:.12em;
+  }
+  .set.pontiac .foot .enter{ background:var(--accent-pontiac) }
+
+  footer{
+    padding:36px 0 60px; border-top:1px solid var(--line);
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.2em; color:var(--mute); text-transform:uppercase;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  }
+  footer a{ color:var(--mute); text-decoration:none }
+  footer a:hover{ color:var(--accent-c10) }
+
+  @media (max-width: 900px){
+    header{ grid-template-columns:1fr }
+    header .meta{ text-align:left }
+    .about{ grid-template-columns:1fr }
+    .sets{ grid-template-columns:1fr }
+    .set .cover iframe{ transform: scale(.32) }
+    .set .list{ grid-template-columns:1fr }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="mono">Design studies <em>·</em> apparel e-commerce <em>·</em> classic American cars</div>
+      <h1>Twenty ways to <em>dress a nameplate.</em></h1>
+      <p class="lede">Two e-commerce sites, ten distinct design directions each. C10Gear — apparel for the Chevy C10 pickup (1967–1987). PontiacGear — apparel for the Pontiac nameplate (1926–2010). Every direction is a full working homepage with hero, product grid, and footer. Nothing generic.</p>
+    </div>
+    <div class="meta"><b>20</b>directions<br>2 sites · april 2026</div>
+  </header>
+
+  <section class="about">
+    <div class="cell">
+      <div class="num">01</div>
+      <h4>Working HTML</h4>
+      <p>Each direction is a full self-contained HTML mockup — real layout, real copy, hand-coded SVG illustrations, no frameworks.</p>
+    </div>
+    <div class="cell">
+      <div class="num">02</div>
+      <h4>Rooted in the subject</h4>
+      <p>Every option pulls from a specific slice of the car's history — not a generic template with a logo swap.</p>
+    </div>
+    <div class="cell">
+      <div class="num">03</div>
+      <h4>Distinct, not variations</h4>
+      <p>The 20 directions cover blueprints, brutalism, neon, brochures, diners, editorial, zines, museums, liveries, HUDs — genuinely different worlds.</p>
+    </div>
+  </section>
+
+  <section class="sets">
+
+    <a class="set" href="c10gear/index.html">
+      <div class="cover">
+        <iframe src="c10gear/index.html" loading="lazy"></iframe>
+        <div class="gradient"></div>
+      </div>
+      <div class="body">
+        <div class="kicker">// Set 01 · C10 Gear</div>
+        <h2>C10 Gear</h2>
+        <p>Apparel and prints for the 1967–1987 Chevy C10 pickup — squarebody, stepside, longbed. Ten design directions.</p>
+        <ul class="list">
+          <li><b>01</b> Shop Manual</li>
+          <li><b>02</b> Patina &amp; Chrome</li>
+          <li><b>03</b> Neon Garage</li>
+          <li><b>04</b> Squarebody Brutalist</li>
+          <li><b>05</b> '75 Dealership Brochure</li>
+          <li><b>06</b> Drive-In Diner</li>
+          <li><b>07</b> High Desert</li>
+          <li><b>08</b> Motorsport Modern</li>
+          <li><b>09</b> Garage Zine</li>
+          <li><b>10</b> Woodcut Heritage</li>
+        </ul>
+        <div class="foot">
+          <span>// 10 directions</span>
+          <span class="enter">Enter C10 Gear →</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="set pontiac" href="pontiacgear/index.html">
+      <div class="cover">
+        <iframe src="pontiacgear/index.html" loading="lazy"></iframe>
+        <div class="gradient"></div>
+      </div>
+      <div class="body">
+        <div class="kicker">// Set 02 · Pontiac Gear</div>
+        <h2>Pontiac Gear</h2>
+        <p>Apparel and prints for the full Pontiac nameplate (1926–2010) — GTO, Firebird, Trans Am, Judge, and the rest. Ten design directions.</p>
+        <ul class="list">
+          <li><b>01</b> Screaming Chicken</li>
+          <li><b>02</b> Muscle Car Magazine</li>
+          <li><b>03</b> We Build Excitement</li>
+          <li><b>04</b> Race Day Livery</li>
+          <li><b>05</b> Arrowhead Heritage</li>
+          <li><b>06</b> Bandit's Run</li>
+          <li><b>07</b> Wide Track Jet Age</li>
+          <li><b>08</b> Museum Gallery</li>
+          <li><b>09</b> Dyno Sheet</li>
+          <li><b>10</b> KITT Scanner</li>
+        </ul>
+        <div class="foot">
+          <span>// 10 directions</span>
+          <span class="enter">Enter Pontiac Gear →</span>
+        </div>
+      </div>
+    </a>
+
+  </section>
+
+  <footer>
+    <span>// Design study · april 2026</span>
+    <span>// Not affiliated with General Motors</span>
+    <span>// <a href="https://github.com/kevnord">github.com/kevnord</a></span>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pontiac Gear — KITT Scanner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --hull:#020304;
+    --hull-2:#080b10;
+    --panel:#0d1117;
+    --edge:#1f2a33;
+    --ink:#e8f3ff;
+    --mute:#7c93a6;
+    --scan:#ff1b1b;
+    --scan-glow:#ff4a4a;
+    --amber:#ffb037;
+    --teal:#6de4e3;
+    --dim:#2a3643;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0; background:var(--hull); color:var(--ink)}
+  body{
+    font-family:"Share Tech Mono", ui-monospace, monospace;
+    font-size:14px; line-height:1.55;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,27,27,.12), transparent 50%),
+      radial-gradient(ellipse at 50% 100%, rgba(109,228,227,.05), transparent 55%),
+      var(--hull);
+    overflow-x:hidden;
+  }
+  /* CRT curvature + scanlines */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:200;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 1px, transparent 1px 3px);
+    mix-blend-mode:overlay;
+  }
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:201; opacity:.2;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.9  0 0 0 0 0.95  0 0 0 0 1  0 0 0 0.35 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .wrap{ max-width:1360px; margin:0 auto; padding:0 28px; position:relative; z-index:2 }
+
+  /* Status bar */
+  .status{
+    padding:10px 0;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:"Share Tech Mono",monospace; font-size:11px; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--teal);
+    border-bottom:1px solid var(--edge);
+  }
+  .status .online{ color:var(--scan) }
+  .status .online::before{
+    content:""; display:inline-block; width:8px; height:8px; background:var(--scan); border-radius:50%;
+    margin-right:8px; box-shadow:0 0 8px var(--scan); animation: blink 1.2s infinite;
+  }
+  @keyframes blink{ 50%{ opacity:.3 } }
+
+  /* Scanner bar (the iconic red eye) */
+  .scanner{
+    position:relative;
+    height:34px; margin:14px 0 18px;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(255,27,27,.25), transparent 70%),
+      #050607;
+    border:1px solid var(--scan-glow);
+    box-shadow: 0 0 16px rgba(255,27,27,.3), inset 0 0 10px rgba(255,27,27,.3);
+    overflow:hidden;
+    display:flex;
+    padding:0 6px;
+  }
+  .scanner .cell{
+    flex:1; margin:6px 2px;
+    background: linear-gradient(180deg, rgba(255,27,27,.15), rgba(255,27,27,.05));
+    border:1px solid rgba(255,27,27,.3);
+  }
+  .scanner .blip{
+    position:absolute; top:2px; bottom:2px; width:22%;
+    background:
+      linear-gradient(90deg, transparent 0%, rgba(255,27,27,.9) 50%, transparent 100%);
+    filter: blur(1px);
+    animation: sweep 2.8s linear infinite;
+  }
+  @keyframes sweep{
+    0%{ left:-22% }
+    50%{ left:100% }
+    100%{ left:-22% }
+  }
+
+  /* Header */
+  header.site{
+    display:grid; grid-template-columns: auto 1fr auto; align-items:center; gap:28px;
+    padding:6px 0 22px; border-bottom:1px solid var(--edge);
+  }
+  .brand{ display:flex; align-items:center; gap:14px }
+  .brand .chip{
+    font-family:"Orbitron",sans-serif; font-weight:900; font-size:14px; letter-spacing:.1em;
+    padding:8px 12px; border:1px solid var(--scan); color:var(--scan);
+    background:rgba(255,27,27,.05);
+    box-shadow: 0 0 12px rgba(255,27,27,.35), inset 0 0 6px rgba(255,27,27,.15);
+  }
+  .brand h1{
+    margin:0;
+    font-family:"Orbitron",sans-serif; font-weight:900;
+    font-size:26px; letter-spacing:.06em; line-height:.95; text-transform:uppercase;
+    color:var(--ink);
+  }
+  .brand h1 em{ font-style:normal; color:var(--scan) }
+  .brand h1 small{
+    display:block; font-family:"Share Tech Mono",monospace; font-size:10px; letter-spacing:.3em;
+    color:var(--teal); margin-top:4px; font-weight:400; text-transform:uppercase;
+  }
+  nav.main{ display:flex; gap:4px; justify-content:center }
+  nav.main a{
+    padding:8px 14px; color:var(--ink); text-decoration:none;
+    font-family:"Share Tech Mono",monospace; font-size:11px; letter-spacing:.24em; text-transform:uppercase;
+    border:1px solid var(--edge);
+    background: rgba(13,17,23,.6);
+    transition: all .18s ease;
+  }
+  nav.main a:hover{ border-color:var(--teal); color:var(--teal); box-shadow: 0 0 8px rgba(109,228,227,.3) }
+  .utility{ display:flex; gap:8px; align-items:center; font-family:"Share Tech Mono",monospace; font-size:11px; letter-spacing:.22em; text-transform:uppercase }
+  .utility a{ color:var(--ink); text-decoration:none; padding:8px 10px; border:1px solid var(--edge) }
+  .utility .cart{ border-color:var(--scan); color:var(--scan); box-shadow: 0 0 10px rgba(255,27,27,.3) }
+
+  /* Hero — HUD cockpit */
+  .hero{
+    display:grid; grid-template-columns: 1fr 1.15fr; gap:30px;
+    padding:34px 0 30px;
+  }
+  .hero .copy{
+    padding:16px 0;
+  }
+  .eye{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:6px 12px;
+    font-family:"Share Tech Mono",monospace; font-size:11px; letter-spacing:.35em;
+    color:var(--teal); text-transform:uppercase;
+    border:1px solid var(--teal); background: rgba(109,228,227,.06);
+    margin-bottom:20px;
+  }
+  .eye::before{ content:"▶" }
+  .hero h2{
+    margin:0 0 10px;
+    font-family:"Orbitron",sans-serif; font-weight:900;
+    font-size: clamp(54px, 8vw, 112px); line-height:.88;
+    letter-spacing:-.01em; text-transform:uppercase;
+  }
+  .hero h2 .red{
+    color:var(--scan);
+    text-shadow: 0 0 10px var(--scan-glow), 0 0 26px rgba(255,27,27,.6);
+  }
+  .hero h2 .out{ color:transparent; -webkit-text-stroke:2px var(--ink) }
+  .voice{
+    font-family:"VT323", monospace; font-size:28px; color:var(--amber);
+    line-height:1.2;
+    text-shadow: 0 0 8px rgba(255,176,55,.5);
+    margin:8px 0 18px;
+    opacity:.92;
+  }
+  .voice::before{ content:"&gt; "; opacity:.7 }
+  .hero p.lede{
+    font-family:"Share Tech Mono",monospace; font-size:15px; line-height:1.6; max-width:52ch; margin:0 0 22px;
+    color:var(--ink); opacity:.9;
+  }
+  .btn-row{ display:flex; gap:12px; flex-wrap:wrap; padding-top:18px; border-top:1px solid var(--edge) }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 22px;
+    font-family:"Orbitron",sans-serif; font-weight:700; font-size:12px; letter-spacing:.32em; text-transform:uppercase;
+    text-decoration:none; color:var(--ink);
+    background: linear-gradient(180deg, rgba(255,27,27,.18), rgba(255,27,27,.05));
+    border:1px solid var(--scan);
+    box-shadow: 0 0 14px rgba(255,27,27,.25), inset 0 0 6px rgba(255,27,27,.15);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn::after{ content:"▸" }
+  .btn:hover{ transform:translateY(-2px); box-shadow: 0 6px 20px rgba(255,27,27,.4), inset 0 0 10px rgba(255,27,27,.3) }
+  .btn.alt{
+    border-color:var(--teal); color:var(--teal);
+    background: linear-gradient(180deg, rgba(109,228,227,.12), rgba(109,228,227,.03));
+    box-shadow: 0 0 12px rgba(109,228,227,.2), inset 0 0 6px rgba(109,228,227,.1);
+  }
+  .btn.alt:hover{ box-shadow: 0 6px 20px rgba(109,228,227,.35), inset 0 0 10px rgba(109,228,227,.2) }
+
+  /* Dashboard */
+  .dash{
+    background:
+      radial-gradient(ellipse at 50% 100%, rgba(255,27,27,.1), transparent 55%),
+      linear-gradient(180deg, #0a0e14 0%, #06080b 100%);
+    border:1px solid var(--edge);
+    padding:20px;
+    position:relative;
+    box-shadow: 0 0 36px rgba(255,27,27,.1), inset 0 0 40px rgba(109,228,227,.03);
+    min-height:580px;
+    display:grid; grid-template-rows: auto 1fr auto auto;
+    gap:14px;
+  }
+  .dash .top{
+    display:flex; justify-content:space-between;
+    font-family:"Share Tech Mono",monospace; font-size:11px; letter-spacing:.26em; text-transform:uppercase;
+    color:var(--mute);
+  }
+  .dash .top span:nth-child(2){ color:var(--teal) }
+  .crt{
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(255,27,27,.1), transparent 65%),
+      linear-gradient(180deg, #0b1119 0%, #05080c 100%);
+    border:1px solid var(--scan);
+    box-shadow: inset 0 0 24px rgba(255,27,27,.22), 0 0 18px rgba(255,27,27,.18);
+    position:relative;
+    aspect-ratio: 16/10;
+    overflow:hidden;
+  }
+  .crt::before{
+    content:""; position:absolute; inset:0;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 3px);
+  }
+  .crt svg{ position:absolute; inset:0; width:100%; height:100%; display:block }
+  .crt .overlay{
+    position:absolute; inset:0; pointer-events:none;
+    display:flex; flex-direction:column; justify-content:space-between; padding:14px;
+    font-family:"Share Tech Mono",monospace; font-size:10px; letter-spacing:.25em; color:var(--teal);
+  }
+  .crt .overlay .top{ display:flex; justify-content:space-between }
+  .crt .overlay .bot{ display:flex; justify-content:space-between }
+  .crt .overlay .bot span:last-child{ color:var(--scan) }
+  .gauges{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:10px;
+  }
+  .gauge{
+    background: #070a0f; border:1px solid var(--edge);
+    padding:10px 12px;
+    font-family:"Share Tech Mono",monospace;
+    position:relative; overflow:hidden;
+  }
+  .gauge .lbl{ font-size:10px; letter-spacing:.28em; color:var(--mute); text-transform:uppercase }
+  .gauge .val{
+    font-family:"VT323",monospace; font-size:34px; color:var(--amber); line-height:1;
+    text-shadow: 0 0 8px rgba(255,176,55,.5);
+  }
+  .gauge .val em{ font-style:normal; color:var(--teal); font-size:14px; margin-left:4px }
+  .gauge.red .val{ color:var(--scan); text-shadow: 0 0 10px var(--scan-glow) }
+  .gauge .bar-mini{
+    margin-top:6px; height:4px; background:var(--dim);
+    position:relative;
+  }
+  .gauge .bar-mini::after{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:72%;
+    background: linear-gradient(90deg, var(--teal), var(--scan));
+  }
+  .readout{
+    background:#050607; border:1px solid var(--scan); padding:10px 14px;
+    color:var(--amber);
+    font-family:"VT323",monospace; font-size:20px; letter-spacing:.05em;
+    text-shadow: 0 0 6px rgba(255,176,55,.5);
+  }
+
+  /* Transmission ticker */
+  .tx{
+    padding:14px 0; border-top:1px solid var(--edge); border-bottom:1px solid var(--edge);
+    display:flex; gap:0; overflow:hidden;
+    font-family:"Share Tech Mono",monospace; font-size:12px; letter-spacing:.3em; text-transform:uppercase;
+  }
+  .tx .run{ display:flex; gap:0; animation: marquee 30s linear infinite; white-space:nowrap }
+  .tx .run span{
+    padding:0 28px; color:var(--teal); border-right:1px solid var(--edge);
+  }
+  .tx .run span.red{ color:var(--scan) }
+  @keyframes marquee{ from{ transform:translateX(0) } to{ transform:translateX(-50%) } }
+
+  /* Section header */
+  .sec-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    padding:40px 0 16px; border-bottom:1px solid var(--edge);
+  }
+  .sec-head h3{
+    margin:0;
+    font-family:"Orbitron",sans-serif; font-weight:900;
+    font-size: clamp(42px, 5vw, 72px); letter-spacing:-.01em; line-height:1; text-transform:uppercase;
+  }
+  .sec-head h3 em{ font-style:normal; color:var(--scan); text-shadow: 0 0 10px var(--scan-glow) }
+  .sec-head .meta{ font-family:"Share Tech Mono",monospace; font-size:11px; letter-spacing:.3em; color:var(--mute); text-transform:uppercase }
+
+  /* Chips */
+  .chips{ display:flex; gap:8px; flex-wrap:wrap; padding:20px 0 }
+  .chips a{
+    padding:7px 14px; font-family:"Share Tech Mono",monospace; font-size:11px; letter-spacing:.24em; text-transform:uppercase;
+    color:var(--ink); text-decoration:none;
+    border:1px solid var(--edge); background: rgba(13,17,23,.5);
+  }
+  .chips a:hover{ border-color:var(--scan); color:var(--scan); box-shadow: 0 0 10px rgba(255,27,27,.3) }
+  .chips a.on{ background:var(--scan); color:#000; border-color:var(--scan); box-shadow: 0 0 12px rgba(255,27,27,.4) }
+
+  /* Product cards — scanner rows */
+  .cards{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;
+    padding-bottom:30px;
+  }
+  .card{
+    background: linear-gradient(180deg, #0c1118 0%, #060809 100%);
+    border:1px solid var(--edge);
+    position:relative;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{ transform:translateY(-4px); border-color:var(--scan); box-shadow: 0 10px 36px rgba(0,0,0,.6), 0 0 18px rgba(255,27,27,.3) }
+  .card .scanline{
+    position:absolute; top:0; left:0; right:0; height:3px;
+    background: linear-gradient(90deg, transparent, var(--scan), transparent);
+    box-shadow: 0 0 8px var(--scan-glow);
+  }
+  .card .img{
+    aspect-ratio: 1/1;
+    background:
+      radial-gradient(circle at 50% 100%, rgba(255,27,27,.15), transparent 55%),
+      #050709;
+    position:relative; overflow:hidden;
+    border-bottom:1px solid var(--edge);
+  }
+  .card .img svg{ position:absolute; inset:0; width:100%; height:100%; display:block }
+  .card .id-tag{
+    position:absolute; top:8px; left:8px; z-index:3;
+    padding:3px 8px;
+    background: rgba(255,27,27,.15); color:var(--scan);
+    border:1px solid var(--scan);
+    font-family:"Share Tech Mono",monospace; font-size:9px; letter-spacing:.22em; text-transform:uppercase;
+    box-shadow: 0 0 6px rgba(255,27,27,.3);
+  }
+  .card .info{ padding:14px 16px 16px }
+  .card h4{
+    margin:0 0 4px;
+    font-family:"Orbitron",sans-serif; font-weight:700; font-size:15px; letter-spacing:.02em; line-height:1.15;
+    text-transform:uppercase;
+  }
+  .card .sub{
+    font-family:"Share Tech Mono",monospace; font-size:10px; letter-spacing:.28em;
+    color:var(--teal); text-transform:uppercase; margin-bottom:8px;
+  }
+  .card .row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:8px; border-top:1px solid var(--edge);
+  }
+  .card .price{
+    font-family:"VT323",monospace; font-size:26px; color:var(--amber); letter-spacing:.02em;
+    text-shadow: 0 0 6px rgba(255,176,55,.5);
+  }
+  .card .sw{ display:flex; gap:3px }
+  .card .sw span{ width:11px; height:11px; border-radius:50%; border:1px solid var(--edge) }
+
+  /* Upgrade module */
+  .upgrade{
+    margin:50px 0 40px; padding:40px 36px;
+    background:
+      radial-gradient(ellipse at 90% 50%, rgba(255,27,27,.2), transparent 55%),
+      linear-gradient(135deg, #0c1018, #06090d);
+    border:1px solid var(--scan);
+    box-shadow: 0 0 30px rgba(255,27,27,.18), inset 0 0 24px rgba(109,228,227,.05);
+    display:grid; grid-template-columns: 1fr 1fr; gap:40px; align-items:center;
+    position:relative; overflow:hidden;
+  }
+  .upgrade::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:3px;
+    background: linear-gradient(90deg, transparent, var(--scan), transparent);
+  }
+  .upgrade h3{
+    font-family:"Orbitron",sans-serif; font-weight:900; font-size:50px; line-height:.95; margin:0 0 12px;
+    letter-spacing:-.01em; text-transform:uppercase;
+  }
+  .upgrade h3 em{ font-style:normal; color:var(--scan); text-shadow: 0 0 10px var(--scan-glow) }
+  .upgrade p{ font-family:"Share Tech Mono",monospace; font-size:15px; max-width:46ch; margin:0 0 16px; opacity:.9 }
+  .upgrade .voice{
+    font-family:"VT323",monospace; font-size:22px; color:var(--amber); margin-bottom:20px;
+    text-shadow: 0 0 6px rgba(255,176,55,.5);
+  }
+
+  /* Footer */
+  footer{
+    margin-top:40px; padding:40px 0 24px;
+    border-top:1px solid var(--edge);
+    background: linear-gradient(180deg, #080b10, #04050a);
+  }
+  footer .inner{
+    max-width:1360px; margin:0 auto; padding:0 28px;
+    display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap:40px;
+  }
+  footer h5{
+    font-family:"Orbitron",sans-serif; font-weight:700; font-size:12px; letter-spacing:.3em; color:var(--scan);
+    margin:0 0 12px; text-transform:uppercase;
+  }
+  footer a{ display:block; color:var(--ink); opacity:.8; text-decoration:none; padding:3px 0; font-size:13px }
+  footer a:hover{ color:var(--scan); opacity:1 }
+  footer .big{
+    font-family:"Orbitron",sans-serif; font-weight:900; font-size:34px; line-height:.95; letter-spacing:.04em;
+    text-transform:uppercase;
+  }
+  footer .big em{ color:var(--scan); font-style:normal; text-shadow: 0 0 10px var(--scan-glow) }
+  .bottom{
+    max-width:1360px; margin:26px auto 0; padding:14px 28px 0; border-top:1px solid var(--edge);
+    display:flex; justify-content:space-between;
+    font-family:"Share Tech Mono",monospace; font-size:11px; letter-spacing:.3em; color:var(--mute); text-transform:uppercase;
+  }
+
+  @media (max-width:1000px){
+    .hero{ grid-template-columns:1fr }
+    .cards{ grid-template-columns:repeat(2, 1fr) }
+    .upgrade{ grid-template-columns:1fr; padding:28px }
+    footer .inner{ grid-template-columns:1fr 1fr }
+    .gauges{ grid-template-columns:1fr 1fr }
+  }
+  @media (max-width:620px){
+    .cards{ grid-template-columns:1fr }
+    header.site{ grid-template-columns:1fr; gap:14px; text-align:center }
+    nav.main{ flex-wrap:wrap; justify-content:center }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="status">
+    <span class="online">UNIT ONLINE · READY</span>
+    <span>// FLAG ASSIGNMENT · APPAREL DISPATCH</span>
+    <span>06:42 PST · 2026-04-23</span>
+  </div>
+
+  <!-- SCANNER -->
+  <div class="scanner" aria-hidden="true">
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    <div class="blip"></div>
+  </div>
+
+  <header class="site">
+    <div class="brand">
+      <div class="chip">K·I·T·T</div>
+      <h1>Pontiac <em>/</em> Gear<small>KNIGHT INDUSTRIES · APPAREL DIVISION</small></h1>
+    </div>
+    <nav class="main">
+      <a href="#">Dispatch</a>
+      <a href="#">Apparel</a>
+      <a href="#">Firebird</a>
+      <a href="#">Trans Am</a>
+      <a href="#">By Year</a>
+    </nav>
+    <div class="utility">
+      <a href="#">Voice</a>
+      <a href="#">Scan</a>
+      <a href="#" class="cart">Cart · 0</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="copy">
+      <div class="eye">Primary protocol · standing by</div>
+      <h2>
+        Good <span class="red">evening,</span><br>
+        <span class="out">Michael.</span>
+      </h2>
+      <div class="voice">Scan complete. New apparel is available in your size.</div>
+      <p class="lede">Apparel, prints, and goods for the 1982 Trans Am, the Knight 2000, and the generation of F-body Pontiacs that grew up on surveillance cockpits and voice-activated dashboards. Built for folks who still quote the pilot episode.</p>
+      <div class="btn-row">
+        <a class="btn" href="#">Begin Pursuit</a>
+        <a class="btn alt" href="#">Run Diagnostic</a>
+      </div>
+    </div>
+
+    <div class="dash">
+      <div class="top">
+        <span>CONSOLE · KITT / 2026.01</span>
+        <span>VOICE MODE</span>
+        <span>ENCRYPTED · 10.7 GHz</span>
+      </div>
+
+      <div class="crt">
+        <svg viewBox="0 0 600 420" fill="none">
+          <!-- floor grid -->
+          <g stroke="rgba(109,228,227,.35)" stroke-width=".6">
+            <line x1="0" y1="230" x2="600" y2="230"/>
+            <line x1="0" y1="260" x2="600" y2="260"/>
+            <line x1="0" y1="300" x2="600" y2="300"/>
+            <line x1="0" y1="360" x2="600" y2="360"/>
+            <line x1="80" y1="220" x2="-200" y2="420"/>
+            <line x1="200" y1="220" x2="120" y2="420"/>
+            <line x1="300" y1="220" x2="300" y2="420"/>
+            <line x1="400" y1="220" x2="480" y2="420"/>
+            <line x1="520" y1="220" x2="800" y2="420"/>
+          </g>
+          <!-- car silhouette (T/A) -->
+          <g transform="translate(170,200)">
+            <ellipse cx="130" cy="60" rx="170" ry="7" fill="#000" opacity=".7"/>
+            <!-- body -->
+            <path d="M10,50 L10,28 Q14,10 38,6 L90,-8 Q160,-20 210,-14 L240,6 Q258,18 258,38 L258,50 Z" fill="#020304" stroke="#ff1b1b" stroke-width="1.5"/>
+            <!-- windshield -->
+            <path d="M40,28 L56,6 L200,6 L220,28 Z" fill="#0b1119" stroke="#6de4e3" stroke-width="1"/>
+            <!-- scanner bar on nose -->
+            <rect x="10" y="34" width="10" height="12" fill="#ff1b1b"/>
+            <rect x="-2" y="36" width="12" height="8" fill="#ff1b1b" opacity=".6"/>
+            <!-- side pinstripe -->
+            <rect x="14" y="40" width="242" height="2" fill="#ff1b1b"/>
+            <!-- wheels -->
+            <circle cx="60" cy="54" r="10" fill="#050709" stroke="#6de4e3"/>
+            <circle cx="60" cy="54" r="4" fill="#ff1b1b"/>
+            <circle cx="210" cy="54" r="10" fill="#050709" stroke="#6de4e3"/>
+            <circle cx="210" cy="54" r="4" fill="#ff1b1b"/>
+          </g>
+          <!-- HUD readout text -->
+          <g font-family="VT323" fill="#ffb037">
+            <text x="20" y="30" font-size="20">&gt; TRANS AM ACQUIRED</text>
+            <text x="20" y="54" font-size="16" fill="#6de4e3">&gt; MODEL: '82 TRANS AM · T-TOP · KITT</text>
+            <text x="20" y="74" font-size="16" fill="#6de4e3">&gt; STATUS: PURSUIT MODE · 90 MPH</text>
+            <text x="20" y="94" font-size="16" fill="#6de4e3">&gt; THREAT LEVEL: LOW</text>
+          </g>
+          <!-- crosshair -->
+          <g stroke="#ff1b1b" stroke-width="1" opacity=".8">
+            <circle cx="300" cy="230" r="30" fill="none"/>
+            <line x1="300" y1="195" x2="300" y2="265"/>
+            <line x1="265" y1="230" x2="335" y2="230"/>
+          </g>
+        </svg>
+        <div class="overlay">
+          <div class="top"><span>REC ●</span><span>HUD · v26.01</span></div>
+          <div class="bot"><span>LAT 34.05 N · LON 118.24 W</span><span>SPEED 92 · MPH</span></div>
+        </div>
+      </div>
+
+      <div class="gauges">
+        <div class="gauge"><div class="lbl">SPD · MPH</div><div class="val">092<em></em></div><div class="bar-mini"></div></div>
+        <div class="gauge red"><div class="lbl">THREAT</div><div class="val">LOW<em></em></div><div class="bar-mini"></div></div>
+        <div class="gauge"><div class="lbl">CHARGE</div><div class="val">84<em>%</em></div><div class="bar-mini"></div></div>
+        <div class="gauge"><div class="lbl">MODE</div><div class="val">PURSUIT</div><div class="bar-mini"></div></div>
+      </div>
+
+      <div class="readout">&gt; VOICE ONLINE · SAY COMMAND — or — TYPE / SCAN</div>
+    </div>
+  </section>
+
+  <!-- Transmission ticker -->
+  <div class="tx">
+    <div class="run">
+      <span class="red">● LIVE · KNIGHT 2000 INTERCEPT</span>
+      <span>FIREBIRD · TRANS AM · '82 · '83 · '84</span>
+      <span>T-TOPS · VOICE SYNTH · SCANNER LAMP</span>
+      <span class="red">● DISPATCH CH 19</span>
+      <span>PONTIAC GEAR · APPAREL DIVISION</span>
+      <span class="red">● LIVE · KNIGHT 2000 INTERCEPT</span>
+      <span>FIREBIRD · TRANS AM · '82 · '83 · '84</span>
+      <span>T-TOPS · VOICE SYNTH · SCANNER LAMP</span>
+      <span class="red">● DISPATCH CH 19</span>
+      <span>PONTIAC GEAR · APPAREL DIVISION</span>
+    </div>
+  </div>
+
+  <!-- Section -->
+  <div class="sec-head">
+    <h3>New <em>intercepts</em></h3>
+    <div class="meta">// SCAN · APRIL / RUN 01</div>
+  </div>
+
+  <div class="chips">
+    <a class="on" href="#">All</a>
+    <a href="#">'82 T/A</a>
+    <a href="#">Firebird F-Body</a>
+    <a href="#">T-Tops</a>
+    <a href="#">Scanner</a>
+    <a href="#">Voice Synth</a>
+  </div>
+
+  <!-- Products -->
+  <div class="cards">
+    <article class="card">
+      <div class="scanline"></div>
+      <span class="id-tag">KITT · 01</span>
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <rect width="400" height="400" fill="#050709"/>
+          <!-- scanner wordmark -->
+          <rect x="30" y="150" width="340" height="60" fill="#0b1119" stroke="#ff1b1b"/>
+          <rect x="30" y="150" width="340" height="60" fill="url(#redglow)" opacity=".5"/>
+          <defs>
+            <linearGradient id="redglow" x1="0" x2="1">
+              <stop offset="0%" stop-color="#050709"/>
+              <stop offset="50%" stop-color="#ff1b1b"/>
+              <stop offset="100%" stop-color="#050709"/>
+            </linearGradient>
+          </defs>
+          <text x="200" y="280" font-family="VT323" font-size="32" text-anchor="middle" fill="#ffb037">KNIGHT INDUSTRIES</text>
+          <text x="200" y="314" font-family="Orbitron" font-weight="900" font-size="20" text-anchor="middle" fill="#e8f3ff" letter-spacing="6">TWO THOUSAND</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h4>Scanner Wordmark Tee</h4>
+        <div class="sub">// SKU · KITT-01</div>
+        <div class="row"><span class="price">$34</span><div class="sw"><span style="background:#020304"></span><span style="background:#ff1b1b"></span></div></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="scanline"></div>
+      <span class="id-tag">KITT · 02</span>
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <rect width="400" height="400" fill="#020304"/>
+          <!-- scanner eye -->
+          <rect x="30" y="190" width="340" height="20" fill="#0b1119" stroke="#ff1b1b" stroke-width="1"/>
+          <g>
+            <rect x="36" y="194" width="12" height="12" fill="#ff1b1b" opacity=".9"/>
+            <rect x="52" y="194" width="12" height="12" fill="#ff1b1b" opacity=".5"/>
+            <rect x="68" y="194" width="12" height="12" fill="#ff1b1b" opacity=".2"/>
+            <rect x="84" y="194" width="12" height="12" fill="#ff1b1b" opacity=".1"/>
+          </g>
+          <text x="200" y="140" font-family="Orbitron" font-weight="900" font-size="40" text-anchor="middle" fill="#e8f3ff" letter-spacing="6">F·L·A·G</text>
+          <text x="200" y="280" font-family="VT323" font-size="24" text-anchor="middle" fill="#ffb037">Foundation for Law and</text>
+          <text x="200" y="304" font-family="VT323" font-size="24" text-anchor="middle" fill="#ffb037">Government</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h4>F.L.A.G. Dispatch Hoodie</h4>
+        <div class="sub">// SKU · KITT-02 · 12 OZ</div>
+        <div class="row"><span class="price">$68</span><div class="sw"><span style="background:#020304"></span></div></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="scanline"></div>
+      <span class="id-tag">KITT · 03</span>
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <rect width="400" height="400" fill="#0b1119"/>
+          <rect x="30" y="30" width="340" height="340" fill="none" stroke="#6de4e3" stroke-width="1" stroke-dasharray="4 6"/>
+          <text x="200" y="90" font-family="Orbitron" font-weight="700" font-size="14" text-anchor="middle" fill="#6de4e3" letter-spacing="6">HUD · SPEC SHEET</text>
+          <g font-family="Share Tech Mono" font-size="12" fill="#e8f3ff">
+            <text x="60" y="140">MODEL</text><text x="340" y="140" text-anchor="end" fill="#ff1b1b">'82 TRANS AM</text>
+            <line x1="60" y1="150" x2="340" y2="150" stroke="#1f2a33"/>
+            <text x="60" y="175">ENGINE</text><text x="340" y="175" text-anchor="end" fill="#ff1b1b">5.0 L V8</text>
+            <line x1="60" y1="185" x2="340" y2="185" stroke="#1f2a33"/>
+            <text x="60" y="210">ROOF</text><text x="340" y="210" text-anchor="end" fill="#ff1b1b">T-TOPS · REMOVED</text>
+            <line x1="60" y1="220" x2="340" y2="220" stroke="#1f2a33"/>
+            <text x="60" y="245">MODE</text><text x="340" y="245" text-anchor="end" fill="#ff1b1b">NORMAL / PURSUIT / SSP</text>
+            <line x1="60" y1="255" x2="340" y2="255" stroke="#1f2a33"/>
+            <text x="60" y="280">VOICE</text><text x="340" y="280" text-anchor="end" fill="#ff1b1b">ONLINE</text>
+            <line x1="60" y1="290" x2="340" y2="290" stroke="#1f2a33"/>
+            <text x="60" y="315">STATUS</text><text x="340" y="315" text-anchor="end" fill="#ff1b1b">READY</text>
+          </g>
+        </svg>
+      </div>
+      <div class="info">
+        <h4>Spec Sheet Poster</h4>
+        <div class="sub">// SKU · KITT-03 · 18×24</div>
+        <div class="row"><span class="price">$48</span><div class="sw"><span style="background:#0b1119"></span></div></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="scanline"></div>
+      <span class="id-tag">KITT · 04</span>
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <rect width="400" height="400" fill="#050709"/>
+          <text x="200" y="150" font-family="VT323" font-size="44" text-anchor="middle" fill="#ffb037">&gt; GOOD EVENING,</text>
+          <text x="200" y="210" font-family="Orbitron" font-weight="900" font-size="48" text-anchor="middle" fill="#e8f3ff" letter-spacing="-2">MICHAEL.</text>
+          <rect x="70" y="240" width="260" height="1" fill="#ff1b1b"/>
+          <text x="200" y="290" font-family="Share Tech Mono" font-size="12" text-anchor="middle" fill="#6de4e3" letter-spacing="10">KITT · VOICE MODULE 01</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h4>"Good Evening" Tee</h4>
+        <div class="sub">// SKU · KITT-04</div>
+        <div class="row"><span class="price">$34</span><div class="sw"><span style="background:#050709"></span><span style="background:#ff1b1b"></span></div></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="scanline"></div>
+      <span class="id-tag">KITT · 05</span>
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <rect width="400" height="400" fill="#020304"/>
+          <g transform="translate(200,210)">
+            <path d="M-160,60 L-160,-10 L-100,-50 L100,-50 L160,-10 L160,60 Z" fill="#0c1118" stroke="#ff1b1b" stroke-width="2"/>
+            <rect x="-40" y="-50" width="80" height="4" fill="#020304"/>
+            <rect x="-30" y="-46" width="30" height="50" fill="#0b1119" stroke="#6de4e3"/>
+            <rect x="0" y="-46" width="30" height="50" fill="#0b1119" stroke="#6de4e3"/>
+            <rect x="-140" y="14" width="280" height="4" fill="#ff1b1b"/>
+            <circle cx="-110" cy="70" r="18" fill="#050709" stroke="#6de4e3"/>
+            <circle cx="110" cy="70" r="18" fill="#050709" stroke="#6de4e3"/>
+          </g>
+          <text x="200" y="330" font-family="Orbitron" font-weight="700" font-size="14" text-anchor="middle" fill="#6de4e3" letter-spacing="6">T-TOPS · REMOVED</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h4>T-Tops Removed Cap</h4>
+        <div class="sub">// SKU · KITT-05 · 6-PANEL</div>
+        <div class="row"><span class="price">$34</span><div class="sw"><span style="background:#020304"></span><span style="background:#6de4e3"></span></div></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="scanline"></div>
+      <span class="id-tag">KITT · 06</span>
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <rect width="400" height="400" fill="#020304"/>
+          <text x="200" y="120" font-family="Orbitron" font-weight="900" font-size="38" text-anchor="middle" fill="#e8f3ff" letter-spacing="2" style="filter:drop-shadow(0 0 10px rgba(255,27,27,.6))">TURBO</text>
+          <text x="200" y="160" font-family="Orbitron" font-weight="900" font-size="38" text-anchor="middle" fill="#ff1b1b" letter-spacing="2" style="filter:drop-shadow(0 0 10px rgba(255,27,27,.6))">BOOST</text>
+          <rect x="60" y="180" width="280" height="1" fill="#6de4e3"/>
+          <text x="200" y="220" font-family="VT323" font-size="26" text-anchor="middle" fill="#ffb037">&gt; ENGAGING</text>
+          <rect x="100" y="250" width="200" height="8" fill="#0b1119" stroke="#ff1b1b"/>
+          <rect x="102" y="252" width="140" height="4" fill="#ff1b1b"/>
+          <text x="200" y="290" font-family="Share Tech Mono" font-size="12" text-anchor="middle" fill="#6de4e3" letter-spacing="8">70%</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h4>Turbo Boost Tee</h4>
+        <div class="sub">// SKU · KITT-06</div>
+        <div class="row"><span class="price">$34</span><div class="sw"><span style="background:#020304"></span><span style="background:#ff1b1b"></span></div></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="scanline"></div>
+      <span class="id-tag">KITT · 07</span>
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <rect width="400" height="400" fill="#0b1119"/>
+          <rect x="140" y="60" width="120" height="280" rx="6" fill="#050709" stroke="#ff1b1b"/>
+          <rect x="140" y="80" width="120" height="30" fill="#ff1b1b"/>
+          <text x="200" y="102" font-family="Orbitron" font-weight="900" font-size="14" text-anchor="middle" fill="#020304" letter-spacing="3">KITT</text>
+          <rect x="152" y="140" width="96" height="10" fill="#0b1119" stroke="#ff1b1b" stroke-width=".6"/>
+          <rect x="156" y="142" width="10" height="6" fill="#ff1b1b"/>
+          <rect x="168" y="142" width="10" height="6" fill="#ff1b1b" opacity=".6"/>
+          <rect x="180" y="142" width="10" height="6" fill="#ff1b1b" opacity=".3"/>
+          <text x="200" y="210" font-family="VT323" font-size="26" text-anchor="middle" fill="#ffb037">FUEL</text>
+          <text x="200" y="240" font-family="Share Tech Mono" font-size="10" text-anchor="middle" fill="#6de4e3" letter-spacing="5">16 OZ · STAINLESS</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h4>KITT Fuel Mug</h4>
+        <div class="sub">// SKU · KITT-07 · 16 OZ</div>
+        <div class="row"><span class="price">$28</span><div class="sw"><span style="background:#050709"></span><span style="background:#9aa0b0"></span></div></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="scanline"></div>
+      <span class="id-tag">KITT · 08</span>
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <rect width="400" height="400" fill="#050709"/>
+          <text x="200" y="160" font-family="VT323" font-size="42" text-anchor="middle" fill="#ffb037">&gt; I THINK</text>
+          <text x="200" y="200" font-family="VT323" font-size="42" text-anchor="middle" fill="#ffb037">YOU SHOULD</text>
+          <text x="200" y="240" font-family="VT323" font-size="42" text-anchor="middle" fill="#ffb037">RECONSIDER.</text>
+          <rect x="100" y="270" width="200" height="1" fill="#ff1b1b"/>
+          <text x="200" y="310" font-family="Share Tech Mono" font-size="11" text-anchor="middle" fill="#6de4e3" letter-spacing="8">KITT · VOICE MODULE 14</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h4>"Reconsider" Voice Tee</h4>
+        <div class="sub">// SKU · KITT-08</div>
+        <div class="row"><span class="price">$34</span><div class="sw"><span style="background:#050709"></span><span style="background:#ffb037"></span></div></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Upgrade module -->
+  <section class="upgrade">
+    <div>
+      <div class="eye">&gt; MODIFICATION REQUEST</div>
+      <h3>Add your <em>pursuit vehicle</em> to the fleet.</h3>
+      <div class="voice">&gt; Submit photo · run diagnostic · print.</div>
+      <p>Send a photograph of your '70–'92 Firebird or Trans Am. We'll render it in this issue's HUD style — with your VIN suffix, year, and voice-module quote of your choosing. 21-day turnaround, four slots per month.</p>
+      <a class="btn" href="#">Submit Upgrade</a>
+    </div>
+    <div>
+      <svg viewBox="0 0 500 340" fill="none" style="width:100%">
+        <rect width="500" height="340" fill="#0b1119" stroke="#ff1b1b" stroke-width="1.5"/>
+        <rect x="16" y="16" width="468" height="308" fill="none" stroke="#6de4e3" stroke-width="1" stroke-dasharray="6 6"/>
+        <text x="250" y="100" font-family="Orbitron" font-weight="900" font-size="30" text-anchor="middle" fill="#e8f3ff" letter-spacing="4" style="filter:drop-shadow(0 0 10px rgba(255,27,27,.6))">COMMISSION</text>
+        <text x="250" y="164" font-family="VT323" font-size="36" text-anchor="middle" fill="#ffb037">&gt; SCAN COMPLETE.</text>
+        <text x="250" y="206" font-family="VT323" font-size="26" text-anchor="middle" fill="#6de4e3">&gt; AWAITING SUBMISSION.</text>
+        <rect x="100" y="240" width="300" height="6" fill="#020304" stroke="#ff1b1b"/>
+        <rect x="102" y="242" width="80" height="2" fill="#ff1b1b"/>
+        <text x="250" y="280" font-family="Share Tech Mono" font-size="12" text-anchor="middle" fill="#6de4e3" letter-spacing="8">READY · 26%</text>
+      </svg>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="inner">
+    <div>
+      <div class="big">Pontiac <em>/</em> Gear</div>
+      <p style="margin:8px 0 0; font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:.3em; color:var(--mute); text-transform:uppercase">// Knight Industries · Apparel Division</p>
+      <p style="margin-top:14px; max-width:38ch; font-size:13px; opacity:.8">An unofficial apparel dispatch for '82–'92 Firebird and Trans Am owners. Not affiliated with General Motors, Universal, or NBCUniversal. A parody/fan tribute.</p>
+    </div>
+    <div>
+      <h5>Dispatch</h5>
+      <a href="#">All SKUs</a>
+      <a href="#">Scanner Line</a>
+      <a href="#">Voice Modules</a>
+      <a href="#">HUD Posters</a>
+    </div>
+    <div>
+      <h5>Fleet</h5>
+      <a href="#">'82 Trans Am</a>
+      <a href="#">'83 — '92</a>
+      <a href="#">T-Top Models</a>
+      <a href="#">Custom Builds</a>
+    </div>
+    <div>
+      <h5>Protocol</h5>
+      <a href="#">Commissions</a>
+      <a href="#">About</a>
+      <a href="#">Shipping</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="bottom">
+    <span>© 2026 Pontiac Gear Co.</span>
+    <span>// Good night, Michael.</span>
+    <span>// Not affiliated with GM</span>
+  </div>
+</footer>
+
+</body>
+</html>

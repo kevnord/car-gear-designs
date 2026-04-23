@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>C10 Gear — '75 Dealership Brochure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=Bowlby+One+SC&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --paper:#f3e7cc;
+    --paper-2:#e8d6a8;
+    --ink:#2a1b0b;
+    --gold:#c38a1c;
+    --gold-deep:#8f5f10;
+    --burnt:#b45220;
+    --avocado:#6a7320;
+    --cream:#f9f1df;
+    --rose:#b36e66;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Lora", Georgia, serif;
+    font-size:16px; line-height:1.6;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(195,138,28,.15), transparent 55%),
+      radial-gradient(ellipse at 85% 90%, rgba(180,82,32,.12), transparent 55%);
+  }
+  /* warm grain */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:50; opacity:.2;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.1  0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode:multiply;
+  }
+
+  .wrap{max-width:1240px; margin:0 auto; padding:0 28px; position:relative; z-index:2}
+
+  /* Top ribbon */
+  .ribbon{
+    background:var(--avocado); color:var(--cream);
+    font-family:"Lora",serif; font-style:italic; text-align:center;
+    padding:10px 0; font-size:14px; letter-spacing:.04em;
+  }
+  .ribbon .dot{ color:var(--gold); margin:0 14px }
+
+  /* Masthead */
+  header.mast{
+    padding:30px 0 14px; text-align:center; position:relative;
+    border-bottom:1px solid var(--ink);
+  }
+  header.mast::before, header.mast::after{
+    content:""; position:absolute; left:0; right:0; height:3px; background:var(--ink);
+  }
+  header.mast::before{ bottom:7px }
+  header.mast::after{ bottom:0 }
+  .mast .tag-line{
+    font-family:"Lora",serif; font-style:italic; font-size:14px;
+    letter-spacing:.25em; text-transform:uppercase; color:var(--burnt);
+    margin-bottom:10px;
+  }
+  .mast .logo{
+    font-family:"Bowlby One SC", sans-serif;
+    font-size:74px; line-height:.95; letter-spacing:.02em;
+    color:var(--ink);
+  }
+  .mast .logo .slash{ color:var(--burnt) }
+  .mast .sub{
+    margin-top:6px; font-family:"Playfair Display",serif; font-style:italic; font-weight:400;
+    font-size:20px; color:var(--gold-deep);
+  }
+
+  /* Nav */
+  nav.main{
+    display:flex; justify-content:center; gap:0; flex-wrap:wrap;
+    border-bottom:1px solid var(--ink); background:var(--paper);
+  }
+  nav.main a{
+    padding:14px 20px; color:var(--ink); text-decoration:none;
+    font-family:"Playfair Display",serif; font-size:14px; letter-spacing:.18em; text-transform:uppercase;
+    border-right:1px solid rgba(0,0,0,.1);
+  }
+  nav.main a:last-child{ border-right:0 }
+  nav.main a:hover{ background:var(--gold); color:#fff }
+
+  /* Hero: magazine spread */
+  .spread{
+    display:grid; grid-template-columns: 1.05fr 1fr;
+    margin:40px 0 30px;
+    background:var(--paper);
+    border:1px solid var(--ink);
+    overflow:hidden;
+    box-shadow: 0 14px 40px rgba(0,0,0,.12);
+    position:relative;
+  }
+  .spread::before{
+    content:""; position:absolute; top:0; bottom:0; left:50%; width:1px;
+    background: repeating-linear-gradient(180deg, var(--ink) 0 6px, transparent 6px 12px);
+    opacity:.4;
+  }
+  .spread .left{ padding:44px 42px; position:relative }
+  .spread .issue{
+    font-family:"Playfair Display",serif; font-size:12px; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--burnt); margin-bottom:20px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .spread .issue::before, .spread .issue::after{ content:""; flex:1; height:1px; background:var(--burnt) }
+  .spread h1{
+    margin:0 0 10px; font-family:"Playfair Display",serif; font-weight:900;
+    font-size: clamp(56px, 7vw, 96px); line-height:.95; letter-spacing:-.01em;
+    color:var(--ink);
+  }
+  .spread h1 em{
+    font-family:"Playfair Display",serif; font-style:italic; font-weight:400;
+    color:var(--burnt);
+  }
+  .spread .dropcap{
+    font-family:"Playfair Display",serif; font-weight:900;
+    font-size:88px; line-height:.8; float:left;
+    padding:6px 10px 0 0; color:var(--burnt);
+  }
+  .spread p.lede{
+    font-family:"Lora", serif; font-size:17px; line-height:1.6;
+    column-count:1; margin:20px 0;
+  }
+  .spread .cta-row{ display:flex; gap:12px; flex-wrap:wrap; margin-top:18px }
+  .btn{
+    display:inline-block; padding:13px 22px; text-decoration:none;
+    font-family:"Playfair Display",serif; font-size:13px; letter-spacing:.28em; text-transform:uppercase;
+    color:var(--ink); border:2px solid var(--ink); background:transparent;
+    transition: all .2s ease;
+  }
+  .btn:hover{ background:var(--ink); color:var(--cream) }
+  .btn.primary{ background:var(--burnt); border-color:var(--burnt); color:#fff }
+  .btn.primary:hover{ background:var(--ink); border-color:var(--ink) }
+
+  /* Hero right: the "poster" */
+  .spread .right{
+    background: radial-gradient(circle at 50% 45%, var(--paper-2), var(--paper)) ,
+                linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,.08));
+    padding:36px; position:relative;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:520px;
+    overflow:hidden;
+  }
+  .starburst{
+    position:absolute; top:22px; right:22px; width:120px; height:120px;
+    background:var(--burnt); color:#fff;
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    transform:rotate(-12deg);
+    box-shadow: 0 4px 0 rgba(0,0,0,.2);
+    font-family:"Bowlby One SC",sans-serif; font-size:14px; line-height:1.05; letter-spacing:.02em;
+  }
+  .starburst::before{
+    content:""; position:absolute; inset:-10px;
+    background: conic-gradient(var(--gold) 0 20deg, transparent 20deg 40deg, var(--gold) 40deg 60deg, transparent 60deg 80deg, var(--gold) 80deg 100deg, transparent 100deg 120deg, var(--gold) 120deg 140deg, transparent 140deg 160deg, var(--gold) 160deg 180deg, transparent 180deg 200deg, var(--gold) 200deg 220deg, transparent 220deg 240deg, var(--gold) 240deg 260deg, transparent 260deg 280deg, var(--gold) 280deg 300deg, transparent 300deg 320deg, var(--gold) 320deg 340deg, transparent 340deg 360deg);
+    border-radius:50%; z-index:-1;
+  }
+  .poster{
+    width:100%; aspect-ratio: 4/5; max-width:420px;
+    background:
+      radial-gradient(ellipse at 50% 35%, var(--cream) 0%, var(--paper) 55%, var(--paper-2) 100%);
+    border:8px solid var(--ink);
+    box-shadow: 12px 12px 0 var(--burnt), 12px 12px 0 2px var(--ink);
+    position:relative; overflow:hidden;
+  }
+  .poster .corner{
+    position:absolute; top:14px; left:14px;
+    font-family:"Playfair Display",serif; font-style:italic; font-size:14px;
+    color:var(--gold-deep);
+  }
+  .poster .year-big{
+    position:absolute; top:12px; right:14px;
+    font-family:"Bowlby One SC",sans-serif; font-size:28px; letter-spacing:.02em;
+    color:var(--burnt);
+  }
+  .poster svg{ width:100%; height:100%; display:block }
+  .poster .label{
+    position:absolute; left:0; right:0; bottom:16px; text-align:center;
+    font-family:"Playfair Display",serif; font-weight:900; font-size:36px; letter-spacing:-.01em;
+    color:var(--ink);
+  }
+  .poster .label em{
+    font-family:"Playfair Display",serif; font-weight:400; font-style:italic;
+    color:var(--burnt);
+    font-size:20px; display:block; margin-top:-4px;
+  }
+
+  /* Decorative rule */
+  .rule{
+    display:flex; align-items:center; gap:18px; margin:60px 0 30px;
+    justify-content:center;
+  }
+  .rule .line{ width:120px; height:2px; background:var(--ink) }
+  .rule .ornament{ font-family:"Playfair Display",serif; font-style:italic; font-size:18px; color:var(--burnt) }
+
+  /* Section title */
+  .section-title{ text-align:center; margin:0 auto 34px; max-width:760px }
+  .section-title .kicker{
+    font-family:"Playfair Display",serif; font-size:13px; letter-spacing:.36em; text-transform:uppercase;
+    color:var(--burnt); margin-bottom:10px;
+  }
+  .section-title h2{
+    margin:0 0 10px; font-family:"Playfair Display",serif; font-weight:900;
+    font-size:58px; letter-spacing:-.01em; line-height:1;
+  }
+  .section-title h2 em{ font-weight:400; font-style:italic; color:var(--gold-deep) }
+  .section-title p{
+    margin:0 auto; font-family:"Lora",serif; font-style:italic; font-size:18px;
+    color:var(--ink); opacity:.85; max-width:60ch;
+  }
+
+  /* Product grid — asymmetric brochure page */
+  .grid{
+    display:grid; grid-template-columns:repeat(12, 1fr); gap:24px;
+  }
+  .prod{
+    background:var(--paper); border:1px solid var(--ink);
+    box-shadow: 6px 6px 0 rgba(42,27,11,.15);
+    display:flex; flex-direction:column;
+    position:relative;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .prod:hover{ transform:translate(-3px,-3px); box-shadow: 10px 10px 0 var(--burnt) }
+  .prod.span-5{ grid-column: span 5 }
+  .prod.span-4{ grid-column: span 4 }
+  .prod.span-3{ grid-column: span 3 }
+  .prod.span-6{ grid-column: span 6 }
+  .prod.span-7{ grid-column: span 7 }
+
+  .prod .seal{
+    position:absolute; top:-12px; left:-12px; z-index:3;
+    background:var(--avocado); color:var(--cream);
+    font-family:"Bowlby One SC",sans-serif; font-size:12px; letter-spacing:.08em;
+    padding:8px 12px; border-radius:50%;
+    width:68px; height:68px;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    line-height:1.05;
+    transform:rotate(-8deg); box-shadow:3px 3px 0 var(--ink);
+  }
+  .prod .photo{
+    aspect-ratio: 4/3;
+    background:
+      radial-gradient(ellipse at 30% 30%, var(--cream), transparent 60%),
+      linear-gradient(135deg, var(--paper-2), var(--paper));
+    border-bottom:1px solid var(--ink);
+    position:relative; overflow:hidden;
+  }
+  .prod .photo svg{ position:absolute; inset:0; width:100%; height:100%; display:block }
+  .prod .meta{
+    padding:20px 24px 24px;
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .prod .eyebrow{
+    font-family:"Playfair Display",serif; font-size:11px; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--burnt);
+  }
+  .prod h3{
+    margin:2px 0 4px;
+    font-family:"Playfair Display",serif; font-weight:900;
+    font-size:26px; line-height:1.1; letter-spacing:-.01em;
+  }
+  .prod h3 em{ font-weight:400; font-style:italic; color:var(--gold-deep) }
+  .prod .desc{
+    font-family:"Lora",serif; font-size:14px; font-style:italic; color:var(--ink); opacity:.85;
+  }
+  .prod .foot{
+    margin-top:12px; padding-top:10px; border-top:1px solid var(--ink);
+    display:flex; justify-content:space-between; align-items:baseline;
+  }
+  .prod .price{
+    font-family:"Bowlby One SC",sans-serif; font-size:24px; color:var(--burnt);
+  }
+  .prod .price small{ font-family:"Lora",serif; font-size:12px; color:var(--ink); opacity:.6; margin-left:6px; font-weight:400 }
+  .prod .colors{ display:flex; gap:5px }
+  .prod .c{ width:14px; height:14px; border:1px solid var(--ink); border-radius:50% }
+
+  /* Advertorial block */
+  .ad{
+    margin:60px 0 40px; padding:50px 44px;
+    background: repeating-linear-gradient(135deg, var(--gold) 0 20px, var(--gold-deep) 20px 40px);
+    color:var(--cream);
+    border:1px solid var(--ink);
+    position:relative;
+    display:grid; grid-template-columns: 1fr 1fr; gap:40px; align-items:center;
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+  .ad::before{
+    content:""; position:absolute; inset:10px;
+    background:var(--cream); color:var(--ink);
+    border:1px solid var(--ink);
+  }
+  .ad > *{ position:relative; z-index:2 }
+  .ad .panel{
+    background:var(--cream); color:var(--ink);
+    padding:30px 34px;
+    border:1px solid var(--ink);
+  }
+  .ad .deco{
+    font-family:"Playfair Display",serif; font-style:italic; color:var(--burnt);
+    font-size:14px; letter-spacing:.25em; text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .ad h3{
+    margin:0 0 10px; font-family:"Playfair Display",serif; font-weight:900;
+    font-size:44px; line-height:1; letter-spacing:-.01em;
+  }
+  .ad h3 em{ font-weight:400; font-style:italic; color:var(--burnt) }
+  .ad p{ margin:0 0 20px; font-family:"Lora",serif; font-size:16px }
+  .ad .features{ list-style:none; padding:0; margin:0 0 20px; columns:2; column-gap:24px }
+  .ad .features li{
+    padding:4px 0 4px 22px; position:relative;
+    font-family:"Lora",serif; font-style:italic; font-size:14px;
+  }
+  .ad .features li::before{
+    content:"★"; position:absolute; left:0; color:var(--burnt);
+  }
+
+  /* Era row */
+  .eras{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:30px;
+  }
+  .era{
+    background:var(--paper); border:1px solid var(--ink);
+    padding:28px 28px 26px; text-align:center;
+    box-shadow:6px 6px 0 var(--gold);
+  }
+  .era .yr{
+    font-family:"Bowlby One SC", sans-serif; font-size:44px; letter-spacing:.02em; color:var(--burnt);
+    line-height:1;
+  }
+  .era h4{
+    margin:8px 0 10px;
+    font-family:"Playfair Display",serif; font-size:26px; font-weight:900;
+  }
+  .era h4 em{ font-weight:400; font-style:italic; color:var(--gold-deep) }
+  .era p{ margin:0 0 14px; font-style:italic; font-size:14px }
+  .era a{
+    font-family:"Playfair Display",serif; font-size:12px; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--ink); border-bottom:2px solid var(--burnt); padding-bottom:2px; text-decoration:none;
+  }
+
+  /* Testimonial strip */
+  .quote{
+    margin:60px 0; padding:60px 40px; text-align:center;
+    background:var(--avocado); color:var(--cream);
+    position:relative;
+    border:1px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+  .quote q{
+    font-family:"Playfair Display",serif; font-style:italic; font-size:28px; line-height:1.3;
+    quotes: "“" "”"; color:var(--cream);
+  }
+  .quote q::before{ content:open-quote; font-family:"Playfair Display",serif; font-size:64px; color:var(--gold); vertical-align:-10px; margin-right:6px }
+  .quote q::after{ content:close-quote; font-family:"Playfair Display",serif; font-size:64px; color:var(--gold); vertical-align:-20px; margin-left:4px }
+  .quote cite{
+    display:block; margin-top:24px; font-family:"Playfair Display",serif; font-style:normal;
+    letter-spacing:.3em; font-size:12px; text-transform:uppercase; color:var(--gold);
+  }
+
+  /* Footer */
+  footer{
+    margin-top:40px; padding:50px 0 30px;
+    background:var(--ink); color:var(--paper);
+    margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw);
+    padding-left:calc(50vw - 620px + 28px); padding-right:calc(50vw - 620px + 28px);
+    position:relative; z-index:2;
+  }
+  footer .inner{ max-width:1240px; margin:0 auto; padding:0 28px; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px}
+  footer h5{ font-family:"Playfair Display",serif; font-weight:900; font-size:16px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin:0 0 14px }
+  footer a{ display:block; color:var(--paper); text-decoration:none; padding:4px 0; opacity:.85; font-size:14px }
+  footer a:hover{ color:var(--gold); opacity:1 }
+  footer .brand-f{
+    font-family:"Bowlby One SC",sans-serif; font-size:40px; letter-spacing:.02em; color:var(--cream);
+    line-height:1;
+  }
+  footer .brand-f .slash{ color:var(--burnt) }
+  footer p{ font-family:"Lora",serif; font-style:italic; font-size:14px; max-width:42ch; opacity:.9 }
+  .bottom{
+    max-width:1240px; margin:36px auto 0; padding:16px 28px 0;
+    border-top:1px solid #4a351e;
+    display:flex; justify-content:space-between;
+    font-family:"Lora",serif; font-style:italic; font-size:13px; opacity:.8;
+  }
+
+  @media (max-width: 1000px){
+    .spread{ grid-template-columns:1fr }
+    .spread::before{ display:none }
+    .grid{ grid-template-columns:1fr 1fr; gap:18px }
+    .prod.span-5,.prod.span-4,.prod.span-3,.prod.span-6,.prod.span-7{ grid-column:span 1 }
+    .ad{ grid-template-columns:1fr; padding:30px 26px }
+    .eras{ grid-template-columns:1fr }
+    footer .inner{ grid-template-columns:1fr 1fr }
+  }
+  @media (max-width:620px){
+    .grid{ grid-template-columns:1fr }
+    .mast .logo{ font-size:52px }
+    .section-title h2{ font-size:42px }
+    nav.main a{ padding:12px 14px; font-size:12px }
+  }
+</style>
+</head>
+<body>
+
+<div class="ribbon"><em>Volume VII</em><span class="dot">◆</span>Spring Catalog — 2026<span class="dot">◆</span><em>Complimentary copy to the owner of one fine pickup</em></div>
+
+<div class="wrap">
+
+  <header class="mast">
+    <div class="tag-line">— Fine Apparel for the Chevrolet C10 Enthusiast —</div>
+    <div class="logo">C10<span class="slash">/</span>Gear</div>
+    <div class="sub">Since 2019. An Independent Shop.</div>
+  </header>
+
+  <nav class="main">
+    <a href="#">Browse Catalog</a>
+    <a href="#">New Arrivals</a>
+    <a href="#">Shop by Year</a>
+    <a href="#">Apparel</a>
+    <a href="#">Wall Art</a>
+    <a href="#">Gifts</a>
+    <a href="#">Lookbook</a>
+    <a href="#">Cart · 0</a>
+  </nav>
+
+  <!-- HERO / SPREAD -->
+  <section class="spread">
+    <div class="left">
+      <div class="issue"><span>Issue № 42</span></div>
+      <h1>The Box<br>Made <em>Beautiful.</em></h1>
+      <p class="lede"><span class="dropcap">O</span>ut of the factory in Flint, Michigan — a truck shaped like honesty. Straight panels, a long hood, and enough sheet metal to outlast the decade. Fifty years on, we're still drawing it. Printing it. Wearing it. This is our catalog of apparel, prints, and home goods for the squarebody, stepside, and restored C10 you grew up with.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#">View the Catalog →</a>
+        <a class="btn" href="#">Order by Mail</a>
+      </div>
+    </div>
+    <div class="right">
+      <div class="starburst">NEW<br>SPRING<br>COLORS</div>
+      <div class="poster">
+        <div class="corner">Plate No. 1</div>
+        <div class="year-big">'75</div>
+        <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c38a1c"/>
+              <stop offset="100%" stop-color="#8f5f10"/>
+            </linearGradient>
+          </defs>
+          <!-- road -->
+          <path d="M0,330 L400,330 L400,360 L0,360 Z" fill="#6a7320" opacity=".3"/>
+          <!-- shadow -->
+          <ellipse cx="200" cy="335" rx="160" ry="10" fill="#2a1b0b" opacity=".25"/>
+          <!-- body -->
+          <g transform="translate(50,140)">
+            <path d="M10,170 L10,110 L80,110 L110,60 L220,60 L250,110 L300,110 L300,170 Z" fill="url(#bodyG)" stroke="#2a1b0b" stroke-width="2.5"/>
+            <!-- cab window -->
+            <path d="M118,108 L138,72 L215,72 L238,108 Z" fill="#cfd6b9" stroke="#2a1b0b" stroke-width="2"/>
+            <!-- chrome trim -->
+            <rect x="10" y="130" width="290" height="5" fill="#f9f1df" stroke="#2a1b0b" stroke-width="1"/>
+            <!-- headlight -->
+            <rect x="12" y="112" width="18" height="14" fill="#f9f1df" stroke="#2a1b0b"/>
+            <!-- door seam -->
+            <line x1="160" y1="110" x2="160" y2="170" stroke="#2a1b0b" stroke-width="1" opacity=".5"/>
+            <line x1="250" y1="110" x2="250" y2="170" stroke="#2a1b0b" stroke-width="1" opacity=".5"/>
+            <!-- C10 badge -->
+            <rect x="40" y="144" width="28" height="12" fill="#2a1b0b"/>
+            <text x="54" y="154" font-family="Bowlby One SC" font-size="9" text-anchor="middle" fill="#c38a1c">C/10</text>
+            <!-- wheels -->
+            <circle cx="80" cy="180" r="26" fill="#2a1b0b"/>
+            <circle cx="80" cy="180" r="14" fill="#c38a1c"/>
+            <circle cx="80" cy="180" r="5" fill="#2a1b0b"/>
+            <circle cx="250" cy="180" r="26" fill="#2a1b0b"/>
+            <circle cx="250" cy="180" r="14" fill="#c38a1c"/>
+            <circle cx="250" cy="180" r="5" fill="#2a1b0b"/>
+          </g>
+        </svg>
+        <div class="label">Squarebody <em>— Stepside — Longbed —</em></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule">
+    <div class="line"></div>
+    <div class="ornament">— ❦ —</div>
+    <div class="line"></div>
+  </div>
+
+  <!-- New Arrivals -->
+  <div class="section-title">
+    <div class="kicker">Chapter One</div>
+    <h2>New <em>for Spring</em></h2>
+    <p>Freshly pressed from our shop in the Pacific Northwest. Printed on honest cotton, folded by hand, shipped in a box you'll want to keep.</p>
+  </div>
+
+  <div class="grid">
+    <article class="prod span-7">
+      <span class="seal">NEW<br>THIS<br>WEEK</span>
+      <div class="photo">
+        <svg viewBox="0 0 500 300">
+          <rect x="30" y="30" width="440" height="240" fill="#f3e7cc" stroke="#2a1b0b" stroke-width="2"/>
+          <rect x="50" y="50" width="400" height="200" fill="none" stroke="#b45220" stroke-width="1"/>
+          <g transform="translate(80,115)">
+            <path d="M10,110 L10,70 L70,70 L90,36 L230,36 L250,70 L320,70 L320,110 Z" fill="#2a1b0b"/>
+            <path d="M98,68 L112,42 L222,42 L240,68 Z" fill="#c38a1c"/>
+            <circle cx="60" cy="120" r="18" fill="#2a1b0b"/><circle cx="60" cy="120" r="8" fill="#c38a1c"/>
+            <circle cx="270" cy="120" r="18" fill="#2a1b0b"/><circle cx="270" cy="120" r="8" fill="#c38a1c"/>
+          </g>
+          <text x="250" y="280" font-family="Playfair Display" font-style="italic" font-size="14" text-anchor="middle" fill="#2a1b0b">— the squarebody, in profile —</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="eyebrow">Apparel · Unisex Tee</div>
+        <h3>The Squarebody <em>Portrait</em></h3>
+        <div class="desc">A pen-and-ink profile of the '73–'87 in full stance. Printed in burnt orange on vintage cream ringspun.</div>
+        <div class="foot">
+          <div class="price">$32<small>.95</small></div>
+          <div class="colors"><span class="c" style="background:#f9f1df"></span><span class="c" style="background:#2a1b0b"></span><span class="c" style="background:#6a7320"></span><span class="c" style="background:#c38a1c"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod span-5">
+      <div class="photo">
+        <svg viewBox="0 0 400 300">
+          <rect x="30" y="30" width="340" height="240" fill="#6a7320"/>
+          <circle cx="200" cy="150" r="96" fill="#f9f1df" stroke="#2a1b0b" stroke-width="3"/>
+          <circle cx="200" cy="150" r="80" fill="none" stroke="#b45220" stroke-width="2"/>
+          <text x="200" y="142" font-family="Playfair Display" font-weight="900" font-size="30" text-anchor="middle" fill="#2a1b0b" letter-spacing="-1">C/10</text>
+          <text x="200" y="176" font-family="Playfair Display" font-style="italic" font-size="20" text-anchor="middle" fill="#b45220">stepside</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="eyebrow">Apparel · Hoodie</div>
+        <h3>Stepside <em>Heritage</em></h3>
+        <div class="desc">A hand-drawn seal on heavyweight fleece. Built for workshop mornings and evening drives.</div>
+        <div class="foot">
+          <div class="price">$58<small>.00</small></div>
+          <div class="colors"><span class="c" style="background:#2a1b0b"></span><span class="c" style="background:#6a7320"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod span-4">
+      <div class="photo">
+        <svg viewBox="0 0 400 300">
+          <rect x="30" y="30" width="340" height="240" fill="#f3e7cc"/>
+          <text x="200" y="140" font-family="Playfair Display" font-weight="900" font-size="52" text-anchor="middle" fill="#2a1b0b" letter-spacing="-2">LONGBED</text>
+          <text x="200" y="178" font-family="Playfair Display" font-style="italic" font-size="22" text-anchor="middle" fill="#b45220">a life in cargo</text>
+          <line x1="80" y1="200" x2="320" y2="200" stroke="#2a1b0b"/>
+          <text x="200" y="222" font-family="Playfair Display" font-size="12" text-anchor="middle" fill="#2a1b0b" letter-spacing="6">EST. 1973</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="eyebrow">Apparel · Tee</div>
+        <h3>Longbed <em>Manifesto</em></h3>
+        <div class="desc">For the people who keep the bed useful.</div>
+        <div class="foot">
+          <div class="price">$29<small>.95</small></div>
+          <div class="colors"><span class="c" style="background:#f9f1df"></span><span class="c" style="background:#2a1b0b"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod span-4">
+      <span class="seal">SHOP<br>FAV</span>
+      <div class="photo">
+        <svg viewBox="0 0 400 300">
+          <rect x="30" y="30" width="340" height="240" fill="#b45220"/>
+          <rect x="50" y="50" width="300" height="200" fill="none" stroke="#f9f1df" stroke-width="2"/>
+          <text x="200" y="140" font-family="Playfair Display" font-weight="900" font-size="48" text-anchor="middle" fill="#f3e7cc" letter-spacing="-1">454</text>
+          <text x="200" y="178" font-family="Playfair Display" font-style="italic" font-size="18" text-anchor="middle" fill="#f9f1df">big block</text>
+          <text x="200" y="210" font-family="Playfair Display" font-size="11" text-anchor="middle" fill="#f3e7cc" letter-spacing="6">CUBIC INCHES OF HONESTY</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="eyebrow">Accessories · Dad Hat</div>
+        <h3>The 454 <em>Cap</em></h3>
+        <div class="desc">Washed twill, unstructured crown, broken-in from day one.</div>
+        <div class="foot">
+          <div class="price">$32<small>.95</small></div>
+          <div class="colors"><span class="c" style="background:#b45220"></span><span class="c" style="background:#2a1b0b"></span><span class="c" style="background:#6a7320"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod span-4">
+      <div class="photo">
+        <svg viewBox="0 0 400 300">
+          <rect x="30" y="30" width="340" height="240" fill="#f3e7cc" stroke="#2a1b0b"/>
+          <rect x="50" y="50" width="300" height="200" fill="none" stroke="#b45220" stroke-dasharray="4 4"/>
+          <text x="200" y="110" font-family="Playfair Display" font-weight="900" font-size="22" text-anchor="middle" fill="#2a1b0b" letter-spacing="-1">1967 — 1972</text>
+          <text x="200" y="158" font-family="Playfair Display" font-style="italic" font-size="30" text-anchor="middle" fill="#b45220">Action Line</text>
+          <line x1="80" y1="180" x2="320" y2="180" stroke="#2a1b0b"/>
+          <text x="200" y="210" font-family="Playfair Display" font-size="12" text-anchor="middle" fill="#2a1b0b" letter-spacing="5">THE FIRST GENERATION</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="eyebrow">Wall Art · 18×24</div>
+        <h3>Action Line <em>Print</em></h3>
+        <div class="desc">Archival matte, signed on the back. Shipped in a rigid tube.</div>
+        <div class="foot">
+          <div class="price">$48<small>.00</small></div>
+          <div class="colors"><span class="c" style="background:#f3e7cc"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod span-6">
+      <div class="photo">
+        <svg viewBox="0 0 500 300">
+          <rect x="30" y="30" width="440" height="240" fill="#f9f1df" stroke="#2a1b0b" stroke-width="2"/>
+          <g transform="translate(60,60)">
+            <text x="190" y="30" font-family="Playfair Display" font-weight="900" font-size="22" text-anchor="middle" fill="#2a1b0b" letter-spacing="-1">SPECIFICATIONS</text>
+            <line x1="40" y1="46" x2="340" y2="46" stroke="#b45220" stroke-width="2"/>
+            <g font-family="Lora" font-size="13" fill="#2a1b0b">
+              <text x="40" y="76">Body Style</text><text x="340" y="76" text-anchor="end" font-style="italic">Fleetside · Stepside</text>
+              <line x1="40" y1="84" x2="340" y2="84" stroke="#2a1b0b" stroke-dasharray="1 4" opacity=".5"/>
+              <text x="40" y="106">Wheelbase</text><text x="340" y="106" text-anchor="end" font-style="italic">117.5 / 131.5 in.</text>
+              <line x1="40" y1="114" x2="340" y2="114" stroke="#2a1b0b" stroke-dasharray="1 4" opacity=".5"/>
+              <text x="40" y="136">Engine</text><text x="340" y="136" text-anchor="end" font-style="italic">250 I6 · 305 · 350 · 454</text>
+              <line x1="40" y1="144" x2="340" y2="144" stroke="#2a1b0b" stroke-dasharray="1 4" opacity=".5"/>
+              <text x="40" y="166">Model Years</text><text x="340" y="166" text-anchor="end" font-style="italic">1973 – 1987</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="eyebrow">Wall Art · 24×36</div>
+        <h3>Squarebody <em>Spec Sheet</em></h3>
+        <div class="desc">The dry data, lovingly typeset. Hangs beautifully above a bench or a desk.</div>
+        <div class="foot">
+          <div class="price">$64<small>.00</small></div>
+          <div class="colors"><span class="c" style="background:#f9f1df"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod span-6">
+      <span class="seal">GIFT</span>
+      <div class="photo">
+        <svg viewBox="0 0 500 300">
+          <rect x="30" y="30" width="440" height="240" fill="#6a7320"/>
+          <circle cx="250" cy="150" r="90" fill="#f3e7cc" stroke="#2a1b0b" stroke-width="3"/>
+          <text x="250" y="140" font-family="Playfair Display" font-weight="900" font-size="22" text-anchor="middle" fill="#2a1b0b" letter-spacing="-1">SHOP DAD</text>
+          <text x="250" y="170" font-family="Playfair Display" font-style="italic" font-size="16" text-anchor="middle" fill="#b45220">coffee · progress</text>
+          <rect x="210" y="178" width="80" height="2" fill="#2a1b0b"/>
+          <text x="250" y="195" font-family="Playfair Display" font-size="11" text-anchor="middle" fill="#2a1b0b" letter-spacing="5">EST. '73</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="eyebrow">Home · Stainless Mug</div>
+        <h3>Shop Dad <em>Travel Mug</em></h3>
+        <div class="desc">Keeps coffee hot through the first oil change of the morning.</div>
+        <div class="foot">
+          <div class="price">$27<small>.95</small></div>
+          <div class="colors"><span class="c" style="background:#2a1b0b"></span><span class="c" style="background:#9a9a9a"></span></div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Advertorial -->
+  <section class="ad">
+    <div class="panel">
+      <div class="deco">— A Service We're Proud Of —</div>
+      <h3>A custom poster of <em>your truck.</em></h3>
+      <p>Send a photograph of your C10 and the year. Our illustrator will draw it in our house style — plate, patina, wheels, stance, all of it — and print it for your shop wall. Turnaround is three weeks, start to finish.</p>
+      <a class="btn primary" href="#">Commission a Drawing →</a>
+    </div>
+    <div class="panel">
+      <div class="deco">— What's Included —</div>
+      <h3>Every commission <em>ships with:</em></h3>
+      <ul class="features">
+        <li>18×24 archival matte print</li>
+        <li>Signed by the artist</li>
+        <li>Two rounds of revisions</li>
+        <li>A digital copy to keep</li>
+        <li>Shipped in a rigid tube</li>
+        <li>Three-week turnaround</li>
+      </ul>
+      <div style="font-family:'Playfair Display',serif; font-style:italic; font-size:18px; color:var(--burnt)">Starting at $240 — four slots open this month.</div>
+    </div>
+  </section>
+
+  <!-- Eras -->
+  <div class="section-title">
+    <div class="kicker">Chapter Two</div>
+    <h2>Shop <em>by the year</em></h2>
+  </div>
+  <div class="eras">
+    <div class="era">
+      <div class="yr">'67—'72</div>
+      <h4>The <em>Action Line</em></h4>
+      <p>Long hoods, round fenders, the opening act of a fifty-year legend.</p>
+      <a href="#">Browse the era →</a>
+    </div>
+    <div class="era">
+      <div class="yr">'73—'87</div>
+      <h4>The <em>Squarebody</em></h4>
+      <p>The truck that outlasted every trend. Fifteen model years of honest sheet metal.</p>
+      <a href="#">Browse the era →</a>
+    </div>
+    <div class="era">
+      <div class="yr">All</div>
+      <h4>Stepside <em>&amp; Longbed</em></h4>
+      <p>Choose by the bed that sits in your driveway. Every design, by body style.</p>
+      <a href="#">Browse by bed →</a>
+    </div>
+  </div>
+
+  <!-- Testimonial -->
+  <blockquote class="quote">
+    <q>I ordered the stepside poster for my old man's 70th. He took it out of the tube and didn't say a word for a full minute. That's how I knew you got it right.</q>
+    <cite>— Marcus R. · Bakersfield, California · '71 C10</cite>
+  </blockquote>
+
+</div>
+
+<footer>
+  <div class="inner">
+    <div>
+      <div class="brand-f">C10<span class="slash">/</span>Gear</div>
+      <p style="margin-top:12px">Fine apparel and prints for the Chevrolet C10 enthusiast. Independently run, printed by hand, shipped in a box you'll want to keep. Not affiliated with General Motors.</p>
+    </div>
+    <div>
+      <h5>Catalog</h5>
+      <a href="#">All Designs</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">Apparel</a>
+      <a href="#">Wall Art</a>
+      <a href="#">Home Goods</a>
+    </div>
+    <div>
+      <h5>The Era</h5>
+      <a href="#">1967 – 1972</a>
+      <a href="#">1973 – 1987</a>
+      <a href="#">Stepside</a>
+      <a href="#">Longbed</a>
+    </div>
+    <div>
+      <h5>The Shop</h5>
+      <a href="#">About Us</a>
+      <a href="#">Commissions</a>
+      <a href="#">Shipping</a>
+      <a href="#">Returns</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="bottom">
+    <span>© 2026 C10 Gear Company</span>
+    <span>— Volume VII · Issue № 42 · Printed in the Pacific Northwest —</span>
+  </div>
+</footer>
+
+</body>
+</html>

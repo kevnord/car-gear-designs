@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pontiac Gear — We Build Excitement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Michroma&family=Tourney:wght@400;700;900&family=Major+Mono+Display&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#0a0b1a;
+    --bg-2:#131532;
+    --panel:#191c3d;
+    --edge:#2a2e55;
+    --ink:#f4f2ff;
+    --mute:#8c93c2;
+    --pink:#ff3ea5;
+    --cyan:#00e5ff;
+    --magenta:#d946ef;
+    --yellow:#fff200;
+    --red:#ff2e5a;
+    --chrome-1:#f8f9fc;
+    --chrome-2:#a6abd4;
+    --chrome-3:#4a4e7a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0; background:var(--bg); color:var(--ink)}
+  body{
+    font-family:"Orbitron", sans-serif; font-weight:500;
+    font-size:14px; line-height:1.55;
+    background:
+      radial-gradient(ellipse at 15% 15%, rgba(217,70,239,.2), transparent 50%),
+      radial-gradient(ellipse at 85% 85%, rgba(0,229,255,.18), transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(255,62,165,.1), transparent 60%),
+      linear-gradient(180deg, var(--bg), var(--bg-2));
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+  /* scanlines */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:200;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 2px, transparent 2px 4px);
+    mix-blend-mode:overlay;
+  }
+
+  .wrap{ max-width:1360px; margin:0 auto; padding:0 28px; position:relative; z-index:2 }
+
+  /* Ticker */
+  .ticker{
+    background: linear-gradient(90deg, var(--pink) 0%, var(--magenta) 50%, var(--cyan) 100%);
+    color:#0a0b1a; font-weight:700;
+    padding:8px 0; overflow:hidden;
+    font-family:"Michroma",sans-serif; font-size:11px; letter-spacing:.3em; text-transform:uppercase;
+    white-space:nowrap; position:relative;
+  }
+  .ticker .run{ display:inline-block; padding-left:100%; animation: tick 24s linear infinite }
+  .ticker span{ padding:0 28px; position:relative }
+  .ticker span::before{ content:"◆"; margin-right:10px }
+  @keyframes tick{ from{ transform:translateX(0) } to{ transform:translateX(-100%) } }
+
+  /* Masthead */
+  header.site{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 0;
+    border-bottom:1px solid var(--edge);
+  }
+  .brand{
+    font-family:"Tourney", sans-serif; font-weight:900;
+    font-size:34px; letter-spacing:-.02em; line-height:.95;
+    background: linear-gradient(180deg, var(--chrome-1) 0%, var(--chrome-2) 42%, var(--chrome-3) 52%, var(--chrome-2) 60%, var(--chrome-1) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-transform:uppercase;
+    filter: drop-shadow(0 2px 0 rgba(255,62,165,.5));
+  }
+  .brand em{
+    font-style:normal;
+    background: linear-gradient(180deg, var(--cyan), var(--pink));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  nav.top{ display:flex; gap:4px }
+  nav.top a{
+    padding:9px 14px; color:var(--ink); text-decoration:none;
+    font-family:"Michroma",sans-serif; font-size:11px; letter-spacing:.24em; text-transform:uppercase;
+    border:1px solid transparent;
+    transition: all .15s ease;
+  }
+  nav.top a:hover{ border-color:var(--cyan); color:var(--cyan); box-shadow: 0 0 10px rgba(0,229,255,.3) }
+  nav.top .cart{
+    border:1px solid var(--pink); color:var(--pink);
+    box-shadow: 0 0 12px rgba(255,62,165,.4), inset 0 0 6px rgba(255,62,165,.15);
+  }
+
+  /* Hero — 80s retrofuturist grid */
+  .hero{
+    position:relative; overflow:hidden;
+    min-height:620px;
+    border-bottom:1px solid var(--edge);
+    display:grid; grid-template-columns: 1.1fr 1fr; gap:40px; align-items:center;
+    padding:60px 0 30px;
+  }
+  .hero .grid-floor{
+    position:absolute; left:-10%; right:-10%; bottom:-10%; height:70%;
+    background:
+      linear-gradient(180deg, transparent 0%, rgba(10,11,26,.4) 60%, rgba(10,11,26,.95) 100%),
+      repeating-linear-gradient(0deg, var(--cyan) 0 1px, transparent 1px 50px),
+      repeating-linear-gradient(90deg, var(--cyan) 0 1px, transparent 1px 50px);
+    transform: perspective(700px) rotateX(65deg);
+    transform-origin: 50% 100%;
+    opacity:.7;
+    pointer-events:none; z-index:1;
+  }
+  .hero .sun{
+    position:absolute; left:50%; top:14%; transform:translateX(-50%);
+    width:420px; height:420px; border-radius:50%;
+    background: radial-gradient(circle, var(--yellow) 0%, var(--pink) 40%, var(--magenta) 70%, transparent 80%);
+    opacity:.85;
+    pointer-events:none;
+    filter: blur(.5px);
+    z-index:1;
+  }
+  .hero .sun::after{
+    content:""; position:absolute; inset:0;
+    background: repeating-linear-gradient(0deg, transparent 0 30px, rgba(10,11,26,.9) 30px 36px);
+  }
+  .hero > *{ position:relative; z-index:3 }
+
+  .hero .copy{ padding:20px 0 }
+  .eye{
+    display:inline-block; padding:8px 14px;
+    background: linear-gradient(90deg, var(--pink), var(--magenta));
+    color:#fff;
+    font-family:"Michroma",sans-serif; font-size:10px; letter-spacing:.38em;
+    margin-bottom:24px; text-transform:uppercase;
+    box-shadow: 0 0 18px rgba(255,62,165,.45);
+  }
+  .hero h1{
+    margin:0 0 14px;
+    font-family:"Tourney", sans-serif; font-weight:900;
+    font-size: clamp(58px, 9vw, 126px); line-height:.85;
+    letter-spacing:-.03em; text-transform:uppercase;
+  }
+  .hero h1 .chrome{
+    background: linear-gradient(180deg, var(--chrome-1) 0%, var(--chrome-2) 40%, var(--chrome-3) 52%, var(--chrome-2) 62%, var(--chrome-1) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter: drop-shadow(0 4px 0 var(--pink)) drop-shadow(0 8px 0 var(--magenta));
+  }
+  .hero h1 .neon{
+    color:#fff;
+    text-shadow:
+      0 0 4px #fff,
+      0 0 14px var(--cyan),
+      0 0 32px var(--cyan),
+      0 0 70px rgba(0,229,255,.6);
+  }
+  .hero p.lede{
+    font-family:"Orbitron",sans-serif; font-size:15px; max-width:50ch; margin:0 0 26px;
+    color:var(--ink); opacity:.9;
+  }
+  .hero .btns{ display:flex; gap:14px; flex-wrap:wrap }
+  .btn{
+    display:inline-block; padding:14px 24px;
+    font-family:"Michroma",sans-serif; font-size:12px; letter-spacing:.28em; text-transform:uppercase;
+    text-decoration:none; color:#0a0b1a; position:relative;
+    background: linear-gradient(90deg, var(--cyan), var(--yellow));
+    border:2px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--pink), 5px 5px 0 2px var(--ink);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{ transform:translate(-2px,-2px); box-shadow: 7px 7px 0 var(--pink), 7px 7px 0 2px var(--ink) }
+  .btn.alt{ background:var(--bg-2); color:var(--cyan); border-color:var(--cyan); box-shadow: 5px 5px 0 var(--cyan) }
+  .btn.alt:hover{ color:var(--ink) }
+
+  /* Hero right — VHS cassette */
+  .hero-art{
+    position:relative;
+    background: linear-gradient(180deg, #1a1e44 0%, #0d0f28 100%);
+    border:2px solid var(--cyan);
+    padding:30px;
+    box-shadow: 0 0 40px rgba(0,229,255,.25), inset 0 0 30px rgba(217,70,239,.15);
+    min-height:460px;
+    overflow:hidden;
+  }
+  .hero-art::before{
+    /* CRT glow */
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(0,229,255,.25), transparent 55%);
+    pointer-events:none;
+  }
+  .hero-art .cassette-label{
+    position:absolute; top:20px; left:20px; right:20px;
+    font-family:"Michroma",sans-serif; font-size:10px; letter-spacing:.3em; color:var(--cyan); text-transform:uppercase;
+    display:flex; justify-content:space-between;
+  }
+  .hero-art svg{ position:relative; z-index:2; width:100%; height:auto; display:block }
+  .hero-art .tag{
+    position:absolute; bottom:18px; left:20px; right:20px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:"Major Mono Display",monospace; font-size:14px; letter-spacing:.05em; color:var(--yellow);
+    text-shadow: 0 0 10px rgba(255,242,0,.5);
+  }
+
+  /* Stats bar */
+  .stats{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    border-bottom:1px solid var(--edge);
+  }
+  .stats .s{ padding:22px 20px; border-right:1px solid var(--edge); text-align:center }
+  .stats .s:last-child{ border-right:0 }
+  .stats .s b{
+    display:block; font-family:"Tourney",sans-serif; font-weight:900; font-size:36px; letter-spacing:-.02em; line-height:1;
+    background: linear-gradient(180deg, var(--cyan), var(--pink));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .stats .s span{ font-family:"Michroma",sans-serif; font-size:10px; letter-spacing:.25em; color:var(--mute); margin-top:6px; display:block; text-transform:uppercase }
+
+  /* Section head */
+  .sec-head{
+    display:flex; justify-content:space-between; align-items:flex-end; padding:50px 0 18px;
+    border-bottom:1px solid var(--edge);
+  }
+  .sec-head h2{
+    margin:0; font-family:"Tourney",sans-serif; font-weight:900;
+    font-size: clamp(42px, 5vw, 72px); letter-spacing:-.03em; line-height:1; text-transform:uppercase;
+  }
+  .sec-head h2 .chrome{
+    background: linear-gradient(180deg, var(--chrome-1), var(--chrome-3));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .sec-head .meta{ font-family:"Michroma",sans-serif; font-size:11px; letter-spacing:.3em; color:var(--cyan); text-transform:uppercase }
+
+  /* Chips */
+  .chips{ display:flex; gap:10px; flex-wrap:wrap; padding:24px 0 }
+  .chips a{
+    padding:8px 16px; border:1px solid var(--edge); border-radius:0;
+    color:var(--ink); text-decoration:none;
+    font-family:"Michroma",sans-serif; font-size:10px; letter-spacing:.28em; text-transform:uppercase;
+    background: rgba(25,28,61,.5);
+    transition: all .18s ease;
+  }
+  .chips a:hover{ border-color:var(--cyan); color:var(--cyan); box-shadow: 0 0 12px rgba(0,229,255,.35) }
+  .chips a.on{ background:var(--cyan); color:#0a0b1a; border-color:var(--cyan) }
+
+  /* Products */
+  .grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; padding-bottom:30px }
+  .prod{
+    background: linear-gradient(180deg, var(--panel) 0%, #10122a 100%);
+    border:1px solid var(--edge);
+    position:relative; overflow:hidden;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .prod:hover{ transform:translateY(-4px); border-color:var(--pink); box-shadow: 0 10px 40px rgba(0,0,0,.5), 0 0 24px rgba(255,62,165,.35) }
+  .prod .img{
+    aspect-ratio: 1/1;
+    background:
+      radial-gradient(ellipse at 50% 100%, rgba(0,229,255,.25), transparent 55%),
+      linear-gradient(180deg, #0f1230, #1a1e44);
+    position:relative; overflow:hidden;
+    border-bottom:1px solid var(--edge);
+  }
+  .prod .img svg{ position:absolute; inset:0; width:100%; height:100%; display:block }
+  .prod .img::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:30%;
+    background: repeating-linear-gradient(0deg, rgba(0,229,255,.12) 0 1px, transparent 1px 10px);
+    transform: perspective(300px) rotateX(60deg);
+    transform-origin:50% 100%;
+    pointer-events:none;
+  }
+  .prod .flare{
+    position:absolute; top:10px; left:10px; z-index:3;
+    background: linear-gradient(90deg, var(--pink), var(--magenta));
+    color:#fff;
+    font-family:"Michroma",sans-serif; font-size:10px; letter-spacing:.22em;
+    padding:4px 8px; text-transform:uppercase;
+    box-shadow: 0 0 10px rgba(255,62,165,.5);
+  }
+  .prod .info{ padding:14px 16px 18px }
+  .prod h3{
+    margin:0 0 4px;
+    font-family:"Tourney",sans-serif; font-weight:700; font-size:16px; letter-spacing:-.01em; line-height:1.15;
+    text-transform:uppercase;
+  }
+  .prod .sub{
+    font-family:"Michroma",sans-serif; font-size:9px; letter-spacing:.28em;
+    color:var(--cyan); text-transform:uppercase; margin-bottom:10px;
+  }
+  .prod .row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:10px; border-top:1px solid var(--edge);
+  }
+  .prod .price{
+    font-family:"Tourney",sans-serif; font-weight:900; font-size:22px; letter-spacing:-.02em;
+    background: linear-gradient(180deg, var(--cyan), var(--pink));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .prod .sw{ display:flex; gap:3px }
+  .prod .sw span{ width:11px; height:11px; border-radius:50%; border:1px solid var(--edge) }
+
+  /* Feature slab */
+  .slab{
+    margin:60px 0 40px; padding:50px 44px;
+    background:
+      linear-gradient(135deg, rgba(255,62,165,.2), rgba(0,229,255,.18)),
+      linear-gradient(180deg, #14173a, #0a0c22);
+    border:1px solid var(--cyan);
+    box-shadow: 0 0 40px rgba(0,229,255,.25);
+    display:grid; grid-template-columns: 1fr 1fr; gap:40px; align-items:center;
+    position:relative; overflow:hidden;
+  }
+  .slab::before{
+    content:""; position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(0deg, rgba(0,229,255,.06) 0 2px, transparent 2px 40px);
+    pointer-events:none;
+  }
+  .slab > *{ position:relative; z-index:2 }
+  .slab h3{
+    font-family:"Tourney",sans-serif; font-weight:900; font-size:54px;
+    line-height:.9; margin:0 0 14px; letter-spacing:-.02em; text-transform:uppercase;
+  }
+  .slab h3 .chrome{
+    background: linear-gradient(180deg, var(--chrome-1), var(--chrome-3));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .slab p{ font-family:"Orbitron",sans-serif; max-width:46ch; margin:0 0 22px; opacity:.9 }
+
+  /* Footer */
+  footer{
+    margin-top:30px; padding:50px 0 30px;
+    border-top:1px solid var(--edge);
+    background: linear-gradient(180deg, var(--bg-2), var(--bg));
+  }
+  footer .grid{ grid-template-columns: 2fr 1fr 1fr 1fr; gap:40px }
+  footer h5{
+    font-family:"Michroma",sans-serif; font-size:12px; letter-spacing:.3em;
+    background: linear-gradient(90deg, var(--cyan), var(--pink));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin:0 0 12px; text-transform:uppercase;
+  }
+  footer a{ display:block; color:var(--ink); opacity:.8; text-decoration:none; padding:3px 0; font-size:13px }
+  footer a:hover{ color:var(--cyan); opacity:1 }
+  footer .big{
+    font-family:"Tourney",sans-serif; font-weight:900; font-size:40px; line-height:.9; letter-spacing:-.02em;
+    text-transform:uppercase;
+    background: linear-gradient(180deg, var(--chrome-1), var(--chrome-3));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .bottom{
+    margin-top:40px; padding-top:16px; border-top:1px solid var(--edge);
+    display:flex; justify-content:space-between;
+    font-family:"Michroma",sans-serif; font-size:10px; letter-spacing:.3em; color:var(--mute); text-transform:uppercase;
+  }
+
+  @media (max-width: 1000px){
+    .hero{ grid-template-columns:1fr }
+    .grid{ grid-template-columns:repeat(2,1fr) }
+    .slab{ grid-template-columns:1fr; padding:30px }
+    footer .grid{ grid-template-columns:1fr 1fr }
+    .stats{ grid-template-columns:1fr 1fr }
+  }
+  @media (max-width:620px){
+    .grid{ grid-template-columns:1fr }
+    header.site{ flex-direction:column; gap:20px }
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker">
+  <div class="run">
+    <span>we build excitement · since 1926</span>
+    <span>free us shipping over $75</span>
+    <span>new drop · saturday 9am</span>
+    <span>firebird · gto · trans am · judge · fiero · grand prix</span>
+    <span>not affiliated with general motors</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">Pontiac<em>/Gear</em></div>
+    <nav class="top">
+      <a href="#">Shop</a>
+      <a href="#">Firebird</a>
+      <a href="#">GTO</a>
+      <a href="#">Trans Am</a>
+      <a href="#">By Year</a>
+      <a href="#" class="cart">Cart · 0</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="sun"></div>
+    <div class="grid-floor"></div>
+    <div class="copy">
+      <span class="eye">▶ Play · 1987 Spring Collection</span>
+      <h1>
+        <span class="chrome">We Build</span><br>
+        <span class="neon">Excitement.</span>
+      </h1>
+      <p class="lede">An apparel catalog that looks like the Pontiac dealership window in 1987. Chrome wordmarks, neon price tags, split-nose grilles, and a VHS copy of Smokey and the Bandit playing on the TV in the corner.</p>
+      <div class="btns">
+        <a class="btn" href="#">Play the Tape ▶</a>
+        <a class="btn alt" href="#">Browse by Model</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="cassette-label">
+        <span>▶ PONTIAC · SD</span>
+        <span>C-90 · 1987</span>
+      </div>
+      <svg viewBox="0 0 500 360" fill="none">
+        <defs>
+          <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f8f9fc"/>
+            <stop offset="45%" stop-color="#a6abd4"/>
+            <stop offset="52%" stop-color="#4a4e7a"/>
+            <stop offset="60%" stop-color="#a6abd4"/>
+            <stop offset="100%" stop-color="#f8f9fc"/>
+          </linearGradient>
+        </defs>
+        <!-- Fiero/TA silhouette -->
+        <g transform="translate(50,100)">
+          <!-- ground shadow -->
+          <ellipse cx="200" cy="190" rx="220" ry="14" fill="#0a0b1a" opacity=".6"/>
+          <!-- body -->
+          <path d="M10,140 L10,100 Q15,70 55,58 L130,38 Q250,14 330,16 L385,32 Q405,54 405,90 L405,140 Z" fill="url(#chrome)" stroke="#00e5ff" stroke-width="2"/>
+          <!-- windshield -->
+          <path d="M100,58 Q175,26 260,18 L320,22 Q345,38 350,60 L350,80 L100,80 Z" fill="#0a0b1a"/>
+          <rect x="110" y="36" width="235" height="36" fill="#00e5ff" opacity=".3"/>
+          <!-- pop-up headlight block -->
+          <rect x="10" y="76" width="40" height="14" fill="#ff3ea5"/>
+          <!-- door cut -->
+          <line x1="200" y1="80" x2="200" y2="140" stroke="#4a4e7a" stroke-width="1"/>
+          <line x1="310" y1="80" x2="310" y2="140" stroke="#4a4e7a" stroke-width="1"/>
+          <!-- side pinstripe -->
+          <rect x="12" y="110" width="390" height="4" fill="#ff3ea5"/>
+          <rect x="12" y="116" width="390" height="2" fill="#d946ef"/>
+          <!-- wheels -->
+          <circle cx="80" cy="150" r="28" fill="#0a0b1a" stroke="#00e5ff" stroke-width="2"/>
+          <circle cx="80" cy="150" r="14" fill="#4a4e7a"/>
+          <circle cx="80" cy="150" r="5" fill="#ff3ea5"/>
+          <circle cx="340" cy="150" r="28" fill="#0a0b1a" stroke="#00e5ff" stroke-width="2"/>
+          <circle cx="340" cy="150" r="14" fill="#4a4e7a"/>
+          <circle cx="340" cy="150" r="5" fill="#ff3ea5"/>
+          <!-- taillight -->
+          <rect x="388" y="90" width="16" height="16" fill="#fff200"/>
+          <!-- arrowhead badge -->
+          <path d="M210,86 L230,98 L210,110 L190,98 Z" fill="#ff3ea5"/>
+        </g>
+      </svg>
+      <div class="tag">
+        <span>&gt; LOADING: TRANS_AM.IMG</span>
+        <span>●REC</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="s"><b>62</b><span>designs live</span></div>
+    <div class="s"><b>1926</b><span>division born</span></div>
+    <div class="s"><b>2010</b><span>last car built</span></div>
+    <div class="s"><b>∞</b><span>excitement shipped</span></div>
+  </div>
+
+  <div class="sec-head">
+    <h2>Fresh <span class="chrome">Drops</span></h2>
+    <div class="meta">▶ Side A · Track 01</div>
+  </div>
+
+  <div class="chips">
+    <a class="on" href="#">All</a>
+    <a href="#">Firebird</a>
+    <a href="#">Trans Am</a>
+    <a href="#">GTO</a>
+    <a href="#">Judge</a>
+    <a href="#">Fiero</a>
+    <a href="#">Grand Prix</a>
+    <a href="#">'64–'74</a>
+    <a href="#">'77–'81</a>
+    <a href="#">'82–'92</a>
+  </div>
+
+  <div class="grid">
+    <article class="prod">
+      <span class="flare">NEW</span>
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <text x="200" y="170" font-family="Tourney" font-weight="900" font-size="68" text-anchor="middle" fill="#fff" letter-spacing="-3" style="filter:drop-shadow(0 0 16px #00e5ff)">PONTIAC</text>
+          <text x="200" y="230" font-family="Major Mono Display" font-size="36" text-anchor="middle" fill="#ff3ea5" style="filter:drop-shadow(0 0 10px #ff3ea5)">division</text>
+          <rect x="80" y="260" width="240" height="2" fill="#00e5ff"/>
+          <text x="200" y="290" font-family="Michroma" font-size="11" text-anchor="middle" fill="#fff200" letter-spacing="6">EST. 1926 · RIP 2010</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h3>Division Tee</h3>
+        <div class="sub">— tribute · black —</div>
+        <div class="row"><span class="price">$34</span><div class="sw"><span style="background:#0a0b1a"></span><span style="background:#ff3ea5"></span></div></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <g transform="translate(200,200)">
+            <path d="M0,-20 C-60,-60 -140,-60 -180,-30 C-140,-40 -80,-20 -40,0 L-130,10 C-90,20 -50,30 -20,40 L-100,70 C-60,60 -30,50 0,30 C30,50 60,60 100,70 L20,40 C50,30 90,20 130,10 L40,0 C80,-20 140,-40 180,-30 C140,-60 60,-60 0,-20 Z" fill="#ff3ea5" style="filter:drop-shadow(0 0 10px #ff3ea5)"/>
+            <path d="M-10,-30 L10,-70 L28,-46 L18,-38 L20,-30 L10,-26 Z" fill="#00e5ff"/>
+          </g>
+          <text x="200" y="340" font-family="Tourney" font-weight="900" font-size="20" text-anchor="middle" fill="#00e5ff" letter-spacing="4">FIREBIRD // NEON</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h3>Firebird · Neon Cut</h3>
+        <div class="sub">— hoodie · midnight —</div>
+        <div class="row"><span class="price">$68</span><div class="sw"><span style="background:#0a0b1a"></span><span style="background:#ff3ea5"></span></div></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <span class="flare">HOT</span>
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <text x="200" y="180" font-family="Tourney" font-weight="900" font-size="80" text-anchor="middle" fill="#00e5ff" letter-spacing="-3" style="filter:drop-shadow(0 0 10px #00e5ff)">GTO</text>
+          <text x="200" y="240" font-family="Major Mono Display" font-size="40" text-anchor="middle" fill="#ff3ea5" style="filter:drop-shadow(0 0 8px #ff3ea5)">'64</text>
+          <text x="200" y="290" font-family="Michroma" font-size="11" text-anchor="middle" fill="#fff200" letter-spacing="6">WHERE IT ALL STARTED</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h3>GTO '64 Tee</h3>
+        <div class="sub">— era 01 · chrome —</div>
+        <div class="row"><span class="price">$34</span><div class="sw"><span style="background:#0a0b1a"></span><span style="background:#00e5ff"></span><span style="background:#ff3ea5"></span></div></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <rect x="60" y="140" width="280" height="120" fill="none" stroke="#d946ef" stroke-width="2" style="filter:drop-shadow(0 0 8px #d946ef)"/>
+          <text x="200" y="210" font-family="Michroma" font-size="30" text-anchor="middle" fill="#fff" letter-spacing="4" style="filter:drop-shadow(0 0 10px #d946ef)">MIAMI · 87</text>
+          <text x="200" y="300" font-family="Tourney" font-weight="900" font-size="26" text-anchor="middle" fill="#fff200" letter-spacing="2" style="filter:drop-shadow(0 0 6px #fff200)">GRAND PRIX</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h3>Grand Prix Miami Cap</h3>
+        <div class="sub">— washed neon —</div>
+        <div class="row"><span class="price">$34</span><div class="sw"><span style="background:#d946ef"></span><span style="background:#0a0b1a"></span></div></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <rect x="40" y="40" width="320" height="320" fill="#10122a" stroke="#00e5ff" stroke-width="2"/>
+          <text x="200" y="110" font-family="Michroma" font-size="14" text-anchor="middle" fill="#00e5ff" letter-spacing="6">PONTIAC · DIVISION</text>
+          <rect x="80" y="130" width="240" height="2" fill="#ff3ea5"/>
+          <g font-family="Major Mono Display" font-size="14" fill="#fff">
+            <text x="80" y="170">&gt; FIREBIRD</text><text x="320" y="170" text-anchor="end" fill="#00e5ff">82–92</text>
+            <text x="80" y="200">&gt; TRANS AM</text><text x="320" y="200" text-anchor="end" fill="#00e5ff">77–81</text>
+            <text x="80" y="230">&gt; GTO</text><text x="320" y="230" text-anchor="end" fill="#00e5ff">64–74</text>
+            <text x="80" y="260">&gt; GRAND PRIX</text><text x="320" y="260" text-anchor="end" fill="#00e5ff">69–87</text>
+            <text x="80" y="290">&gt; FIERO</text><text x="320" y="290" text-anchor="end" fill="#ff3ea5">84–88</text>
+          </g>
+        </svg>
+      </div>
+      <div class="info">
+        <h3>Model Codes Poster</h3>
+        <div class="sub">— 24×36 · archival —</div>
+        <div class="row"><span class="price">$52</span><div class="sw"><span style="background:#10122a"></span></div></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <rect x="100" y="60" width="200" height="260" rx="10" fill="#0f1230" stroke="#d946ef"/>
+          <rect x="100" y="80" width="200" height="36" fill="#ff3ea5"/>
+          <text x="200" y="104" font-family="Tourney" font-weight="900" font-size="16" text-anchor="middle" fill="#fff" letter-spacing="2">PONTIAC</text>
+          <text x="200" y="210" font-family="Major Mono Display" font-size="28" text-anchor="middle" fill="#00e5ff" style="filter:drop-shadow(0 0 6px #00e5ff)">fuel</text>
+          <text x="200" y="250" font-family="Michroma" font-size="9" text-anchor="middle" fill="#fff200" letter-spacing="4">HIGH OCTANE</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h3>High Octane Mug</h3>
+        <div class="sub">— stainless · 16 oz —</div>
+        <div class="row"><span class="price">$28</span><div class="sw"><span style="background:#0f1230"></span><span style="background:#a6abd4"></span></div></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <span class="flare">LIMITED</span>
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <text x="200" y="160" font-family="Tourney" font-weight="900" font-size="74" text-anchor="middle" fill="#fff" letter-spacing="-3" style="filter:drop-shadow(0 0 14px #d946ef)">FIERO</text>
+          <rect x="80" y="180" width="240" height="2" fill="#00e5ff"/>
+          <text x="200" y="220" font-family="Major Mono Display" font-size="30" text-anchor="middle" fill="#fff200" style="filter:drop-shadow(0 0 6px #fff200)">84—88</text>
+          <text x="200" y="270" font-family="Michroma" font-size="11" text-anchor="middle" fill="#00e5ff" letter-spacing="6">MID-ENGINED · OUR WAY</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h3>Fiero Memorial Tee</h3>
+        <div class="sub">— mid-engined cult —</div>
+        <div class="row"><span class="price">$34</span><div class="sw"><span style="background:#0a0b1a"></span><span style="background:#d946ef"></span></div></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <text x="200" y="180" font-family="Tourney" font-weight="900" font-size="48" text-anchor="middle" fill="#fff" letter-spacing="-2" style="filter:drop-shadow(0 0 10px #00e5ff)">SMOKEY</text>
+          <text x="200" y="230" font-family="Major Mono Display" font-size="30" text-anchor="middle" fill="#ff3ea5" style="filter:drop-shadow(0 0 6px #ff3ea5)">&amp; the cotton</text>
+          <rect x="80" y="260" width="240" height="2" fill="#fff200"/>
+          <text x="200" y="290" font-family="Michroma" font-size="11" text-anchor="middle" fill="#fff200" letter-spacing="6">BANDIT · 1977</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h3>Smokey &amp; The Cotton</h3>
+        <div class="sub">— '77 T/A tribute —</div>
+        <div class="row"><span class="price">$34</span><div class="sw"><span style="background:#0a0b1a"></span><span style="background:#fff200"></span></div></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Slab -->
+  <section class="slab">
+    <div>
+      <span class="eye">// 01 — Commissions Online</span>
+      <h3>Your <span class="chrome">Pontiac,</span><br>in the 80s dealership spread.</h3>
+      <p>Send a photo of your car and the year. We'll draw it in this issue's neon/chrome/grid style and ship you a signed 18×24 print. Four slots open this month.</p>
+      <a class="btn" href="#">Start a Commission ▶</a>
+    </div>
+    <div>
+      <svg viewBox="0 0 500 340" fill="none" style="width:100%">
+        <rect x="10" y="10" width="480" height="320" fill="#0a0c22" stroke="#00e5ff" stroke-width="2"/>
+        <rect x="30" y="30" width="440" height="280" fill="none" stroke="#ff3ea5" stroke-width="1" stroke-dasharray="6 6"/>
+        <text x="250" y="160" font-family="Tourney" font-weight="900" font-size="42" text-anchor="middle" fill="#fff" letter-spacing="-2" style="filter:drop-shadow(0 0 10px #ff3ea5)">PONTIAC</text>
+        <text x="250" y="210" font-family="Major Mono Display" font-size="26" text-anchor="middle" fill="#00e5ff" style="filter:drop-shadow(0 0 6px #00e5ff)">we build excitement</text>
+        <text x="250" y="260" font-family="Michroma" font-size="12" text-anchor="middle" fill="#fff200" letter-spacing="6" style="filter:drop-shadow(0 0 4px #fff200)">— VOLUME 01 —</text>
+      </svg>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="big">Pontiac/Gear</div>
+        <p style="margin:10px 0 0; font-family:'Michroma',monospace; font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:var(--mute)">▶ the excitement division</p>
+        <p style="margin-top:14px; max-width:36ch; font-size:13px">A fan-run apparel catalog for the dealership window that never closed. Not affiliated with General Motors.</p>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <a href="#">All Drops</a>
+        <a href="#">New Arrivals</a>
+        <a href="#">Apparel</a>
+        <a href="#">Prints</a>
+      </div>
+      <div>
+        <h5>Models</h5>
+        <a href="#">Firebird</a>
+        <a href="#">Trans Am</a>
+        <a href="#">GTO</a>
+        <a href="#">Grand Prix</a>
+        <a href="#">Fiero</a>
+      </div>
+      <div>
+        <h5>Division</h5>
+        <a href="#">About</a>
+        <a href="#">Commissions</a>
+        <a href="#">Shipping</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Pontiac Gear Co.</span>
+      <span>▶ the tape keeps rolling</span>
+      <span>// not affiliated with GM</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

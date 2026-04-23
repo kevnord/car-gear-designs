@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pontiac Gear — Race Day Livery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Racing+Sans+One&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,600&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --paper:#f5f3ee;
+    --paper-2:#e6e2d6;
+    --ink:#0a0c10;
+    --blue:#1260b8;
+    --blue-deep:#0a3f84;
+    --red:#c8102e;
+    --red-deep:#8c0b21;
+    --yellow:#ffc72c;
+    --mute:#5a5e68;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Barlow Condensed", sans-serif;
+    font-size:16px; line-height:1.5;
+  }
+
+  /* Checker top */
+  .checker{
+    height:18px;
+    background:
+      repeating-linear-gradient(90deg, var(--ink) 0 18px, var(--paper) 18px 36px);
+  }
+
+  .wrap{ max-width:1360px; margin:0 auto; padding:0 28px; position:relative }
+
+  /* Pit wall status */
+  .pit{
+    background:var(--ink); color:var(--paper);
+    padding:10px 0;
+    font-family:"Share Tech Mono", monospace; font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .pit .green{ color:#22c55e }
+  .pit .green::before{ content:"●"; margin-right:8px; animation: blink 1.4s infinite }
+  .pit .yellow{ color:var(--yellow) }
+  @keyframes blink{ 50%{ opacity:.2 } }
+
+  /* Header */
+  header.site{
+    display:grid; grid-template-columns:1fr auto 1fr;
+    align-items:center; gap:30px;
+    padding:22px 0; border-bottom:2px solid var(--ink);
+  }
+  header .left, header .right{ display:flex; gap:4px }
+  header .right{ justify-content:flex-end }
+  header a.nav{
+    padding:8px 14px; color:var(--ink); text-decoration:none;
+    font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:15px; letter-spacing:.16em; text-transform:uppercase;
+  }
+  header a.nav:hover{ color:var(--red) }
+  header a.cart{
+    background:var(--red); color:var(--paper);
+    padding:10px 16px; border:2px solid var(--red-deep);
+  }
+  .brand{
+    display:flex; align-items:center; gap:14px;
+    justify-content:center;
+  }
+  .brand .numplate{
+    width:56px; height:56px;
+    background:var(--ink); color:var(--yellow);
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Racing Sans One",sans-serif; font-size:28px;
+    border:3px solid var(--paper); box-shadow: 0 0 0 2px var(--ink);
+  }
+  .brand .name{
+    font-family:"Racing Sans One", sans-serif;
+    font-size:32px; line-height:.95; letter-spacing:-.01em;
+    color:var(--ink);
+  }
+  .brand .name em{ font-style:italic; color:var(--red) }
+  .brand .name small{
+    display:block; font-family:"Bebas Neue",sans-serif; font-size:11px; letter-spacing:.36em; color:var(--mute); font-style:normal;
+    margin-top:2px;
+  }
+
+  /* Hero — race car livery poster */
+  .hero{
+    position:relative;
+    padding:50px 0 30px;
+    display:grid; grid-template-columns: 1fr 1.25fr; gap:40px; align-items:stretch;
+    border-bottom:4px solid var(--ink);
+  }
+  .eye{
+    display:inline-block; padding:6px 10px;
+    background:var(--red); color:var(--paper);
+    font-family:"Bebas Neue",sans-serif; font-size:13px; letter-spacing:.28em; text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    margin:0 0 14px;
+    font-family:"Racing Sans One", sans-serif;
+    font-size: clamp(54px, 7.5vw, 108px); line-height:.92;
+    letter-spacing:-.02em; text-transform:uppercase;
+  }
+  .hero h1 .blue{ color:var(--blue) }
+  .hero h1 .red{ color:var(--red) }
+  .hero h1 em{ font-style:italic }
+  .hero p.lede{
+    font-family:"Barlow Condensed",sans-serif; font-weight:400; font-size:18px; line-height:1.55;
+    max-width:48ch; margin:0 0 22px;
+  }
+  .hero .byline{
+    font-family:"Share Tech Mono",monospace; font-size:11px; letter-spacing:.25em; color:var(--mute); text-transform:uppercase;
+    display:flex; gap:22px; padding-top:14px; border-top:1px solid var(--ink);
+  }
+  .hero .byline b{ color:var(--ink) }
+  .stats{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    border-top:2px solid var(--ink); border-bottom:2px solid var(--ink);
+    margin:22px 0;
+  }
+  .stats .s{
+    padding:14px 16px; border-right:1px solid rgba(0,0,0,.15);
+  }
+  .stats .s:last-child{ border-right:0 }
+  .stats .s b{
+    font-family:"Racing Sans One",sans-serif; font-size:30px; letter-spacing:-.02em; line-height:1;
+    color:var(--red); display:block;
+  }
+  .stats .s span{
+    font-family:"Bebas Neue",sans-serif; font-size:11px; letter-spacing:.2em; color:var(--mute);
+    margin-top:4px; display:block; text-transform:uppercase;
+  }
+  .btn-row{ display:flex; gap:14px; flex-wrap:wrap }
+  .btn{
+    display:inline-block; padding:14px 22px;
+    font-family:"Bebas Neue",sans-serif; font-size:16px; letter-spacing:.26em; text-transform:uppercase;
+    text-decoration:none; color:var(--paper);
+    background:var(--blue);
+    border:2px solid var(--blue-deep);
+    box-shadow: 5px 5px 0 var(--ink);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{ transform:translate(-2px,-2px); box-shadow: 7px 7px 0 var(--ink) }
+  .btn.alt{ background:var(--red); border-color:var(--red-deep) }
+
+  /* Hero race car */
+  .livery{
+    position:relative;
+    background:
+      linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+    border:2px solid var(--ink);
+    padding:28px;
+    min-height:560px;
+    overflow:hidden;
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+  .livery::before{
+    /* stripes bg */
+    content:""; position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(45deg, transparent 0 18px, rgba(10,12,16,.03) 18px 20px);
+    pointer-events:none;
+  }
+  .livery .header-strip{
+    position:absolute; top:0; left:0; right:0; height:30px;
+    background:var(--ink); color:var(--paper);
+    display:flex; align-items:center; justify-content:space-between; padding:0 16px;
+    font-family:"Share Tech Mono",monospace; font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+  }
+  .livery svg{ display:block; width:100%; margin-top:40px }
+  .livery .sponsor-row{
+    display:flex; gap:10px; margin-top:20px; align-items:center; justify-content:center;
+    flex-wrap:wrap;
+  }
+  .livery .sponsor{
+    padding:6px 12px;
+    background:var(--ink); color:var(--paper);
+    font-family:"Bebas Neue",sans-serif; font-size:13px; letter-spacing:.2em; text-transform:uppercase;
+  }
+  .livery .sponsor.red{ background:var(--red) }
+  .livery .sponsor.blue{ background:var(--blue) }
+  .livery .sponsor.yellow{ background:var(--yellow); color:var(--ink) }
+  .livery .finish{
+    position:absolute; bottom:0; left:0; right:0; height:22px;
+    background:
+      repeating-linear-gradient(90deg, var(--ink) 0 22px, var(--paper) 22px 44px);
+  }
+
+  /* Pit board — horizontal leaderboard */
+  .pit-board{
+    margin:40px 0 20px; padding:20px 24px;
+    background:var(--ink); color:var(--paper);
+    display:grid; grid-template-columns: repeat(5, 1fr) auto;
+    gap:20px; align-items:center;
+    border:2px solid var(--ink);
+  }
+  .pit-board .entry{ display:flex; align-items:center; gap:10px }
+  .pit-board .entry .pos{
+    width:30px; height:30px; display:flex; align-items:center; justify-content:center;
+    background:var(--paper); color:var(--ink);
+    font-family:"Racing Sans One",sans-serif; font-size:16px;
+  }
+  .pit-board .entry .name{
+    font-family:"Bebas Neue",sans-serif; font-size:15px; letter-spacing:.1em; text-transform:uppercase;
+  }
+  .pit-board .entry .name em{ color:var(--yellow); font-style:normal; display:block; font-size:11px; letter-spacing:.22em }
+  .pit-board .lap-time{
+    font-family:"Share Tech Mono",monospace; font-size:11px; letter-spacing:.18em; color:var(--yellow);
+  }
+
+  /* Section head */
+  .sec-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    padding:40px 0 18px; border-bottom:2px solid var(--ink);
+  }
+  .sec-head h2{
+    margin:0; font-family:"Racing Sans One",sans-serif;
+    font-size: clamp(38px, 5vw, 64px); letter-spacing:-.02em; line-height:1; text-transform:uppercase;
+  }
+  .sec-head h2 em{ font-style:italic; color:var(--red) }
+  .sec-head .meta{
+    font-family:"Share Tech Mono",monospace; font-size:11px; letter-spacing:.25em; color:var(--mute); text-transform:uppercase;
+  }
+
+  /* Products */
+  .grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:18px;
+    padding:24px 0 30px;
+  }
+  .prod{
+    background:var(--paper);
+    border:2px solid var(--ink);
+    position:relative;
+    transition: transform .18s ease, box-shadow .18s ease;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .prod:hover{ transform:translate(-2px,-2px); box-shadow: 8px 8px 0 var(--red) }
+  .prod .img{
+    aspect-ratio: 4/5;
+    background:var(--paper-2);
+    position:relative; overflow:hidden;
+    border-bottom:2px solid var(--ink);
+  }
+  .prod .img svg{ position:absolute; inset:0; width:100%; height:100%; display:block }
+  .prod .num-badge{
+    position:absolute; top:8px; left:8px; z-index:3;
+    width:40px; height:40px;
+    background:var(--ink); color:var(--yellow);
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Racing Sans One",sans-serif; font-size:20px;
+    border:2px solid var(--paper); box-shadow: 0 0 0 2px var(--ink);
+  }
+  .prod .checker-strip{
+    position:absolute; bottom:0; left:0; right:0; height:10px;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 10px, var(--paper) 10px 20px);
+  }
+  .prod .meta{ padding:16px 18px 18px }
+  .prod .sub{
+    font-family:"Share Tech Mono",monospace; font-size:10px; letter-spacing:.25em; text-transform:uppercase;
+    color:var(--red); margin-bottom:4px;
+  }
+  .prod h3{
+    margin:0 0 6px; font-family:"Racing Sans One",sans-serif; font-size:18px; line-height:1.1;
+    letter-spacing:-.01em; text-transform:uppercase;
+  }
+  .prod .row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-top:8px; padding-top:8px; border-top:1px solid var(--ink);
+  }
+  .prod .price{
+    font-family:"Racing Sans One",sans-serif; font-size:24px; letter-spacing:-.02em; color:var(--blue);
+  }
+  .prod .sw{ display:flex; gap:3px }
+  .prod .sw span{ width:12px; height:12px; border:1px solid var(--ink); border-radius:50% }
+
+  /* Sponsor band */
+  .sponsor-band{
+    margin:40px 0 20px; padding:26px 30px;
+    background:var(--blue); color:var(--paper);
+    display:grid; grid-template-columns: repeat(6, 1fr); gap:30px; align-items:center;
+    border:2px solid var(--blue-deep);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .sponsor-band .lbl{
+    grid-column: span 1;
+    font-family:"Bebas Neue",sans-serif; font-size:20px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--yellow);
+  }
+  .sponsor-band .names{
+    grid-column: span 5;
+    display:flex; flex-wrap:wrap; gap:18px 28px;
+    font-family:"Bebas Neue",sans-serif; letter-spacing:.18em; font-size:18px; text-transform:uppercase;
+  }
+  .sponsor-band .names span{ opacity:.9 }
+
+  /* Driver card / commission */
+  .driver{
+    display:grid; grid-template-columns: 1fr 1fr;
+    border:2px solid var(--ink); margin:30px 0 20px;
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .driver .photo{
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-deep) 100%);
+    position:relative; min-height:360px; overflow:hidden;
+  }
+  .driver .photo svg{ position:absolute; inset:0; width:100%; height:100%; display:block }
+  .driver .info{
+    padding:40px; background:var(--paper); position:relative;
+  }
+  .driver .info::before{
+    content:""; position:absolute; top:0; bottom:0; left:0; width:8px;
+    background: repeating-linear-gradient(0deg, var(--ink) 0 12px, var(--paper) 12px 24px);
+  }
+  .driver .tag{
+    display:inline-block; padding:4px 10px; background:var(--red); color:var(--paper);
+    font-family:"Bebas Neue",sans-serif; letter-spacing:.24em; font-size:13px; text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .driver h3{
+    margin:0 0 10px; font-family:"Racing Sans One",sans-serif; font-size:44px; line-height:.95;
+    letter-spacing:-.02em; text-transform:uppercase;
+  }
+  .driver h3 em{ font-style:italic; color:var(--red) }
+  .driver p{ max-width:42ch; font-size:16px; margin:0 0 16px }
+  .driver .data{
+    display:grid; grid-template-columns: 1fr 1fr; gap:14px;
+    padding-top:16px; border-top:1px solid var(--ink);
+  }
+  .driver .data b{ font-family:"Racing Sans One",sans-serif; font-size:22px; letter-spacing:-.02em; display:block; color:var(--blue) }
+  .driver .data span{ font-family:"Share Tech Mono",monospace; font-size:10px; letter-spacing:.22em; color:var(--mute); text-transform:uppercase }
+
+  /* Footer */
+  footer{
+    margin-top:20px; padding:40px 0 26px;
+    background:var(--ink); color:var(--paper);
+    border-top: 8px solid var(--yellow);
+    position:relative;
+  }
+  footer::before{
+    content:""; position:absolute; top:-16px; left:0; right:0; height:8px;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 20px, var(--paper) 20px 40px);
+  }
+  footer .inner{
+    max-width:1360px; margin:0 auto; padding:0 28px;
+    display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap:32px;
+  }
+  footer h5{
+    font-family:"Bebas Neue",sans-serif; font-size:16px; letter-spacing:.3em; color:var(--yellow);
+    margin:0 0 12px; text-transform:uppercase;
+  }
+  footer a{ display:block; color:var(--paper); text-decoration:none; padding:3px 0; opacity:.85; font-size:14px; font-family:"Barlow Condensed",sans-serif }
+  footer a:hover{ color:var(--yellow); opacity:1 }
+  footer .big{
+    font-family:"Racing Sans One",sans-serif; font-size:40px; letter-spacing:-.01em; line-height:.9;
+    text-transform:uppercase;
+  }
+  footer .big em{ color:var(--red); font-style:italic }
+  .bottom{
+    max-width:1360px; margin:30px auto 0; padding:14px 28px 0;
+    border-top:1px solid rgba(255,255,255,.15);
+    display:flex; justify-content:space-between;
+    font-family:"Share Tech Mono",monospace; font-size:11px; letter-spacing:.25em; text-transform:uppercase; opacity:.75;
+  }
+
+  @media (max-width:1000px){
+    .hero{ grid-template-columns:1fr }
+    .grid{ grid-template-columns:repeat(2,1fr) }
+    .pit-board{ grid-template-columns:1fr 1fr }
+    .driver{ grid-template-columns:1fr }
+    .sponsor-band{ grid-template-columns:1fr }
+    footer .inner{ grid-template-columns:1fr 1fr }
+  }
+  @media (max-width:620px){
+    .grid{ grid-template-columns:1fr }
+    header.site{ grid-template-columns:1fr; gap:14px }
+    header .left, header .right{ justify-content:center; flex-wrap:wrap }
+  }
+</style>
+</head>
+<body>
+
+<div class="checker"></div>
+
+<div class="pit">
+  <div class="wrap" style="display:flex; justify-content:space-between; padding:0 28px; width:100%">
+    <span class="green">TRACK: GREEN · SHIPPING OPEN</span>
+    <span>// PONTIAC GEAR · RACE DAY LIVERY · 2026</span>
+    <span class="yellow">★ FREE US SHIPPING OVER $75 ★</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="site">
+    <div class="left">
+      <a class="nav" href="#">Shop</a>
+      <a class="nav" href="#">Drivers</a>
+      <a class="nav" href="#">Pit Lane</a>
+    </div>
+    <div class="brand">
+      <div class="numplate">43</div>
+      <div class="name">Pontiac<em>/Gear</em><small>★ RACE DAY COLLECTION ★</small></div>
+    </div>
+    <div class="right">
+      <a class="nav" href="#">Gallery</a>
+      <a class="nav" href="#">Search</a>
+      <a class="cart" href="#">Cart · 0</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <span class="eye">Race Day · Round 01 · Daytona</span>
+      <h1>From the <span class="blue">front</span><br>to the <span class="red">flag.</span><br><em>On cotton.</em></h1>
+      <p class="lede">Apparel, prints, and decals for every Pontiac that ever wore a number on the door — from the Petty Blue Grand Prix at Daytona to the Firehawk you saw at Watkins Glen. Hand-drawn liveries, printed on the good stuff.</p>
+      <div class="stats">
+        <div class="s"><b>43</b><span>Liveries</span></div>
+        <div class="s"><b>7</b><span>Tracks</span></div>
+        <div class="s"><b>200</b><span>MPH</span></div>
+        <div class="s"><b>1</b><span>Box</span></div>
+      </div>
+      <div class="byline">
+        <span>By <b>Pontiac Gear Racing</b></span>
+        <span>Driver 43 · Crew Chief A.K.</span>
+        <span>Round 01</span>
+      </div>
+      <div class="btn-row" style="margin-top:18px">
+        <a class="btn" href="#">Shop Livery Collection</a>
+        <a class="btn alt" href="#">Browse by Number</a>
+      </div>
+    </div>
+    <div class="livery">
+      <div class="header-strip">
+        <span>★ LIVERY #43 · PETTY TRIBUTE</span>
+        <span>SCALE 1 : 24</span>
+      </div>
+      <svg viewBox="0 0 800 400" fill="none">
+        <!-- ground shadow -->
+        <ellipse cx="400" cy="350" rx="330" ry="18" fill="#0a0c10" opacity=".35"/>
+        <!-- body -->
+        <g transform="translate(80,120)">
+          <!-- chassis -->
+          <path d="M10,180 L10,130 Q20,90 70,78 L200,54 Q350,38 470,50 L560,80 Q620,100 620,140 L620,180 Z" fill="#1260b8" stroke="#0a0c10" stroke-width="3"/>
+          <!-- Petty blue/red split -->
+          <path d="M220,54 L430,44 L540,56 Q620,70 620,140 L620,160 L620,180 L10,180 L10,140 Q12,130 18,126 Z" fill="#1260b8"/>
+          <path d="M10,180 L10,140 Q18,122 70,116 L200,100 Q410,80 470,94 L560,118 L620,140 L620,170 L10,180 Z" fill="#c8102e" stroke="#0a0c10" stroke-width="2"/>
+          <!-- windshield -->
+          <path d="M160,70 Q230,40 340,34 L450,38 Q490,48 510,76 L510,100 L180,100 Z" fill="#0a0c10"/>
+          <rect x="180" y="78" width="320" height="22" fill="#1260b8" opacity=".6"/>
+          <!-- stickers / numbers -->
+          <circle cx="310" cy="140" r="32" fill="#ffc72c" stroke="#0a0c10" stroke-width="3"/>
+          <text x="310" y="154" font-family="Racing Sans One" font-size="36" text-anchor="middle" fill="#0a0c10">43</text>
+          <!-- door name -->
+          <text x="430" y="144" font-family="Bebas Neue" font-size="18" fill="#ffc72c" letter-spacing="4">PONTIAC</text>
+          <!-- sponsor strip -->
+          <rect x="10" y="170" width="600" height="6" fill="#ffc72c"/>
+          <rect x="10" y="178" width="600" height="3" fill="#0a0c10"/>
+          <!-- wheels -->
+          <circle cx="130" cy="188" r="36" fill="#0a0c10"/>
+          <circle cx="130" cy="188" r="20" fill="#c8102e"/>
+          <circle cx="130" cy="188" r="6" fill="#ffc72c"/>
+          <circle cx="510" cy="188" r="36" fill="#0a0c10"/>
+          <circle cx="510" cy="188" r="20" fill="#c8102e"/>
+          <circle cx="510" cy="188" r="6" fill="#ffc72c"/>
+          <!-- roof number -->
+          <text x="310" y="60" font-family="Racing Sans One" font-size="24" text-anchor="middle" fill="#ffc72c">43</text>
+        </g>
+      </svg>
+      <div class="sponsor-row">
+        <span class="sponsor red">STP</span>
+        <span class="sponsor yellow">GOODYEAR</span>
+        <span class="sponsor">UNION 76</span>
+        <span class="sponsor blue">PONTIAC</span>
+        <span class="sponsor yellow">HOLLEY</span>
+      </div>
+      <div class="finish"></div>
+    </div>
+  </section>
+
+  <!-- Pit board -->
+  <section class="pit-board">
+    <div class="entry">
+      <span class="pos">01</span>
+      <div class="name">#43 · Grand Prix<em>Petty Tribute</em></div>
+    </div>
+    <div class="entry">
+      <span class="pos">02</span>
+      <div class="name">#77 · Trans Am<em>Smokey Run</em></div>
+    </div>
+    <div class="entry">
+      <span class="pos">03</span>
+      <div class="name">#00 · GTO Stock<em>1969 Judge</em></div>
+    </div>
+    <div class="entry">
+      <span class="pos">04</span>
+      <div class="name">#2 · Firebird<em>Trans Am SCCA</em></div>
+    </div>
+    <div class="entry">
+      <span class="pos">05</span>
+      <div class="name">#9 · Firehawk<em>Glen 1994</em></div>
+    </div>
+    <div class="lap-time">// LAP 42 / 200<br>BEST: 1:28.004</div>
+  </section>
+
+  <div class="sec-head">
+    <h2>The <em>Grid</em></h2>
+    <div class="meta">// Starting order · 2026 season</div>
+  </div>
+
+  <!-- Products -->
+  <div class="grid">
+    <article class="prod">
+      <div class="num-badge">43</div>
+      <div class="img">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#1260b8"/>
+          <rect x="0" y="300" width="400" height="100" fill="#c8102e"/>
+          <circle cx="200" cy="200" r="90" fill="#ffc72c" stroke="#0a0c10" stroke-width="4"/>
+          <text x="200" y="230" font-family="Racing Sans One" font-size="110" text-anchor="middle" fill="#0a0c10">43</text>
+          <text x="200" y="440" font-family="Bebas Neue" font-size="14" text-anchor="middle" fill="#ffc72c" letter-spacing="8">PETTY BLUE · '73</text>
+        </svg>
+        <div class="checker-strip"></div>
+      </div>
+      <div class="meta">
+        <div class="sub">— Tee · Petty Tribute —</div>
+        <h3>#43 Grand Prix</h3>
+        <div class="row"><span class="price">$34</span><div class="sw"><span style="background:#1260b8"></span><span style="background:#f5f3ee"></span><span style="background:#0a0c10"></span></div></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="num-badge">77</div>
+      <div class="img">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#0a0c10"/>
+          <rect x="0" y="200" width="400" height="80" fill="#ffc72c"/>
+          <text x="200" y="260" font-family="Racing Sans One" font-size="72" text-anchor="middle" fill="#0a0c10">TRANS AM</text>
+          <text x="200" y="340" font-family="Bebas Neue" font-size="22" text-anchor="middle" fill="#ffc72c" letter-spacing="10">SMOKEY RUN</text>
+          <rect x="80" y="360" width="240" height="3" fill="#c8102e"/>
+          <text x="200" y="400" font-family="Share Tech Mono" font-size="11" text-anchor="middle" fill="#f5f3ee" letter-spacing="6">1977 · BANDIT LIVERY</text>
+        </svg>
+        <div class="checker-strip"></div>
+      </div>
+      <div class="meta">
+        <div class="sub">— Hoodie · '77 TA —</div>
+        <h3>#77 Smokey Run</h3>
+        <div class="row"><span class="price">$68</span><div class="sw"><span style="background:#0a0c10"></span><span style="background:#ffc72c"></span></div></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="num-badge">00</div>
+      <div class="img">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#c8102e"/>
+          <rect x="0" y="140" width="400" height="220" fill="#f5f3ee"/>
+          <text x="200" y="230" font-family="Racing Sans One" font-size="74" text-anchor="middle" fill="#0a0c10" letter-spacing="-2">THE</text>
+          <text x="200" y="310" font-family="Racing Sans One" font-size="80" text-anchor="middle" fill="#c8102e" letter-spacing="-2">JUDGE</text>
+          <rect x="60" y="380" width="280" height="3" fill="#0a0c10"/>
+          <text x="200" y="420" font-family="Bebas Neue" font-size="14" text-anchor="middle" fill="#f5f3ee" letter-spacing="8">PONTIAC GTO · 1969</text>
+        </svg>
+        <div class="checker-strip"></div>
+      </div>
+      <div class="meta">
+        <div class="sub">— Tee · Judge livery —</div>
+        <h3>#69 The Judge</h3>
+        <div class="row"><span class="price">$34</span><div class="sw"><span style="background:#c8102e"></span><span style="background:#0a0c10"></span><span style="background:#f5f3ee"></span></div></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="num-badge">02</div>
+      <div class="img">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#f5f3ee"/>
+          <rect x="0" y="180" width="400" height="140" fill="#1260b8"/>
+          <circle cx="200" cy="250" r="60" fill="#ffc72c" stroke="#0a0c10" stroke-width="3"/>
+          <text x="200" y="270" font-family="Racing Sans One" font-size="52" text-anchor="middle" fill="#0a0c10">02</text>
+          <text x="200" y="360" font-family="Bebas Neue" font-size="16" text-anchor="middle" fill="#0a0c10" letter-spacing="8">FIREBIRD · T/A</text>
+          <text x="200" y="400" font-family="Share Tech Mono" font-size="11" text-anchor="middle" fill="#c8102e" letter-spacing="6">SCCA · 1970</text>
+        </svg>
+        <div class="checker-strip"></div>
+      </div>
+      <div class="meta">
+        <div class="sub">— Cap · SCCA livery —</div>
+        <h3>#02 Trans Am Racing</h3>
+        <div class="row"><span class="price">$34</span><div class="sw"><span style="background:#1260b8"></span><span style="background:#ffc72c"></span></div></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="num-badge">09</div>
+      <div class="img">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#0a0c10"/>
+          <text x="200" y="210" font-family="Racing Sans One" font-size="110" text-anchor="middle" fill="#ffc72c" letter-spacing="-3">9</text>
+          <rect x="60" y="230" width="280" height="3" fill="#c8102e"/>
+          <text x="200" y="290" font-family="Racing Sans One" font-size="36" text-anchor="middle" fill="#f5f3ee" letter-spacing="-1">FIREHAWK</text>
+          <text x="200" y="340" font-family="Bebas Neue" font-size="13" text-anchor="middle" fill="#ffc72c" letter-spacing="8">WATKINS GLEN · '94</text>
+          <rect x="150" y="400" width="100" height="2" fill="#f5f3ee"/>
+          <text x="200" y="430" font-family="Share Tech Mono" font-size="11" text-anchor="middle" fill="#f5f3ee" letter-spacing="6">IMSA GT / ENDURANCE</text>
+        </svg>
+        <div class="checker-strip"></div>
+      </div>
+      <div class="meta">
+        <div class="sub">— Tee · Firehawk livery —</div>
+        <h3>#9 Firehawk</h3>
+        <div class="row"><span class="price">$34</span><div class="sw"><span style="background:#0a0c10"></span><span style="background:#ffc72c"></span></div></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="num-badge">#</div>
+      <div class="img">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#f5f3ee"/>
+          <rect x="40" y="40" width="320" height="420" fill="none" stroke="#0a0c10" stroke-width="2"/>
+          <text x="200" y="100" font-family="Racing Sans One" font-size="26" text-anchor="middle" fill="#0a0c10" letter-spacing="-1">GRID · 2026</text>
+          <rect x="60" y="120" width="280" height="2" fill="#c8102e"/>
+          <g font-family="Share Tech Mono" font-size="14" fill="#0a0c10">
+            <text x="70" y="160">01 · #43</text><text x="330" y="160" text-anchor="end">G. PRIX · PETTY</text>
+            <text x="70" y="200">02 · #77</text><text x="330" y="200" text-anchor="end">TA · SMOKEY</text>
+            <text x="70" y="240">03 · #69</text><text x="330" y="240" text-anchor="end">GTO · JUDGE</text>
+            <text x="70" y="280">04 · #02</text><text x="330" y="280" text-anchor="end">FIREBIRD · SCCA</text>
+            <text x="70" y="320">05 · #09</text><text x="330" y="320" text-anchor="end">FIREHAWK · GLEN</text>
+            <text x="70" y="360">06 · #24</text><text x="330" y="360" text-anchor="end">CATALINA · 500</text>
+          </g>
+          <text x="200" y="430" font-family="Bebas Neue" font-size="12" text-anchor="middle" fill="#0a0c10" letter-spacing="6">PONTIAC GEAR · FIELD GUIDE</text>
+        </svg>
+        <div class="checker-strip"></div>
+      </div>
+      <div class="meta">
+        <div class="sub">— Poster · 18×24 —</div>
+        <h3>Starting Grid Print</h3>
+        <div class="row"><span class="price">$48</span><div class="sw"><span style="background:#f5f3ee"></span></div></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="num-badge">24</div>
+      <div class="img">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#1260b8"/>
+          <rect x="0" y="180" width="400" height="40" fill="#f5f3ee"/>
+          <text x="200" y="140" font-family="Racing Sans One" font-size="32" text-anchor="middle" fill="#ffc72c" letter-spacing="2">CATALINA</text>
+          <text x="200" y="210" font-family="Racing Sans One" font-size="22" text-anchor="middle" fill="#0a0c10" letter-spacing="2">421 · SD</text>
+          <text x="200" y="290" font-family="Racing Sans One" font-size="74" text-anchor="middle" fill="#ffc72c">24</text>
+          <text x="200" y="360" font-family="Bebas Neue" font-size="14" text-anchor="middle" fill="#f5f3ee" letter-spacing="6">DAYTONA · 1962</text>
+        </svg>
+        <div class="checker-strip"></div>
+      </div>
+      <div class="meta">
+        <div class="sub">— Tee · Super Duty —</div>
+        <h3>#24 Catalina SD</h3>
+        <div class="row"><span class="price">$34</span><div class="sw"><span style="background:#1260b8"></span><span style="background:#f5f3ee"></span></div></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="num-badge">P</div>
+      <div class="img">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#c8102e"/>
+          <g transform="translate(200,260)">
+            <path d="M-160,60 L-160,0 L-100,-50 L100,-50 L160,0 L160,60 Z" fill="#0a0c10" stroke="#ffc72c" stroke-width="3"/>
+            <path d="M-150,-8 L150,-8" stroke="#ffc72c" stroke-width="2"/>
+            <circle cx="-110" cy="70" r="22" fill="#0a0c10" stroke="#ffc72c" stroke-width="3"/>
+            <circle cx="110" cy="70" r="22" fill="#0a0c10" stroke="#ffc72c" stroke-width="3"/>
+            <rect x="-70" y="-40" width="140" height="30" fill="#1260b8"/>
+          </g>
+          <text x="200" y="130" font-family="Racing Sans One" font-size="30" text-anchor="middle" fill="#f5f3ee" letter-spacing="-1">PIT ROAD</text>
+          <text x="200" y="420" font-family="Bebas Neue" font-size="13" text-anchor="middle" fill="#ffc72c" letter-spacing="8">FAST AS YOU NEED · C10 GEAR</text>
+        </svg>
+        <div class="checker-strip"></div>
+      </div>
+      <div class="meta">
+        <div class="sub">— Hoodie · Pit Crew —</div>
+        <h3>Pit Crew Fleece</h3>
+        <div class="row"><span class="price">$68</span><div class="sw"><span style="background:#c8102e"></span><span style="background:#0a0c10"></span></div></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Sponsor band -->
+  <section class="sponsor-band">
+    <div class="lbl">★ Official Partners ★</div>
+    <div class="names">
+      <span>Goodyear</span>
+      <span>STP</span>
+      <span>Union 76</span>
+      <span>Holley</span>
+      <span>Edelbrock</span>
+      <span>Hooker</span>
+      <span>Champion</span>
+      <span>Autolite</span>
+    </div>
+  </section>
+
+  <!-- Driver card -->
+  <section class="driver">
+    <div class="photo">
+      <svg viewBox="0 0 500 400" fill="none">
+        <rect width="500" height="400" fill="#0a3f84"/>
+        <text x="250" y="120" font-family="Racing Sans One" font-size="32" text-anchor="middle" fill="#ffc72c" letter-spacing="-1">COMMISSION</text>
+        <text x="250" y="170" font-family="Racing Sans One" font-size="80" text-anchor="middle" fill="#f5f3ee" letter-spacing="-3">YOUR</text>
+        <text x="250" y="240" font-family="Racing Sans One" font-size="80" text-anchor="middle" fill="#c8102e" letter-spacing="-3">LIVERY</text>
+        <rect x="80" y="280" width="340" height="3" fill="#ffc72c"/>
+        <text x="250" y="320" font-family="Bebas Neue" font-size="14" text-anchor="middle" fill="#ffc72c" letter-spacing="8">FROM PHOTO · 21 DAY TURNAROUND</text>
+      </svg>
+    </div>
+    <div class="info">
+      <span class="tag">Pit Lane Open</span>
+      <h3>Your Pontiac,<br>on <em>the grid.</em></h3>
+      <p>Send a photograph of your Pontiac. We'll design a one-off livery poster in the house style — numbers, sponsors, paint, wheels, all of it. 21-day turnaround. Four slots open this month.</p>
+      <a class="btn" href="#">Enter the Pit Lane</a>
+      <div class="data">
+        <div><b>21 days</b><span>Turnaround</span></div>
+        <div><b>$240</b><span>Starting</span></div>
+        <div><b>04</b><span>Slots open</span></div>
+        <div><b>312</b><span>Liveries shipped</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="inner">
+    <div>
+      <div class="big">Pontiac<em>/Gear</em></div>
+      <p style="margin:10px 0 0; font-family:'Bebas Neue',sans-serif; font-size:13px; letter-spacing:.3em; color:var(--yellow); text-transform:uppercase">★ Race Day · Round 01 ★</p>
+      <p style="margin-top:14px; max-width:38ch; font-size:14px; opacity:.85">An independent apparel crew for Pontiac owners and racing fans. Not affiliated with General Motors, NASCAR, IMSA, or SCCA.</p>
+    </div>
+    <div>
+      <h5>Shop</h5>
+      <a href="#">All Liveries</a>
+      <a href="#">By Number</a>
+      <a href="#">Apparel</a>
+      <a href="#">Prints</a>
+    </div>
+    <div>
+      <h5>Series</h5>
+      <a href="#">NASCAR Era</a>
+      <a href="#">Trans Am SCCA</a>
+      <a href="#">IMSA GT</a>
+      <a href="#">Daytona / Talladega</a>
+    </div>
+    <div>
+      <h5>Pit Lane</h5>
+      <a href="#">Commissions</a>
+      <a href="#">About</a>
+      <a href="#">Shipping</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="bottom">
+    <span>© 2026 Pontiac Gear Racing</span>
+    <span>★ Not affiliated with GM or any sanctioning body ★</span>
+    <span>// Round 01</span>
+  </div>
+</footer>
+
+</body>
+</html>

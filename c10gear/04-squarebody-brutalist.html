@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>C10 Gear — Squarebody Brutalist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#f4f1ea;
+    --panel:#ffffff;
+    --ink:#0a0a0a;
+    --ink-2:#1a1a1a;
+    --orange:#ff5a1f;
+    --orange-deep:#c23d0c;
+    --mustard:#e6b800;
+    --line:#0a0a0a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0; padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Archivo", -apple-system, sans-serif;
+    font-size:15px; line-height:1.5;
+  }
+  ::selection{ background:var(--orange); color:#fff }
+
+  /* Utility */
+  .mono{ font-family:"JetBrains Mono", monospace }
+  .caps{ text-transform:uppercase; letter-spacing:.12em }
+
+  /* Top ticker */
+  .ticker{
+    background:var(--ink); color:var(--bg);
+    border-bottom:4px solid var(--orange);
+    overflow:hidden;
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.25em; text-transform:uppercase;
+    padding:10px 0;
+    white-space:nowrap;
+    position:relative;
+  }
+  .ticker .run{ display:inline-block; padding-left:100%; animation: ticker 30s linear infinite }
+  .ticker span{ padding:0 40px; position:relative }
+  .ticker span::before{ content:"■"; color:var(--orange); margin-right:12px }
+  @keyframes ticker{
+    from{ transform:translateX(0) }
+    to{ transform:translateX(-100%) }
+  }
+
+  /* Nav */
+  header.site{
+    display:grid; grid-template-columns: 1fr auto 1fr;
+    border-bottom:4px solid var(--ink);
+    background:var(--bg);
+    position:sticky; top:0; z-index:20;
+  }
+  header.site .left, header.site .right{
+    display:flex; align-items:stretch;
+  }
+  header.site a.nav{
+    padding:22px 22px; color:var(--ink); text-decoration:none;
+    font-family:"Archivo Black", sans-serif; font-size:13px; letter-spacing:.18em; text-transform:uppercase;
+    border-right:2px solid var(--ink);
+  }
+  header.site .right a.nav{ border-right:0; border-left:2px solid var(--ink) }
+  header.site a.nav:hover{ background:var(--ink); color:var(--bg) }
+  header.site a.cart{
+    background:var(--orange); color:#fff;
+  }
+  header.site a.cart:hover{ background:var(--orange-deep) }
+  .brand{
+    border-left:2px solid var(--ink); border-right:2px solid var(--ink);
+    padding:10px 28px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:var(--ink); color:var(--bg);
+    min-width:180px; text-align:center;
+  }
+  .brand .mark{
+    font-family:"Archivo Black", sans-serif; font-size:30px; letter-spacing:.04em; line-height:.95;
+  }
+  .brand .mark em{ font-style:normal; color:var(--orange) }
+  .brand small{ font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.3em; margin-top:2px; opacity:.7 }
+
+  /* Hero — 3-column brutalist block layout */
+  .hero{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    border-bottom:4px solid var(--ink);
+  }
+  .hero > *{ padding:28px; border-right:2px solid var(--ink); border-bottom:2px solid var(--ink) }
+  .hero > *:last-child{ border-right:0 }
+
+  .hero .h1{
+    grid-column: 1 / 3; grid-row: 1;
+    background:var(--bg); position:relative;
+    min-height:380px;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:40px 40px 36px;
+  }
+  .hero h1{
+    margin:0;
+    font-family:"Archivo Black", sans-serif;
+    font-size: clamp(72px, 12vw, 180px);
+    line-height:.82; letter-spacing:-.025em;
+    text-transform:uppercase;
+  }
+  .hero h1 .hl{
+    background:var(--orange); color:#fff; padding:0 .08em;
+    display:inline-block; transform:translateY(-.02em);
+  }
+  .hero h1 .ol{ color:transparent; -webkit-text-stroke:3px var(--ink) }
+  .hero .h1 .eye{
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.3em; text-transform:uppercase;
+    margin-bottom:18px; color:var(--ink); opacity:.75;
+  }
+  .hero .h1::before{
+    /* corner crosshair */
+    content:"+"; position:absolute; top:8px; left:8px;
+    font-family:"JetBrains Mono",monospace; font-size:20px;
+  }
+  .hero .h1::after{
+    content:"+"; position:absolute; bottom:8px; right:8px;
+    font-family:"JetBrains Mono",monospace; font-size:20px;
+  }
+
+  .hero .cell-stats{
+    grid-column: 3; grid-row: 1 / span 2;
+    background:var(--ink); color:var(--bg);
+    display:flex; flex-direction:column; justify-content:space-between;
+    min-height:560px;
+    border-right:0;
+  }
+  .hero .cell-stats .sm{
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--orange); margin-bottom:16px;
+  }
+  .hero .cell-stats .big-num{
+    font-family:"Archivo Black",sans-serif; font-size:130px; line-height:.8; letter-spacing:-.03em; margin:0 0 10px;
+  }
+  .hero .cell-stats p{ margin:0 0 30px; font-size:14px; opacity:.8; max-width:26ch }
+  .stat-row{
+    display:grid; grid-template-columns:repeat(2,1fr);
+    border-top:2px solid var(--bg);
+  }
+  .stat-row div{
+    padding:16px 0; border-right:2px solid var(--bg); padding-right:10px;
+  }
+  .stat-row div:last-child{ border-right:0; padding-left:12px }
+  .stat-row b{ font-family:"Archivo Black",sans-serif; font-size:28px; display:block; letter-spacing:-.01em }
+  .stat-row span{ font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.2em; text-transform:uppercase; opacity:.7 }
+
+  .hero .cell-lede{
+    grid-column: 1; grid-row: 2;
+    background:var(--mustard); color:var(--ink);
+    display:flex; flex-direction:column; justify-content:space-between;
+    min-height:180px;
+  }
+  .hero .cell-lede p{
+    font-family:"Archivo", sans-serif; font-size:18px; font-weight:500; line-height:1.35;
+    margin:0;
+  }
+  .hero .cell-lede .meta{
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.3em; text-transform:uppercase;
+    margin-top:14px;
+  }
+  .hero .cell-cta{
+    grid-column: 2; grid-row: 2;
+    background:var(--orange); color:#fff; padding:0;
+    display:flex; flex-direction:column;
+  }
+  .hero .cell-cta a{
+    flex:1; display:flex; align-items:center; justify-content:space-between; padding:26px 28px;
+    color:#fff; text-decoration:none;
+    font-family:"Archivo Black",sans-serif; font-size:20px; text-transform:uppercase; letter-spacing:.05em;
+    border-bottom:2px solid var(--ink);
+    transition:background .2s ease;
+  }
+  .hero .cell-cta a:last-child{ border-bottom:0; background:var(--ink); color:#fff }
+  .hero .cell-cta a:first-child:hover{ background:var(--orange-deep) }
+  .hero .cell-cta a:last-child:hover{ background:var(--orange); color:#fff }
+  .hero .cell-cta a .arrow{ font-family:"JetBrains Mono",monospace; font-size:26px }
+
+  /* Section bar */
+  .sbar{
+    display:grid; grid-template-columns: auto 1fr auto;
+    align-items:stretch;
+    border-bottom:4px solid var(--ink);
+    background:var(--ink); color:var(--bg);
+  }
+  .sbar .num{
+    background:var(--orange); color:#fff; padding:18px 24px;
+    font-family:"Archivo Black",sans-serif; font-size:22px; letter-spacing:.04em;
+  }
+  .sbar .title{
+    padding:18px 24px;
+    font-family:"Archivo Black",sans-serif; font-size:22px; letter-spacing:.04em; text-transform:uppercase;
+  }
+  .sbar .meta{
+    padding:18px 24px; border-left:2px solid var(--bg);
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.25em; text-transform:uppercase; opacity:.75;
+    display:flex; align-items:center;
+  }
+
+  /* Filter row */
+  .filters{
+    display:flex; gap:0; border-bottom:4px solid var(--ink); overflow-x:auto;
+  }
+  .filters a{
+    padding:16px 20px; color:var(--ink); text-decoration:none;
+    font-family:"Archivo Black",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase;
+    border-right:2px solid var(--ink); white-space:nowrap;
+  }
+  .filters a.active{ background:var(--ink); color:var(--bg) }
+  .filters a:hover{ background:var(--orange); color:#fff }
+
+  /* Product grid — brutalist blocks */
+  .grid{
+    display:grid; grid-template-columns:repeat(3, 1fr);
+    border-bottom:4px solid var(--ink);
+  }
+  .prod{
+    border-right:2px solid var(--ink); border-bottom:2px solid var(--ink);
+    background:var(--panel);
+    position:relative;
+    display:flex; flex-direction:column;
+  }
+  .prod:nth-child(3n){ border-right:0 }
+  .prod:nth-last-child(-n+3){ border-bottom:0 }
+  .prod .img{
+    aspect-ratio: 1/1;
+    background:
+      linear-gradient(45deg, #efe8d9 25%, transparent 25%) 0 0/24px 24px,
+      linear-gradient(-45deg, #efe8d9 25%, transparent 25%) 0 0/24px 24px,
+      #f8f4e8;
+    position:relative; overflow:hidden;
+    border-bottom:2px solid var(--ink);
+  }
+  .prod .img svg{ position:absolute; inset:0; width:100%; height:100%; display:block }
+  .prod .sku{
+    position:absolute; top:0; left:0;
+    background:var(--ink); color:var(--bg);
+    padding:8px 12px;
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.15em;
+  }
+  .prod .price-tag{
+    position:absolute; top:0; right:0;
+    background:var(--orange); color:#fff;
+    padding:8px 12px;
+    font-family:"Archivo Black",sans-serif; font-size:16px; letter-spacing:.04em;
+  }
+  .prod .badge{
+    position:absolute; bottom:12px; left:12px;
+    background:var(--mustard); color:var(--ink);
+    padding:4px 10px;
+    font-family:"Archivo Black",sans-serif; font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+    border:2px solid var(--ink);
+  }
+  .prod .meta{
+    padding:18px 20px; display:flex; flex-direction:column; gap:6px; flex:1;
+  }
+  .prod h3{
+    margin:0; font-family:"Archivo Black",sans-serif; font-size:20px; letter-spacing:-.01em; line-height:1.1;
+    text-transform:uppercase;
+  }
+  .prod .sub{
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--orange-deep);
+  }
+  .prod .actions{
+    margin-top:auto; display:flex; align-items:center; justify-content:space-between;
+    padding-top:10px; border-top:1px solid var(--ink);
+  }
+  .prod .sw{ display:flex; gap:3px }
+  .prod .sw span{ width:16px; height:16px; border:2px solid var(--ink) }
+  .prod .add{
+    background:var(--ink); color:var(--bg); text-decoration:none;
+    padding:6px 12px; font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.18em;
+    text-transform:uppercase;
+    transition: background .2s ease;
+  }
+  .prod .add:hover{ background:var(--orange); color:#fff }
+
+  /* Dual panel */
+  .dual{
+    display:grid; grid-template-columns: 1.2fr 1fr;
+    border-bottom:4px solid var(--ink);
+  }
+  .dual .left{
+    background:var(--orange); color:#fff; padding:60px 44px;
+    position:relative; overflow:hidden;
+  }
+  .dual .left::after{
+    content:"C10"; position:absolute; right:-40px; bottom:-80px;
+    font-family:"Archivo Black",sans-serif; font-size:320px; line-height:.8;
+    color:rgba(255,255,255,.12); letter-spacing:-.05em;
+  }
+  .dual .left .tag{
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.3em; text-transform:uppercase;
+    margin-bottom:14px; opacity:.9;
+  }
+  .dual .left h2{
+    margin:0 0 18px; font-family:"Archivo Black",sans-serif; font-size:72px;
+    line-height:.92; letter-spacing:-.02em; text-transform:uppercase;
+  }
+  .dual .left p{ max-width:42ch; font-size:16px; line-height:1.55; margin:0 0 24px }
+  .dual .left .btn{
+    display:inline-block; padding:14px 22px; background:var(--ink); color:#fff; text-decoration:none;
+    font-family:"Archivo Black",sans-serif; font-size:13px; letter-spacing:.2em; text-transform:uppercase;
+    border:3px solid var(--ink);
+    transition: transform .2s ease, background .2s ease;
+  }
+  .dual .left .btn:hover{ background:#fff; color:var(--ink); transform:translate(-3px,-3px) }
+
+  .dual .right{
+    background:var(--ink); color:var(--bg); padding:60px 44px;
+    display:flex; flex-direction:column; justify-content:center;
+    border-left:2px solid var(--ink);
+  }
+  .dual .right .row{
+    display:flex; align-items:baseline; justify-content:space-between;
+    padding:18px 0; border-bottom:2px solid var(--bg);
+  }
+  .dual .right .row:last-child{ border-bottom:0 }
+  .dual .right b{
+    font-family:"Archivo Black",sans-serif; font-size:44px; letter-spacing:-.01em; color:var(--mustard);
+  }
+  .dual .right span{
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; opacity:.8;
+    max-width:18ch; text-align:right;
+  }
+
+  /* Footer */
+  footer{
+    background:var(--ink); color:var(--bg);
+    padding:50px 0 24px;
+  }
+  footer .inner{
+    max-width:100%; padding:0 28px;
+    display:grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap:0;
+  }
+  footer .col{ padding:0 20px; border-right:2px solid var(--bg) }
+  footer .col:last-child{ border-right:0 }
+  footer .col:first-child{ padding-left:0 }
+  footer h5{
+    margin:0 0 14px; font-family:"Archivo Black",sans-serif; font-size:14px; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--orange);
+  }
+  footer a{ display:block; color:var(--bg); text-decoration:none; padding:4px 0; font-size:13px; opacity:.85 }
+  footer a:hover{ opacity:1; color:var(--mustard) }
+  footer .brand-big{
+    font-family:"Archivo Black",sans-serif; font-size:44px; letter-spacing:-.02em; line-height:.9;
+    text-transform:uppercase;
+  }
+  footer .brand-big em{ font-style:normal; color:var(--orange) }
+  .bottom-bar{
+    margin-top:36px; padding:18px 28px; border-top:2px solid var(--bg);
+    display:flex; justify-content:space-between;
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.25em; text-transform:uppercase; opacity:.75;
+  }
+
+  @media (max-width: 1020px){
+    .hero{ grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto }
+    .hero .h1{ grid-column:1/3; grid-row:1 }
+    .hero .cell-stats{ grid-column:1/3; grid-row:3; min-height:auto; border-right:0 }
+    .hero .cell-lede{ grid-column:1; grid-row:2 }
+    .hero .cell-cta{ grid-column:2; grid-row:2 }
+    .grid{ grid-template-columns:repeat(2,1fr) }
+    .prod:nth-child(3n){ border-right:2px solid var(--ink) }
+    .prod:nth-child(2n){ border-right:0 }
+    .dual{ grid-template-columns:1fr }
+    footer .inner{ grid-template-columns:1fr 1fr }
+    footer .col{ padding:16px 20px; border-right:0; border-bottom:2px solid var(--bg) }
+  }
+  @media (max-width:620px){
+    .grid{ grid-template-columns:1fr }
+    .prod{ border-right:0 }
+    header.site{ grid-template-columns:1fr; }
+    header.site .left, header.site .right{ overflow-x:auto }
+    .hero h1{ font-size:64px }
+    .hero .cell-stats .big-num{ font-size:90px }
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker">
+  <div class="run">
+    <span>C10·GEAR · Est. 2019</span>
+    <span>Squarebody Apparel</span>
+    <span>Free U.S. shipping over $75</span>
+    <span>Printed in-house</span>
+    <span>38 designs live</span>
+    <span>1967 · 1972 · 1973 · 1987</span>
+    <span>Stepside / Fleetside / Longbed</span>
+    <span>Not affiliated with General Motors</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="left">
+    <a class="nav" href="#">Shop</a>
+    <a class="nav" href="#">New</a>
+    <a class="nav" href="#">By Year</a>
+  </div>
+  <div class="brand">
+    <div class="mark">C10<em>■</em>GEAR</div>
+    <small>SQUAREBODY / GOODS</small>
+  </div>
+  <div class="right">
+    <a class="nav" href="#">Lookbook</a>
+    <a class="nav" href="#">Search</a>
+    <a class="nav cart" href="#">Cart · 0</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="h1">
+    <div class="eye">// 01 — Built square. Worn hard.</div>
+    <h1>
+      <span class="hl">Boxy</span><br>
+      &amp; <span class="ol">Proud</span><br>
+      of it.
+    </h1>
+  </div>
+  <div class="cell-stats">
+    <div>
+      <div class="sm">// cubic inches of merch</div>
+      <div class="big-num">38</div>
+      <p>Designs in stock. All hand-drawn, printed on the good cotton, built for folks who already know what RPO codes are.</p>
+    </div>
+    <div class="stat-row">
+      <div><b>15</b><span>Model Yrs.</span></div>
+      <div><b>'73–'87</b><span>Squarebody</span></div>
+      <div><b>100%</b><span>Ringspun</span></div>
+      <div><b>USA</b><span>Printed</span></div>
+    </div>
+  </div>
+  <div class="cell-lede">
+    <p>Apparel, prints &amp; shop goods for the stepside, longbed, fleetside, and squarebody C10s you grew up chasing — or still have parked in the driveway.</p>
+    <div class="meta">// DWG 01 — CATEGORY: APPAREL / HOME</div>
+  </div>
+  <div class="cell-cta">
+    <a href="#">Shop All Designs <span class="arrow">→</span></a>
+    <a href="#">Browse by Year <span class="arrow">↓</span></a>
+  </div>
+</section>
+
+<div class="sbar">
+  <div class="num">02</div>
+  <div class="title">The Catalog</div>
+  <div class="meta">38 DESIGNS · UPDATED WEEKLY</div>
+</div>
+
+<div class="filters">
+  <a class="active" href="#">All (38)</a>
+  <a href="#">T-Shirts (29)</a>
+  <a href="#">Hoodies (1)</a>
+  <a href="#">Hats (2)</a>
+  <a href="#">Wall Art (4)</a>
+  <a href="#">Drinkware (1)</a>
+  <a href="#">Home (1)</a>
+  <a href="#">1967–72</a>
+  <a href="#">1973–87</a>
+</div>
+
+<div class="grid">
+  <article class="prod">
+    <div class="img">
+      <span class="sku">SKU / 01</span>
+      <span class="price-tag">$29</span>
+      <svg viewBox="0 0 400 400" fill="none">
+        <rect x="40" y="160" width="320" height="140" fill="#0a0a0a"/>
+        <text x="200" y="250" font-family="Archivo Black" font-size="58" text-anchor="middle" fill="#ff5a1f" letter-spacing="-2">BOXY</text>
+      </svg>
+      <span class="badge">NEW</span>
+    </div>
+    <div class="meta">
+      <span class="sub">— 1973–1987 · Tee —</span>
+      <h3>Boxy Tee</h3>
+      <div class="actions">
+        <div class="sw"><span style="background:#0a0a0a"></span><span style="background:#ff5a1f"></span><span style="background:#f4f1ea"></span></div>
+        <a class="add" href="#">Add +</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="prod">
+    <div class="img">
+      <span class="sku">SKU / 02</span>
+      <span class="price-tag">$58</span>
+      <svg viewBox="0 0 400 400" fill="none">
+        <rect x="50" y="80" width="300" height="240" fill="#0a0a0a"/>
+        <path d="M80,240 L80,180 L150,180 L180,130 L290,130 L310,180 L320,180 L320,240 Z" fill="#ff5a1f"/>
+        <rect x="85" y="240" width="230" height="24" fill="#e6b800"/>
+        <circle cx="130" cy="270" r="18" fill="#f4f1ea" stroke="#0a0a0a" stroke-width="2"/>
+        <circle cx="290" cy="270" r="18" fill="#f4f1ea" stroke="#0a0a0a" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="meta">
+      <span class="sub">— Heavyweight Fleece —</span>
+      <h3>Squarebody Hoodie</h3>
+      <div class="actions">
+        <div class="sw"><span style="background:#0a0a0a"></span><span style="background:#1a1a1a"></span></div>
+        <a class="add" href="#">Add +</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="prod">
+    <div class="img">
+      <span class="sku">SKU / 03</span>
+      <span class="price-tag">$48</span>
+      <svg viewBox="0 0 400 400" fill="none">
+        <rect x="40" y="40" width="320" height="320" fill="#e6b800"/>
+        <rect x="60" y="60" width="280" height="280" fill="none" stroke="#0a0a0a" stroke-width="3"/>
+        <text x="200" y="160" font-family="Archivo Black" font-size="50" text-anchor="middle" fill="#0a0a0a" letter-spacing="-1">STEP</text>
+        <text x="200" y="220" font-family="Archivo Black" font-size="50" text-anchor="middle" fill="#0a0a0a" letter-spacing="-1">SIDE</text>
+        <line x1="60" y1="240" x2="340" y2="240" stroke="#0a0a0a" stroke-width="3"/>
+        <text x="200" y="280" font-family="JetBrains Mono" font-size="13" text-anchor="middle" fill="#0a0a0a" letter-spacing="6">1967 / 1972</text>
+      </svg>
+      <span class="badge">POSTER</span>
+    </div>
+    <div class="meta">
+      <span class="sub">— 18×24, Matte —</span>
+      <h3>Stepside Block Print</h3>
+      <div class="actions">
+        <div class="sw"><span style="background:#e6b800"></span></div>
+        <a class="add" href="#">Add +</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="prod">
+    <div class="img">
+      <span class="sku">SKU / 04</span>
+      <span class="price-tag">$32</span>
+      <svg viewBox="0 0 400 400" fill="none">
+        <rect x="60" y="180" width="280" height="140" fill="#ff5a1f" rx="0"/>
+        <rect x="60" y="180" width="280" height="40" fill="#0a0a0a"/>
+        <text x="200" y="212" font-family="Archivo Black" font-size="22" text-anchor="middle" fill="#ff5a1f" letter-spacing="4">C/10</text>
+        <text x="200" y="272" font-family="Archivo Black" font-size="38" text-anchor="middle" fill="#0a0a0a" letter-spacing="-1">350 V8</text>
+        <text x="200" y="300" font-family="JetBrains Mono" font-size="11" text-anchor="middle" fill="#0a0a0a" letter-spacing="6">SMALL BLOCK</text>
+      </svg>
+    </div>
+    <div class="meta">
+      <span class="sub">— 6-Panel Cap —</span>
+      <h3>350 Small Block Cap</h3>
+      <div class="actions">
+        <div class="sw"><span style="background:#ff5a1f"></span><span style="background:#0a0a0a"></span><span style="background:#e6b800"></span></div>
+        <a class="add" href="#">Add +</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="prod">
+    <div class="img">
+      <span class="sku">SKU / 05</span>
+      <span class="price-tag">$29</span>
+      <svg viewBox="0 0 400 400" fill="none">
+        <rect x="40" y="140" width="320" height="120" fill="#0a0a0a"/>
+        <text x="200" y="210" font-family="Archivo Black" font-size="48" text-anchor="middle" fill="#f4f1ea" letter-spacing="2">LONGBED</text>
+        <text x="200" y="290" font-family="JetBrains Mono" font-size="13" text-anchor="middle" fill="#0a0a0a" letter-spacing="6">HAULS ANYTHING</text>
+      </svg>
+    </div>
+    <div class="meta">
+      <span class="sub">— Ringspun Cotton —</span>
+      <h3>Longbed Block Tee</h3>
+      <div class="actions">
+        <div class="sw"><span style="background:#f4f1ea"></span><span style="background:#0a0a0a"></span></div>
+        <a class="add" href="#">Add +</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="prod">
+    <div class="img">
+      <span class="sku">SKU / 06</span>
+      <span class="price-tag">$64</span>
+      <svg viewBox="0 0 400 400" fill="none">
+        <rect x="40" y="40" width="320" height="320" fill="#f4f1ea" stroke="#0a0a0a" stroke-width="4"/>
+        <rect x="60" y="60" width="280" height="40" fill="#ff5a1f"/>
+        <text x="200" y="90" font-family="Archivo Black" font-size="20" text-anchor="middle" fill="#fff" letter-spacing="3">RPO CODES</text>
+        <g font-family="JetBrains Mono" font-size="14" fill="#0a0a0a">
+          <text x="80" y="140">LS5</text><text x="320" y="140" text-anchor="end">454 BIG BLOCK</text>
+          <line x1="80" y1="152" x2="320" y2="152" stroke="#0a0a0a" stroke-dasharray="2 4"/>
+          <text x="80" y="180">K5</text><text x="320" y="180" text-anchor="end">BLAZER</text>
+          <line x1="80" y1="192" x2="320" y2="192" stroke="#0a0a0a" stroke-dasharray="2 4"/>
+          <text x="80" y="220">YE9</text><text x="320" y="220" text-anchor="end">SILVERADO TRIM</text>
+          <line x1="80" y1="232" x2="320" y2="232" stroke="#0a0a0a" stroke-dasharray="2 4"/>
+          <text x="80" y="260">Z60</text><text x="320" y="260" text-anchor="end">SUPER COOLING</text>
+          <line x1="80" y1="272" x2="320" y2="272" stroke="#0a0a0a" stroke-dasharray="2 4"/>
+          <text x="80" y="300">V76</text><text x="320" y="300" text-anchor="end">14-BOLT REAR</text>
+        </g>
+        <rect x="60" y="320" width="280" height="22" fill="#e6b800"/>
+        <text x="200" y="336" font-family="Archivo Black" font-size="11" text-anchor="middle" fill="#0a0a0a" letter-spacing="4">C10 GEAR / VOL. 01</text>
+      </svg>
+      <span class="badge">POSTER</span>
+    </div>
+    <div class="meta">
+      <span class="sub">— Wall Art · 24×36 —</span>
+      <h3>RPO Option Codes</h3>
+      <div class="actions">
+        <div class="sw"><span style="background:#f4f1ea"></span></div>
+        <a class="add" href="#">Add +</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="prod">
+    <div class="img">
+      <span class="sku">SKU / 07</span>
+      <span class="price-tag">$29</span>
+      <svg viewBox="0 0 400 400" fill="none">
+        <rect x="40" y="40" width="320" height="320" fill="#ff5a1f"/>
+        <text x="200" y="170" font-family="Archivo Black" font-size="78" text-anchor="middle" fill="#0a0a0a" letter-spacing="-3">C/10</text>
+        <line x1="100" y1="190" x2="300" y2="190" stroke="#0a0a0a" stroke-width="3"/>
+        <text x="200" y="230" font-family="Archivo Black" font-size="32" text-anchor="middle" fill="#fff" letter-spacing="-1">SHOP DAD</text>
+        <text x="200" y="260" font-family="JetBrains Mono" font-size="12" text-anchor="middle" fill="#0a0a0a" letter-spacing="5">EST. 1973</text>
+      </svg>
+    </div>
+    <div class="meta">
+      <span class="sub">— Ringspun Cotton —</span>
+      <h3>Shop Dad Tee</h3>
+      <div class="actions">
+        <div class="sw"><span style="background:#ff5a1f"></span><span style="background:#0a0a0a"></span></div>
+        <a class="add" href="#">Add +</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="prod">
+    <div class="img">
+      <span class="sku">SKU / 08</span>
+      <span class="price-tag">$27</span>
+      <svg viewBox="0 0 400 400" fill="none">
+        <rect x="150" y="80" width="100" height="260" fill="#0a0a0a"/>
+        <rect x="150" y="100" width="100" height="40" fill="#ff5a1f"/>
+        <text x="200" y="128" font-family="Archivo Black" font-size="20" text-anchor="middle" fill="#fff" letter-spacing="2">C/10</text>
+        <text x="200" y="220" font-family="Archivo Black" font-size="22" text-anchor="middle" fill="#fff" letter-spacing="-1">FUEL</text>
+        <text x="200" y="252" font-family="JetBrains Mono" font-size="9" text-anchor="middle" fill="#e6b800" letter-spacing="3">COFFEE · CO.</text>
+      </svg>
+    </div>
+    <div class="meta">
+      <span class="sub">— 16 oz Stainless Steel —</span>
+      <h3>Fuel Travel Mug</h3>
+      <div class="actions">
+        <div class="sw"><span style="background:#0a0a0a"></span><span style="background:#9a9a9a"></span></div>
+        <a class="add" href="#">Add +</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="prod">
+    <div class="img">
+      <span class="sku">SKU / 09</span>
+      <span class="price-tag">$29</span>
+      <svg viewBox="0 0 400 400" fill="none">
+        <rect x="60" y="60" width="280" height="280" fill="#f4f1ea" stroke="#0a0a0a" stroke-width="3"/>
+        <text x="200" y="170" font-family="Archivo Black" font-size="46" text-anchor="middle" fill="#0a0a0a" letter-spacing="-1">RESTORED</text>
+        <text x="200" y="210" font-family="Archivo Black" font-size="22" text-anchor="middle" fill="#ff5a1f" letter-spacing="6">— NOT —</text>
+        <text x="200" y="260" font-family="Archivo Black" font-size="46" text-anchor="middle" fill="#0a0a0a" letter-spacing="-1">RETIRED</text>
+        <rect x="150" y="280" width="100" height="26" fill="#e6b800"/>
+        <text x="200" y="298" font-family="JetBrains Mono" font-size="11" text-anchor="middle" fill="#0a0a0a" letter-spacing="4">C10 GEAR</text>
+      </svg>
+      <span class="badge">BESTSELLER</span>
+    </div>
+    <div class="meta">
+      <span class="sub">— Ringspun Cotton —</span>
+      <h3>Restored, Not Retired Tee</h3>
+      <div class="actions">
+        <div class="sw"><span style="background:#f4f1ea"></span><span style="background:#0a0a0a"></span><span style="background:#ff5a1f"></span></div>
+        <a class="add" href="#">Add +</a>
+      </div>
+    </div>
+  </article>
+</div>
+
+<!-- Dual panel -->
+<section class="dual">
+  <div class="left">
+    <div class="tag">// Commissions — open</div>
+    <h2>Draw up<br>your rig.</h2>
+    <p>Send a photo of your truck and the year. We'll hand-draw a poster in this exact style — plate, patina, wheels, stance, the whole thing. Ships in 3 weeks.</p>
+    <a class="btn" href="#">Start a Commission →</a>
+  </div>
+  <div class="right">
+    <div class="row"><span>Delivery window</span><b>21 days</b></div>
+    <div class="row"><span>Starting price</span><b>$240</b></div>
+    <div class="row"><span>Open slots</span><b>04</b></div>
+    <div class="row"><span>Turnarounds to date</span><b>312</b></div>
+  </div>
+</section>
+
+<footer>
+  <div class="inner">
+    <div class="col">
+      <div class="brand-big">C10<em>■</em><br>GEAR</div>
+      <p style="margin-top:16px; font-size:13px; opacity:.8; line-height:1.5">Apparel &amp; goods for the squarebody faithful. Not affiliated with General Motors. Built in a real shop.</p>
+    </div>
+    <div class="col">
+      <h5>Shop</h5>
+      <a href="#">All Designs</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">T-Shirts</a>
+      <a href="#">Hoodies</a>
+      <a href="#">Hats</a>
+    </div>
+    <div class="col">
+      <h5>By Year</h5>
+      <a href="#">1967 – 1972</a>
+      <a href="#">1973 – 1987</a>
+      <a href="#">Stepside</a>
+      <a href="#">Longbed</a>
+      <a href="#">Fleetside</a>
+    </div>
+    <div class="col">
+      <h5>Info</h5>
+      <a href="#">About</a>
+      <a href="#">Commissions</a>
+      <a href="#">Shipping</a>
+      <a href="#">Returns</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="col">
+      <h5>Newsletter</h5>
+      <p style="font-size:13px; opacity:.8; margin:0 0 10px">One email. New drops and behind-the-bay photos.</p>
+      <form style="display:flex; gap:0">
+        <input type="email" placeholder="you@shop.com" style="flex:1; padding:10px 12px; background:#1a1a1a; color:#fff; border:2px solid #fff; font-family:inherit; font-size:12px"/>
+        <button style="padding:10px 14px; background:#ff5a1f; color:#fff; border:2px solid #fff; border-left:0; font-family:Archivo Black; font-size:12px; letter-spacing:.15em; cursor:pointer">GO</button>
+      </form>
+    </div>
+  </div>
+  <div class="bottom-bar">
+    <span>© 2026 C10 Gear Co.</span>
+    <span>// Not affiliated with General Motors</span>
+    <span>// SKU index rev 04-2026</span>
+  </div>
+</footer>
+
+</body>
+</html>

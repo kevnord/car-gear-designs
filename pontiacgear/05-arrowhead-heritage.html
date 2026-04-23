@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pontiac Gear — Arrowhead Heritage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Prata&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --paper:#eee9dc;
+    --paper-2:#dbd4bf;
+    --ink:#131212;
+    --red:#8c1a1f;
+    --red-deep:#5a1014;
+    --silver-1:#f4f2ec;
+    --silver-2:#cdc8b9;
+    --silver-3:#7b776c;
+    --silver-4:#3a382f;
+    --mute:#6b675b;
+    --gold:#a98942;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Cormorant Garamond", Georgia, serif;
+    font-size:17px; line-height:1.6;
+    background-image:
+      radial-gradient(ellipse at 12% 12%, rgba(19,18,18,.04), transparent 55%),
+      radial-gradient(ellipse at 88% 88%, rgba(140,26,31,.05), transparent 55%);
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:70; opacity:.18;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.09  0 0 0 0 0.07  0 0 0 0.4 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode:multiply;
+  }
+  .wrap{ max-width:1280px; margin:0 auto; padding:0 32px; position:relative; z-index:2 }
+
+  /* Utility top */
+  .util{
+    padding:10px 0; text-align:center;
+    font-family:"Jost",sans-serif; font-weight:400; font-size:11px; letter-spacing:.36em; text-transform:uppercase;
+    color:var(--mute);
+    border-bottom:1px solid var(--ink);
+  }
+  .util em{ color:var(--red); font-style:italic; margin:0 10px; font-family:"Cormorant Garamond",serif }
+
+  /* Masthead with arrowhead in the center */
+  header.mast{
+    padding:46px 0 28px; text-align:center;
+    border-bottom:3px double var(--ink);
+    position:relative;
+  }
+  .mast .chevrons{
+    display:flex; align-items:center; justify-content:center; gap:20px;
+    font-family:"Jost",sans-serif; font-size:11px; letter-spacing:.38em; color:var(--mute); text-transform:uppercase;
+    margin-bottom:12px;
+  }
+  .mast .chevrons::before, .mast .chevrons::after{
+    content:""; width:60px; height:1px; background:var(--ink); opacity:.4;
+  }
+  .mast .arrow-stack{
+    display:inline-flex; align-items:center; gap:26px;
+  }
+  .mast .shield{
+    width:74px; height:84px;
+    position:relative;
+  }
+  .mast .shield svg{ width:100%; height:100%; display:block }
+  .mast h1{
+    margin:0; font-family:"Poiret One", serif;
+    font-size:78px; line-height:.95; letter-spacing:.06em;
+    text-transform:uppercase; font-weight:400;
+  }
+  .mast h1 .amp{
+    font-family:"Prata", serif; font-style:normal;
+    color:var(--red); margin:0 .14em;
+  }
+  .mast .sub{
+    margin-top:18px; font-family:"Cormorant Garamond",serif; font-style:italic; font-size:20px;
+    color:var(--ink); opacity:.85;
+  }
+
+  /* Nav */
+  nav.primary{
+    padding:16px 0; display:flex; justify-content:center; gap:40px; flex-wrap:wrap;
+    border-bottom:1px solid var(--ink);
+    font-family:"Jost", sans-serif; font-weight:400; font-size:13px; letter-spacing:.3em; text-transform:uppercase;
+  }
+  nav.primary a{ color:var(--ink); text-decoration:none; transition: color .15s ease }
+  nav.primary a:hover{ color:var(--red); font-style:italic }
+
+  /* Hero — two columns with arrow motif */
+  .hero{
+    display:grid; grid-template-columns: 1fr 1fr; gap:60px;
+    padding:70px 0 60px;
+    border-bottom:3px double var(--ink);
+    align-items:center;
+  }
+  .hero .copy{ position:relative }
+  .hero .copy::before{
+    content:""; position:absolute; top:10px; left:-20px; width:3px; height:80px; background:var(--red);
+  }
+  .eye{
+    font-family:"Jost",sans-serif; font-weight:400; font-size:12px; letter-spacing:.36em;
+    color:var(--red); text-transform:uppercase; margin-bottom:20px;
+  }
+  .hero h2{
+    margin:0 0 14px;
+    font-family:"Poiret One",serif; font-weight:400;
+    font-size: clamp(54px, 7vw, 104px); line-height:.95;
+    letter-spacing:.04em; text-transform:uppercase;
+  }
+  .hero h2 em{ font-family:"Prata",serif; font-style:italic; color:var(--red); letter-spacing:0 }
+  .hero p.lede{
+    font-family:"Cormorant Garamond", serif; font-size:22px; line-height:1.55;
+    max-width:44ch; margin:22px 0 26px;
+  }
+  .hero p.lede .dropcap{
+    font-family:"Prata",serif;
+    font-size:72px; line-height:.8; float:left;
+    padding:6px 12px 0 0; color:var(--red);
+  }
+  .btn-row{ display:flex; gap:14px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--ink) }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; padding:14px 24px;
+    font-family:"Jost",sans-serif; font-size:12px; letter-spacing:.32em; text-transform:uppercase; font-weight:500;
+    text-decoration:none; color:var(--paper); background:var(--ink);
+    border:1.5px solid var(--ink);
+    transition: all .2s ease;
+  }
+  .btn::after{ content:"→" }
+  .btn:hover{ background:var(--red); border-color:var(--red) }
+  .btn.ghost{ background:transparent; color:var(--ink) }
+  .btn.ghost:hover{ background:var(--ink); color:var(--paper) }
+
+  /* Hero art — arrowhead frame */
+  .shield-art{
+    position:relative;
+    aspect-ratio: 4/5;
+    max-width:520px; margin:0 auto;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .shield-art::before{
+    content:""; position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, var(--paper-2) 0%, var(--paper) 100%);
+    clip-path: polygon(50% 0%, 100% 28%, 100% 72%, 50% 100%, 0% 72%, 0% 28%);
+    box-shadow: inset 0 0 0 4px var(--ink);
+    border:none;
+  }
+  .shield-art::after{
+    content:""; position:absolute; inset:24px;
+    clip-path: polygon(50% 0%, 100% 28%, 100% 72%, 50% 100%, 0% 72%, 0% 28%);
+    border:none;
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  .shield-art svg{ position:relative; width:70%; z-index:2 }
+  .shield-art .year{
+    position:absolute; bottom:14%; left:0; right:0; text-align:center;
+    font-family:"Prata",serif; font-style:italic; font-size:24px; color:var(--red);
+    z-index:3;
+  }
+  .shield-art .stripe{
+    position:absolute; top:20%; left:18%; right:18%; height:2px;
+    background: linear-gradient(90deg, transparent, var(--silver-3), var(--silver-4), var(--silver-3), transparent);
+    z-index:3;
+  }
+  .shield-art .stripe.b{ top:auto; bottom:22%; }
+
+  /* Subtle ornamental divider */
+  .divider{
+    display:flex; align-items:center; justify-content:center; gap:30px;
+    padding:50px 0 40px;
+  }
+  .divider .line{ flex:1; max-width:180px; height:1px; background:var(--ink) }
+  .divider .mark{
+    font-family:"Prata",serif; font-style:italic; color:var(--red); font-size:28px; letter-spacing:.2em;
+  }
+
+  /* Section head */
+  .sec-head{
+    text-align:center; max-width:640px; margin:0 auto 34px;
+  }
+  .sec-head .plate{
+    font-family:"Jost",sans-serif; font-weight:400; font-size:12px; letter-spacing:.38em; color:var(--red); text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .sec-head h3{
+    margin:0 0 10px; font-family:"Poiret One",serif; font-weight:400;
+    font-size:52px; letter-spacing:.04em; line-height:1; text-transform:uppercase;
+  }
+  .sec-head h3 em{ font-family:"Prata",serif; font-style:italic; color:var(--red); letter-spacing:0 }
+  .sec-head p{ font-family:"Cormorant Garamond",serif; font-style:italic; font-size:19px; color:var(--mute); margin:0 }
+
+  /* Product grid — deco */
+  .collection{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap:36px;
+    padding-bottom:30px;
+  }
+  .item{
+    background:var(--paper);
+    border:1px solid var(--ink);
+    position:relative;
+    transition: transform .2s ease;
+  }
+  .item:hover{ transform:translateY(-4px) }
+  .item::before, .item::after{
+    content:""; position:absolute;
+    width:20px; height:20px; border:1.5px solid var(--ink);
+  }
+  .item::before{ top:-1px; left:-1px; border-right:0; border-bottom:0 }
+  .item::after{ bottom:-1px; right:-1px; border-left:0; border-top:0 }
+  .item .photo{
+    aspect-ratio: 4/5;
+    position:relative; overflow:hidden;
+    background:
+      linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+    border-bottom:1px solid var(--ink);
+  }
+  .item .photo svg{ position:absolute; inset:0; width:100%; height:100%; display:block }
+  .item .photo::after{
+    content:""; position:absolute; top:14px; right:14px;
+    width:60px; height:60px;
+    background:var(--ink);
+    clip-path: polygon(50% 0%, 100% 28%, 100% 72%, 50% 100%, 0% 72%, 0% 28%);
+  }
+  .item .photo .mini-arrow{
+    position:absolute; top:22px; right:22px; z-index:2;
+    width:44px; height:44px;
+    color:var(--gold);
+  }
+  .item .meta{ padding:22px 24px 24px; text-align:center }
+  .item .ref{
+    font-family:"Jost",sans-serif; font-weight:400; font-size:11px; letter-spacing:.36em;
+    color:var(--red); text-transform:uppercase; margin-bottom:6px;
+  }
+  .item h4{
+    margin:0 0 6px; font-family:"Poiret One",serif; font-weight:400; font-size:24px;
+    letter-spacing:.04em; text-transform:uppercase;
+  }
+  .item h4 em{ font-family:"Prata",serif; font-style:italic; color:var(--red); letter-spacing:0 }
+  .item .desc{ font-family:"Cormorant Garamond",serif; font-style:italic; font-size:15px; color:var(--mute); margin:4px 0 12px }
+  .item .row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding-top:12px; border-top:1px solid var(--ink);
+  }
+  .item .price{
+    font-family:"Poiret One",serif; font-weight:400; font-size:26px; letter-spacing:.02em;
+  }
+  .item .sw{ display:flex; gap:5px }
+  .item .sw span{ width:14px; height:14px; border:1px solid var(--ink); border-radius:50% }
+
+  /* Silver streak band */
+  .streak{
+    margin:60px 0 40px; padding:50px 40px;
+    background:
+      linear-gradient(180deg,
+        var(--silver-1) 0%, var(--silver-2) 18%,
+        var(--silver-3) 48%, var(--silver-4) 52%,
+        var(--silver-3) 56%, var(--silver-2) 82%,
+        var(--silver-1) 100%);
+    color:var(--ink);
+    border-top:1px solid var(--ink); border-bottom:1px solid var(--ink);
+    display:grid; grid-template-columns: 1fr 1fr; gap:40px; align-items:center;
+    position:relative;
+  }
+  .streak h3{
+    font-family:"Poiret One",serif; font-weight:400; font-size:54px; line-height:.95;
+    margin:0 0 14px; letter-spacing:.04em; text-transform:uppercase;
+  }
+  .streak h3 em{ font-family:"Prata",serif; font-style:italic; color:var(--red); letter-spacing:0 }
+  .streak p{ max-width:44ch; margin:0 0 20px; font-size:17px; line-height:1.6 }
+  .streak .facts{
+    display:grid; grid-template-columns:1fr 1fr; gap:20px;
+    padding:20px; background:var(--paper); border:1px solid var(--ink);
+  }
+  .streak .facts div{ padding:8px 0 }
+  .streak .facts b{
+    display:block; font-family:"Poiret One",serif; font-weight:400; font-size:32px; letter-spacing:.04em;
+    color:var(--red);
+  }
+  .streak .facts span{ font-family:"Jost",sans-serif; font-size:11px; letter-spacing:.26em; color:var(--mute); text-transform:uppercase }
+
+  /* Era line (Silver Streak -> modern) */
+  .timeline{
+    margin:40px 0;
+    position:relative;
+    padding:28px 0;
+    border-top:1px solid var(--ink); border-bottom:1px solid var(--ink);
+  }
+  .timeline .spine{
+    position:absolute; top:50%; left:0; right:0; height:2px; background:
+      linear-gradient(90deg, transparent, var(--silver-3), var(--silver-4), var(--silver-3), transparent);
+  }
+  .timeline .years{
+    display:grid; grid-template-columns: repeat(5, 1fr); gap:20px;
+    position:relative;
+  }
+  .timeline .yr{
+    text-align:center; position:relative;
+    padding:10px;
+  }
+  .timeline .yr .dot{
+    width:12px; height:12px; background:var(--red); border-radius:50%;
+    display:inline-block; margin-bottom:6px;
+    box-shadow: 0 0 0 4px var(--paper);
+  }
+  .timeline .yr b{
+    display:block; font-family:"Poiret One",serif; font-size:26px; letter-spacing:.04em;
+  }
+  .timeline .yr span{
+    font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; color:var(--mute);
+    display:block;
+  }
+
+  /* Footer */
+  footer{
+    margin-top:50px; padding:50px 0 28px;
+    border-top:3px double var(--ink);
+  }
+  footer .inner{
+    display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap:40px;
+  }
+  footer h5{
+    font-family:"Jost",sans-serif; font-weight:400; font-size:12px; letter-spacing:.36em; color:var(--red);
+    margin:0 0 12px; text-transform:uppercase;
+  }
+  footer a{
+    display:block; color:var(--ink); text-decoration:none; padding:3px 0; font-size:16px;
+    font-family:"Cormorant Garamond",serif;
+  }
+  footer a:hover{ color:var(--red); font-style:italic }
+  footer .big{
+    font-family:"Poiret One",serif; font-weight:400; font-size:42px; line-height:.95; letter-spacing:.04em;
+    text-transform:uppercase;
+  }
+  footer .big em{ font-family:"Prata",serif; font-style:italic; color:var(--red); letter-spacing:0 }
+  .bottom{
+    margin-top:36px; padding-top:16px; border-top:1px solid var(--ink);
+    display:flex; justify-content:space-between;
+    font-family:"Jost",sans-serif; font-weight:400; font-size:11px; letter-spacing:.32em; text-transform:uppercase; color:var(--mute);
+  }
+
+  @media (max-width: 1000px){
+    .hero{ grid-template-columns:1fr; gap:40px }
+    .collection{ grid-template-columns:1fr 1fr }
+    .streak{ grid-template-columns:1fr }
+    .timeline .years{ grid-template-columns:repeat(2, 1fr); gap:20px }
+    footer .inner{ grid-template-columns:1fr 1fr }
+  }
+  @media (max-width:620px){
+    .collection{ grid-template-columns:1fr }
+    .mast h1{ font-size:54px }
+    .mast .arrow-stack{ flex-direction:column; gap:14px }
+    nav.primary{ gap:20px }
+  }
+</style>
+</head>
+<body>
+
+<!-- ARROW ICON for reuse -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="arrowhead" viewBox="0 0 100 120">
+      <defs>
+        <linearGradient id="silv" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f4f2ec"/>
+          <stop offset="40%" stop-color="#cdc8b9"/>
+          <stop offset="52%" stop-color="#7b776c"/>
+          <stop offset="60%" stop-color="#cdc8b9"/>
+          <stop offset="100%" stop-color="#f4f2ec"/>
+        </linearGradient>
+      </defs>
+      <path d="M50,2 L98,30 L98,82 L50,118 L2,82 L2,30 Z" fill="url(#silv)" stroke="#131212" stroke-width="2"/>
+      <path d="M50,14 L86,36 L86,76 L50,106 L14,76 L14,36 Z" fill="#131212"/>
+      <path d="M50,36 L68,60 L50,82 L32,60 Z" fill="#8c1a1f"/>
+      <path d="M50,40 L66,60 L50,80 L34,60 Z" fill="#cdc8b9"/>
+      <circle cx="50" cy="60" r="5" fill="#131212"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="util">
+  <em>—</em> An Independent Apparel House for Pontiac Enthusiasts <em>—</em> Posted from Lansing, MI <em>—</em>
+</div>
+
+<div class="wrap">
+
+  <header class="mast">
+    <div class="chevrons">EST. 1926 · WIDE TRACK · SILVER STREAK</div>
+    <div class="arrow-stack">
+      <div class="shield"><svg><use href="#arrowhead"/></svg></div>
+      <h1>Pontiac<span class="amp">&amp;</span>Gear</h1>
+      <div class="shield"><svg><use href="#arrowhead"/></svg></div>
+    </div>
+    <div class="sub">— The Heritage Catalogue · Volume VII —</div>
+  </header>
+
+  <nav class="primary">
+    <a href="#">Catalogue</a>
+    <a href="#">Apparel</a>
+    <a href="#">Prints</a>
+    <a href="#">Home Goods</a>
+    <a href="#">By the Era</a>
+    <a href="#">Commissions</a>
+    <a href="#">The House</a>
+    <a href="#">Basket (0)</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="copy">
+      <div class="eye">— The Arrowhead Heritage Collection —</div>
+      <h2>A mark worth <em>wearing.</em></h2>
+      <p class="lede"><span class="dropcap">T</span>he arrowhead has outlived the division that wore it. A 1926 emblem, stylized again in 1956, retired in 2010 — and still the surest badge a car can carry in a grocery store parking lot. We've drawn it, hand-engraved it, and printed it on cotton worth the paper it's wrapped in.</p>
+      <div class="btn-row">
+        <a class="btn" href="#">View the Catalogue</a>
+        <a class="btn ghost" href="#">By Era</a>
+      </div>
+    </div>
+    <div class="shield-art">
+      <div class="stripe"></div>
+      <div class="stripe b"></div>
+      <svg viewBox="0 0 100 120"><use href="#arrowhead"/></svg>
+      <div class="year">— MCMXXVI · MMX —</div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <div class="line"></div>
+    <div class="mark">❦</div>
+    <div class="line"></div>
+  </div>
+
+  <!-- Section -->
+  <div class="sec-head">
+    <div class="plate">— Chapter I · Spring Edition —</div>
+    <h3>The <em>Arrowhead Collection</em></h3>
+    <p>Six new plates, hand-drawn in our Lansing house, printed on heavyweight cotton, posted in kraft paper. For the owners of GTOs, Catalinas, and Grand Prixs who would rather wear something understated than something loud.</p>
+  </div>
+
+  <section class="collection">
+
+    <article class="item">
+      <div class="photo">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#eee9dc"/>
+          <rect x="40" y="40" width="320" height="420" fill="none" stroke="#131212" stroke-width="1.5"/>
+          <g transform="translate(200,250) scale(2.2)">
+            <use href="#arrowhead" x="-50" y="-60"/>
+          </g>
+          <rect x="100" y="400" width="200" height="2" fill="#8c1a1f"/>
+          <text x="200" y="430" font-family="Jost" font-size="11" text-anchor="middle" fill="#131212" letter-spacing="6">PONTIAC · EST. 1926</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="ref">Plate I · No. 26-001</div>
+        <h4>The <em>Arrowhead</em></h4>
+        <p class="desc">The 1956 redraw of the 1926 original. Printed in silver &amp; garnet.</p>
+        <div class="row"><span class="price">$34</span><div class="sw"><span style="background:#eee9dc"></span><span style="background:#131212"></span><span style="background:#8c1a1f"></span></div></div>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="photo">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#131212"/>
+          <text x="200" y="210" font-family="Poiret One" font-size="54" text-anchor="middle" fill="#eee9dc" letter-spacing="6">GTO</text>
+          <rect x="80" y="230" width="240" height="1.5" fill="#a98942"/>
+          <text x="200" y="270" font-family="Prata" font-style="italic" font-size="22" text-anchor="middle" fill="#a98942">grand turismo omologato</text>
+          <text x="200" y="320" font-family="Jost" font-size="11" text-anchor="middle" fill="#eee9dc" letter-spacing="10">MCMLXIV · MCMLXXIV</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="ref">Plate II · No. 26-002</div>
+        <h4>GTO <em>Nomenclature</em></h4>
+        <p class="desc">For people who can pronounce it — and those who wish they could.</p>
+        <div class="row"><span class="price">$34</span><div class="sw"><span style="background:#131212"></span><span style="background:#a98942"></span></div></div>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="photo">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#8c1a1f"/>
+          <rect x="40" y="40" width="320" height="420" fill="#eee9dc"/>
+          <text x="200" y="140" font-family="Poiret One" font-size="30" text-anchor="middle" fill="#131212" letter-spacing="6">SILVER</text>
+          <text x="200" y="210" font-family="Prata" font-style="italic" font-size="58" text-anchor="middle" fill="#8c1a1f">Streak</text>
+          <rect x="80" y="240" width="240" height="1" fill="#131212"/>
+          <rect x="80" y="246" width="240" height="4" fill="#7b776c"/>
+          <rect x="80" y="254" width="240" height="1" fill="#131212"/>
+          <text x="200" y="320" font-family="Cormorant Garamond" font-style="italic" font-size="16" text-anchor="middle" fill="#131212">a trim detail from 1935–1957</text>
+          <text x="200" y="400" font-family="Jost" font-size="11" text-anchor="middle" fill="#131212" letter-spacing="8">PLATE III · MMXXVI</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="ref">Plate III · No. 26-003</div>
+        <h4>The <em>Silver Streak</em></h4>
+        <p class="desc">A tribute to the chrome line that ran down two decades of hoods.</p>
+        <div class="row"><span class="price">$32</span><div class="sw"><span style="background:#eee9dc"></span><span style="background:#8c1a1f"></span><span style="background:#cdc8b9"></span></div></div>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="photo">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#eee9dc"/>
+          <rect x="40" y="40" width="320" height="420" fill="none" stroke="#131212"/>
+          <text x="200" y="100" font-family="Poiret One" font-size="26" text-anchor="middle" fill="#131212" letter-spacing="6">MODEL LEDGER</text>
+          <rect x="60" y="120" width="280" height="1" fill="#8c1a1f"/>
+          <g font-family="Cormorant Garamond" font-size="15" fill="#131212">
+            <text x="70" y="170">Six-28 / 1926</text><text x="330" y="170" text-anchor="end" font-style="italic">The Chief</text>
+            <line x1="70" y1="180" x2="330" y2="180" stroke="#131212" stroke-dasharray="1 4"/>
+            <text x="70" y="210">Catalina / 1950</text><text x="330" y="210" text-anchor="end" font-style="italic">The Cruiser</text>
+            <line x1="70" y1="220" x2="330" y2="220" stroke="#131212" stroke-dasharray="1 4"/>
+            <text x="70" y="250">Bonneville / 1957</text><text x="330" y="250" text-anchor="end" font-style="italic">The Flagship</text>
+            <line x1="70" y1="260" x2="330" y2="260" stroke="#131212" stroke-dasharray="1 4"/>
+            <text x="70" y="290">GTO / 1964</text><text x="330" y="290" text-anchor="end" font-style="italic">The Goat</text>
+            <line x1="70" y1="300" x2="330" y2="300" stroke="#131212" stroke-dasharray="1 4"/>
+            <text x="70" y="330">Firebird / 1967</text><text x="330" y="330" text-anchor="end" font-style="italic">The Bandit</text>
+            <line x1="70" y1="340" x2="330" y2="340" stroke="#131212" stroke-dasharray="1 4"/>
+            <text x="70" y="370">Fiero / 1984</text><text x="330" y="370" text-anchor="end" font-style="italic">The Outlier</text>
+            <line x1="70" y1="380" x2="330" y2="380" stroke="#131212" stroke-dasharray="1 4"/>
+            <text x="70" y="410">G8 / 2008</text><text x="330" y="410" text-anchor="end" font-style="italic">The Farewell</text>
+          </g>
+          <text x="200" y="450" font-family="Jost" font-size="10" text-anchor="middle" fill="#131212" letter-spacing="6">PONTIAC / GEAR · 1926—2010</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="ref">Plate IV · No. 26-004</div>
+        <h4>The <em>Ledger</em></h4>
+        <p class="desc">Eighty-four years of Pontiac, typeset in a single plate.</p>
+        <div class="row"><span class="price">$64</span><div class="sw"><span style="background:#eee9dc"></span></div></div>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="photo">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#131212"/>
+          <g transform="translate(200,200) scale(1.4)">
+            <use href="#arrowhead" x="-50" y="-60"/>
+          </g>
+          <text x="200" y="370" font-family="Poiret One" font-size="22" text-anchor="middle" fill="#eee9dc" letter-spacing="8">DIVISION</text>
+          <text x="200" y="400" font-family="Prata" font-style="italic" font-size="18" text-anchor="middle" fill="#a98942">a fond farewell</text>
+          <text x="200" y="440" font-family="Jost" font-size="10" text-anchor="middle" fill="#a98942" letter-spacing="8">1926 · 2010</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="ref">Plate V · No. 26-005</div>
+        <h4>Division <em>Farewell</em></h4>
+        <p class="desc">A fleece hoodie in deep navy with a chainstitched arrowhead at the chest.</p>
+        <div class="row"><span class="price">$72</span><div class="sw"><span style="background:#131212"></span><span style="background:#3a382f"></span></div></div>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="photo">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#eee9dc"/>
+          <rect x="140" y="80" width="120" height="340" rx="8" fill="#131212"/>
+          <rect x="140" y="100" width="120" height="50" fill="#8c1a1f"/>
+          <g transform="translate(200,124) scale(.5)">
+            <use href="#arrowhead" x="-50" y="-30"/>
+          </g>
+          <text x="200" y="230" font-family="Prata" font-style="italic" font-size="24" text-anchor="middle" fill="#a98942">wide</text>
+          <text x="200" y="260" font-family="Poiret One" font-size="24" text-anchor="middle" fill="#eee9dc" letter-spacing="6">TRACK</text>
+          <text x="200" y="360" font-family="Jost" font-size="10" text-anchor="middle" fill="#eee9dc" letter-spacing="5">16 OZ · STAINLESS</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="ref">Plate VI · No. 26-006</div>
+        <h4>Wide Track <em>Flask</em></h4>
+        <p class="desc">Stainless travel mug in the division house colors.</p>
+        <div class="row"><span class="price">$32</span><div class="sw"><span style="background:#131212"></span><span style="background:#8c1a1f"></span></div></div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Streak band with commission -->
+  <section class="streak">
+    <div>
+      <div class="eye">— Bespoke Commissions —</div>
+      <h3>Your Pontiac,<br><em>drawn to plate.</em></h3>
+      <p>Send us a photograph of your car — any Pontiac, any year from 1926 to 2010 — and our illustrator will draw it in the house style of this catalogue. Signed, numbered, and posted in a rigid tube.</p>
+      <a class="btn" href="#">Request a Commission</a>
+    </div>
+    <div class="facts">
+      <div><b>XXI</b><span>Day turnaround</span></div>
+      <div><b>18 × 24"</b><span>Print size</span></div>
+      <div><b>2 rounds</b><span>Revisions</span></div>
+      <div><b>From $240</b><span>Starting</span></div>
+      <div><b>IV</b><span>Slots this month</span></div>
+      <div><b>CCCXII</b><span>Plates shipped</span></div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <div class="sec-head">
+    <div class="plate">— Chapter II · Shop by the Era —</div>
+    <h3>Eighty-four <em>years</em></h3>
+    <p>The Pontiac nameplate outlasted three depressions, six wars, and most of its competitors. Choose an era and we'll show you what we've drawn.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="spine"></div>
+    <div class="years">
+      <div class="yr">
+        <span class="dot"></span>
+        <b>1926</b>
+        <span>Chief of the Sixes</span>
+      </div>
+      <div class="yr">
+        <span class="dot"></span>
+        <b>1935</b>
+        <span>Silver Streak</span>
+      </div>
+      <div class="yr">
+        <span class="dot"></span>
+        <b>1964</b>
+        <span>GTO · The Goat</span>
+      </div>
+      <div class="yr">
+        <span class="dot"></span>
+        <b>1977</b>
+        <span>Trans Am · Bandit</span>
+      </div>
+      <div class="yr">
+        <span class="dot"></span>
+        <b>2010</b>
+        <span>Farewell, Division</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="inner">
+      <div>
+        <div class="big">Pontiac<em>&amp;</em>Gear</div>
+        <p style="margin:10px 0 0; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:.36em; text-transform:uppercase; color:var(--mute)">— The Heritage Catalogue —</p>
+        <p style="margin-top:14px; font-style:italic; font-size:16px; max-width:38ch">An independent apparel house for Pontiac enthusiasts, posted from Lansing, Michigan. Not affiliated with General Motors.</p>
+      </div>
+      <div>
+        <h5>Catalogue</h5>
+        <a href="#">All Plates</a>
+        <a href="#">Spring Edition</a>
+        <a href="#">Apparel</a>
+        <a href="#">Prints</a>
+        <a href="#">Home Goods</a>
+      </div>
+      <div>
+        <h5>By the Era</h5>
+        <a href="#">1926 – 1954</a>
+        <a href="#">1955 – 1970</a>
+        <a href="#">1971 – 1987</a>
+        <a href="#">1988 – 2010</a>
+      </div>
+      <div>
+        <h5>The House</h5>
+        <a href="#">About</a>
+        <a href="#">Commissions</a>
+        <a href="#">Postage &amp; Returns</a>
+        <a href="#">Letters</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© MMXXVI · Pontiac Gear Co.</span>
+      <span>— Engraved &amp; posted in Lansing, Michigan —</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>C10 Gear — Neon Garage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Monsieur+La+Doulaise&family=Rubik+Mono+One&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#08080c;
+    --bg-2:#0e1018;
+    --panel:#14141c;
+    --edge:#2b2b38;
+    --ink:#e8ecf5;
+    --mute:#8087a0;
+    --neon-amber:#ffc94a;
+    --neon-red:#ff3a6a;
+    --neon-blue:#38e6ff;
+    --neon-pink:#ff58e2;
+    --chrome-1:#f2f5ff;
+    --chrome-2:#9aa3bd;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0; padding:0; background:var(--bg); color:var(--ink)}
+  body{
+    font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:14px; line-height:1.5;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(255,58,106,.25), transparent 55%),
+      radial-gradient(ellipse at 10% 90%, rgba(56,230,255,.18), transparent 55%),
+      radial-gradient(ellipse at 90% 40%, rgba(255,201,74,.12), transparent 50%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    background-attachment: fixed;
+  }
+  /* Scanlines */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:200;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 2px, transparent 2px 4px);
+    mix-blend-mode:overlay;
+  }
+  /* Grain */
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:201; opacity:.15;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/></svg>");
+  }
+
+  .wrap{max-width:1320px; margin:0 auto; padding:0 28px; position:relative; z-index:2}
+
+  /* Utility bar */
+  .util{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:10px 0; font-size:11px; letter-spacing:.25em; text-transform:uppercase; color:var(--mute);
+    border-bottom:1px solid var(--edge);
+  }
+  .util .live{ color:var(--neon-red) }
+  .util .live::before{
+    content:""; display:inline-block; width:8px; height:8px; background:var(--neon-red); border-radius:50%;
+    margin-right:8px; box-shadow:0 0 8px var(--neon-red); animation:pulse 1.4s infinite;
+  }
+  @keyframes pulse{50%{opacity:.4}}
+
+  /* Masthead */
+  header.mast{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:26px 0; border-bottom:1px solid var(--edge);
+  }
+  .brand{
+    display:flex; align-items:baseline; gap:14px;
+  }
+  .brand .mark{
+    font-family:"Monoton", cursive;
+    font-size:56px; line-height:.8; letter-spacing:.04em;
+    color:#fff;
+    text-shadow:
+      0 0 4px #fff,
+      0 0 12px var(--neon-amber),
+      0 0 22px var(--neon-amber),
+      0 0 50px rgba(255,201,74,.6);
+  }
+  .brand .mark .dot{ color:var(--neon-red); text-shadow:0 0 12px var(--neon-red), 0 0 24px var(--neon-red) }
+  .brand .sub{
+    font-family:"Monsieur La Doulaise", cursive; font-size:28px;
+    color:var(--neon-pink);
+    text-shadow: 0 0 10px var(--neon-pink), 0 0 22px rgba(255,88,226,.6);
+    transform:translateY(4px) rotate(-3deg);
+  }
+  nav.top{ display:flex; gap:2px; align-items:center }
+  nav.top a{
+    padding:10px 14px; color:var(--ink); text-decoration:none;
+    font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+    border:1px solid transparent;
+    transition:all .18s ease;
+  }
+  nav.top a:hover{ color:var(--neon-amber); border-color:var(--edge); background:var(--panel) }
+  nav.top .cart{
+    margin-left:8px;
+    border:1px solid var(--neon-red); color:var(--neon-red);
+    box-shadow: 0 0 12px rgba(255,58,106,.5), inset 0 0 8px rgba(255,58,106,.15);
+  }
+
+  /* Hero */
+  .hero{
+    display:grid; grid-template-columns: 1.1fr 1fr;
+    align-items:stretch; gap:0;
+    border-bottom:1px solid var(--edge);
+    min-height:560px;
+    position:relative; overflow:hidden;
+  }
+  .hero .copy{ padding:80px 44px 80px 0; position:relative }
+  .hero .eye{
+    font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.4em; text-transform:uppercase;
+    color:var(--neon-blue); display:inline-block; padding:6px 10px;
+    border:1px solid var(--neon-blue); border-radius:2px;
+    box-shadow: 0 0 8px rgba(56,230,255,.4);
+    margin-bottom:26px;
+  }
+  .hero h1{
+    font-family:"Rubik Mono One", sans-serif;
+    font-size: clamp(54px, 8vw, 110px);
+    line-height:.92; letter-spacing:-.01em; margin:0 0 14px;
+    color:#fff;
+    text-shadow:
+      0 0 3px #fff,
+      0 0 10px var(--neon-amber),
+      0 0 28px var(--neon-amber),
+      0 0 60px rgba(255,201,74,.4);
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--neon-red);
+    text-shadow:
+      0 0 3px #fff,
+      0 0 12px var(--neon-red),
+      0 0 28px var(--neon-red);
+  }
+  .hero .script{
+    font-family:"Monsieur La Doulaise", cursive; font-size:44px; line-height:.9;
+    color:var(--neon-pink); display:block; margin:6px 0 18px;
+    text-shadow: 0 0 10px var(--neon-pink), 0 0 24px rgba(255,88,226,.5);
+    transform:rotate(-2deg);
+  }
+  .hero p.lede{
+    font-size:15px; color:var(--ink); max-width:48ch; opacity:.85; line-height:1.6;
+  }
+  .hero .btns{ display:flex; gap:14px; margin-top:26px; flex-wrap:wrap }
+
+  .btn{
+    display:inline-block; padding:14px 22px; text-decoration:none;
+    font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.25em; text-transform:uppercase;
+    border:1px solid var(--neon-amber); color:var(--neon-amber);
+    background:transparent; transition:all .2s ease;
+    box-shadow: 0 0 10px rgba(255,201,74,.35), inset 0 0 6px rgba(255,201,74,.12);
+  }
+  .btn:hover{
+    background:var(--neon-amber); color:var(--bg);
+    box-shadow: 0 0 24px rgba(255,201,74,.6), 0 0 60px rgba(255,201,74,.3);
+  }
+  .btn.accent{ border-color:var(--neon-red); color:var(--neon-red); box-shadow: 0 0 10px rgba(255,58,106,.4), inset 0 0 6px rgba(255,58,106,.14)}
+  .btn.accent:hover{ background:var(--neon-red); color:#fff; box-shadow: 0 0 24px rgba(255,58,106,.7), 0 0 60px rgba(255,58,106,.3)}
+
+  /* Hero visual: open garage */
+  .hero .stage{
+    border-left:1px solid var(--edge);
+    background:
+      radial-gradient(ellipse at 50% 100%, rgba(255,201,74,.25), transparent 55%),
+      radial-gradient(ellipse at 20% 20%, rgba(56,230,255,.15), transparent 55%),
+      linear-gradient(180deg, rgba(255,255,255,.02), transparent 60%),
+      linear-gradient(180deg, #090a12, #14141c);
+    position:relative; overflow:hidden;
+  }
+  .hero .stage::before{
+    /* floor reflection */
+    content:""; position:absolute; left:0; right:0; bottom:0; height:50%;
+    background: linear-gradient(180deg, transparent 0%, rgba(255,201,74,.1) 60%, rgba(255,201,74,.18) 100%);
+  }
+  .hero .stage::after{
+    /* grid floor */
+    content:""; position:absolute; left:0; right:0; bottom:0; height:60%;
+    background:
+      repeating-linear-gradient(0deg, rgba(56,230,255,.2) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(90deg, rgba(56,230,255,.08) 0 1px, transparent 1px 40px);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 40%, #000 100%);
+    transform: perspective(400px) rotateX(64deg);
+    transform-origin: 50% 100%;
+    opacity:.6;
+  }
+  .neon-sign{
+    position:absolute; top:40px; left:50%; transform:translateX(-50%);
+    font-family:"Monoton", cursive; font-size:80px; color:#fff; letter-spacing:.04em;
+    text-shadow:
+      0 0 4px #fff,
+      0 0 16px var(--neon-red),
+      0 0 36px var(--neon-red);
+    animation: flicker 3.2s infinite;
+  }
+  .neon-sub{
+    position:absolute; top:140px; left:50%; transform:translateX(-50%);
+    font-family:"Monsieur La Doulaise", cursive; font-size:40px;
+    color:var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue), 0 0 24px rgba(56,230,255,.6);
+  }
+  .truck{
+    position:absolute; left:50%; bottom:10%; transform:translateX(-50%);
+    width:80%; max-width:520px; filter: drop-shadow(0 20px 30px rgba(0,0,0,.6));
+  }
+  .truck svg{ width:100%; display:block }
+  @keyframes flicker{
+    0%, 100% { opacity:1 }
+    45%, 47%{ opacity:.3 }
+    46%{ opacity:.9 }
+    60%,62%{ opacity:.5 }
+  }
+
+  /* Collections strip */
+  .chip-row{
+    display:flex; gap:12px; flex-wrap:wrap;
+    padding:30px 0; border-bottom:1px solid var(--edge);
+  }
+  .chip{
+    padding:10px 18px; border:1px solid var(--edge); border-radius:999px;
+    color:var(--ink); text-decoration:none; font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+    transition:all .2s ease;
+  }
+  .chip:hover{ border-color:var(--neon-amber); color:var(--neon-amber); box-shadow:0 0 10px rgba(255,201,74,.3) }
+  .chip.active{ background:var(--neon-amber); color:var(--bg); border-color:var(--neon-amber) }
+
+  /* Section head */
+  .sec-head{ display:flex; align-items:end; justify-content:space-between; padding:60px 0 30px }
+  .sec-head h2{
+    margin:0; font-family:"Rubik Mono One", sans-serif; font-size:56px;
+    color:#fff;
+    text-shadow: 0 0 3px #fff, 0 0 14px var(--neon-blue), 0 0 34px rgba(56,230,255,.5);
+    letter-spacing:-.02em;
+  }
+  .sec-head .meta{ color:var(--mute); font-size:12px; letter-spacing:.3em; text-transform:uppercase }
+
+  /* Products */
+  .grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:18px }
+  .prod{
+    background:linear-gradient(180deg, #12141d 0%, #0c0d14 100%);
+    border:1px solid var(--edge);
+    position:relative;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .prod:hover{
+    transform:translateY(-4px);
+    border-color:var(--neon-amber);
+    box-shadow:0 10px 32px rgba(0,0,0,.6), 0 0 20px rgba(255,201,74,.3);
+  }
+  .prod .tag{
+    position:absolute; top:10px; left:10px; z-index:3;
+    font-size:10px; padding:4px 8px; letter-spacing:.2em; text-transform:uppercase;
+    background:var(--neon-red); color:#fff; border-radius:2px;
+    box-shadow:0 0 10px rgba(255,58,106,.5);
+  }
+  .prod .img{
+    aspect-ratio: 1/1; position:relative; overflow:hidden;
+    background:
+      radial-gradient(circle at 50% 110%, rgba(255,201,74,.18), transparent 55%),
+      linear-gradient(180deg, #0b0c14 0%, #181a26 100%);
+    border-bottom:1px solid var(--edge);
+  }
+  .prod .img svg{ position:absolute; inset:0; width:100%; height:100%; display:block }
+  .prod .img::after{
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(circle at 50% 100%, rgba(56,230,255,.18), transparent 50%);
+    pointer-events:none;
+  }
+  .prod .info{ padding:16px 16px 18px }
+  .prod h3{
+    margin:0 0 4px; font-size:14px; letter-spacing:.05em; color:var(--ink);
+    font-family:"IBM Plex Mono",monospace; font-weight:600;
+  }
+  .prod .year{ font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--neon-amber); margin-bottom:10px }
+  .prod .row{ display:flex; justify-content:space-between; align-items:center }
+  .prod .price{ font-family:"Rubik Mono One",sans-serif; font-size:18px; color:#fff;
+    text-shadow: 0 0 8px rgba(255,255,255,.4);
+  }
+  .sw{ display:flex; gap:4px }
+  .sw span{ width:12px; height:12px; border-radius:50%; border:1px solid var(--edge) }
+
+  /* Feature band */
+  .feature{
+    margin:70px 0; padding:60px 44px;
+    background:
+      radial-gradient(ellipse at 85% 20%, rgba(56,230,255,.2), transparent 55%),
+      radial-gradient(ellipse at 15% 85%, rgba(255,88,226,.2), transparent 55%),
+      linear-gradient(135deg, #0c0d16, #16182a);
+    border:1px solid var(--edge);
+    display:grid; grid-template-columns: 1fr 1fr; gap:40px; align-items:center;
+    position:relative; overflow:hidden;
+  }
+  .feature .label{
+    font-family:"Monsieur La Doulaise", cursive; font-size:40px;
+    color:var(--neon-pink);
+    text-shadow: 0 0 10px var(--neon-pink), 0 0 24px rgba(255,88,226,.5);
+    transform:rotate(-3deg);
+  }
+  .feature h3{
+    margin:8px 0 12px; font-family:"Rubik Mono One",sans-serif; font-size:48px;
+    color:#fff; letter-spacing:-.01em; line-height:.95;
+    text-shadow:0 0 3px #fff, 0 0 14px var(--neon-blue);
+  }
+  .feature p{ color:var(--ink); opacity:.85; max-width:52ch; margin:0 0 22px }
+
+  /* Footer */
+  footer{
+    margin-top:80px; border-top:1px solid var(--edge);
+    padding:50px 0 30px;
+  }
+  footer .grid{ grid-template-columns: 2fr 1fr 1fr 1fr; gap:40px }
+  footer h5{
+    font-family:"Monoton", cursive; font-size:24px; color:#fff; letter-spacing:.04em;
+    text-shadow: 0 0 3px #fff, 0 0 12px var(--neon-amber);
+    margin:0 0 14px;
+  }
+  footer ul{ list-style:none; padding:0; margin:0 }
+  footer li{ padding:4px 0 }
+  footer a{ color:var(--mute); text-decoration:none; font-size:13px }
+  footer a:hover{ color:var(--neon-amber) }
+  footer .tag{ color:var(--ink); font-size:13px; line-height:1.6; max-width:38ch }
+  .bottom{
+    display:flex; justify-content:space-between; margin-top:40px; padding-top:16px;
+    border-top:1px solid var(--edge); font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--mute);
+  }
+
+  @media (max-width: 1000px){
+    .grid{ grid-template-columns:repeat(2,1fr) }
+    .hero{ grid-template-columns:1fr; min-height:0 }
+    .hero .copy{ padding:50px 0 40px }
+    .hero .stage{ border-left:0; border-top:1px solid var(--edge); min-height:400px }
+    .feature{ grid-template-columns:1fr; padding:40px 26px }
+    footer .grid{ grid-template-columns:1fr 1fr }
+  }
+  @media (max-width:580px){
+    .grid{ grid-template-columns:1fr }
+    header.mast{ flex-direction:column; gap:18px; align-items:flex-start }
+    .sec-head{ flex-direction:column; align-items:flex-start; gap:10px }
+    .sec-head h2{ font-size:40px }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="util">
+    <span class="live">On the lift now — new drops every Friday</span>
+    <span>C10GEAR.COM · After-Hours Service</span>
+    <span>Free US shipping over $75</span>
+  </div>
+
+  <header class="mast">
+    <div class="brand">
+      <div class="mark">C10<span class="dot">•</span>GEAR</div>
+      <div class="sub">the shop</div>
+    </div>
+    <nav class="top">
+      <a href="#">Shop</a>
+      <a href="#">New</a>
+      <a href="#">Apparel</a>
+      <a href="#">Prints</a>
+      <a href="#">By Year</a>
+      <a href="#">Lookbook</a>
+      <a href="#" class="cart">Cart · 0</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="copy">
+      <div class="eye">// Est. 1973 · Open all night</div>
+      <h1>Park it.<br><em>Plug it in.</em><br>Wear it.</h1>
+      <span class="script">squarebody, stepside, loved hard.</span>
+      <p class="lede">Apparel, hats, prints, and shop goods for Chevy C10 owners who treat their truck like a second home. Quiet nights in the garage, chrome on the grille, neon on the wall — that's the whole thing.</p>
+      <div class="btns">
+        <a class="btn" href="#">Shop New Drops →</a>
+        <a class="btn accent" href="#">Browse by Year</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="neon-sign">C10</div>
+      <div class="neon-sub">gear shop</div>
+      <div class="truck">
+        <svg viewBox="0 0 520 260" fill="none">
+          <defs>
+            <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff3a6a"/>
+              <stop offset="100%" stop-color="#8a1a36"/>
+            </linearGradient>
+            <linearGradient id="glass" x1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9ce6ff"/>
+              <stop offset="100%" stop-color="#1b6c8a"/>
+            </linearGradient>
+          </defs>
+          <!-- body -->
+          <path d="M10,200 L10,130 L110,130 L140,70 L360,70 L390,130 L510,130 L510,200 Z" fill="url(#body)" stroke="#ffc94a" stroke-width="1.5"/>
+          <!-- cab glass -->
+          <path d="M150,128 L170,82 L340,82 L360,128 Z" fill="url(#glass)" stroke="#38e6ff" stroke-width="1.5"/>
+          <!-- chrome trim line -->
+          <line x1="12" y1="150" x2="508" y2="150" stroke="#f2f5ff" stroke-width="1.5"/>
+          <!-- door seam -->
+          <line x1="250" y1="130" x2="250" y2="200" stroke="#ffc94a" stroke-width="1" opacity=".6"/>
+          <line x1="390" y1="130" x2="390" y2="200" stroke="#ffc94a" stroke-width="1" opacity=".6"/>
+          <!-- headlight with glow -->
+          <circle cx="28" cy="144" r="10" fill="#ffe79a"/>
+          <circle cx="28" cy="144" r="20" fill="#ffc94a" opacity=".25"/>
+          <!-- taillight -->
+          <rect x="488" y="138" width="20" height="14" fill="#ff3a6a"/>
+          <!-- wheels -->
+          <circle cx="130" cy="210" r="32" fill="#0e0e14" stroke="#f2f5ff" stroke-width="2"/>
+          <circle cx="130" cy="210" r="16" fill="#1a1a22" stroke="#f2f5ff" stroke-width="1"/>
+          <circle cx="130" cy="210" r="6" fill="#f2f5ff"/>
+          <circle cx="410" cy="210" r="32" fill="#0e0e14" stroke="#f2f5ff" stroke-width="2"/>
+          <circle cx="410" cy="210" r="16" fill="#1a1a22" stroke="#f2f5ff" stroke-width="1"/>
+          <circle cx="410" cy="210" r="6" fill="#f2f5ff"/>
+          <!-- C10 badge -->
+          <rect x="60" y="158" width="38" height="14" fill="#0e0e14" stroke="#ffc94a"/>
+          <text x="79" y="170" font-family="Rubik Mono One" font-size="10" fill="#ffc94a" text-anchor="middle">C·10</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter chips -->
+  <div class="chip-row">
+    <a class="chip active" href="#">All</a>
+    <a class="chip" href="#">T-Shirts</a>
+    <a class="chip" href="#">Hoodies</a>
+    <a class="chip" href="#">Hats</a>
+    <a class="chip" href="#">Wall Art</a>
+    <a class="chip" href="#">Drinkware</a>
+    <a class="chip" href="#">1967–72</a>
+    <a class="chip" href="#">1973–87</a>
+    <a class="chip" href="#">Stepside</a>
+    <a class="chip" href="#">Longbed</a>
+  </div>
+
+  <!-- Products -->
+  <div class="sec-head">
+    <h2>Fresh off the lift.</h2>
+    <div class="meta">// new arrivals · week 17</div>
+  </div>
+  <div class="grid">
+    <article class="prod">
+      <span class="tag">NEW</span>
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <circle cx="200" cy="200" r="140" fill="none" stroke="#ffc94a" stroke-width="2" opacity=".6"/>
+          <text x="200" y="170" font-family="Monoton" font-size="60" text-anchor="middle" fill="#fff" letter-spacing="4" style="filter:drop-shadow(0 0 8px #ffc94a)">C/10</text>
+          <text x="200" y="210" font-family="Monsieur La Doulaise" font-size="32" text-anchor="middle" fill="#ff58e2" style="filter:drop-shadow(0 0 6px #ff58e2)">midnight</text>
+          <text x="200" y="250" font-family="Rubik Mono One" font-size="14" text-anchor="middle" fill="#38e6ff" letter-spacing="6">SHIFT</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h3>Midnight Shift Tee</h3>
+        <div class="year">— 1973 – 1987 —</div>
+        <div class="row">
+          <span class="price">$32</span>
+          <div class="sw"><span style="background:#08080c"></span><span style="background:#1a1a22"></span><span style="background:#ff3a6a"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <rect x="60" y="160" width="280" height="80" fill="none" stroke="#ff3a6a" stroke-width="2"/>
+          <text x="200" y="210" font-family="Monoton" font-size="42" text-anchor="middle" fill="#fff" style="filter:drop-shadow(0 0 10px #ff3a6a)">STEPSIDE</text>
+          <text x="200" y="262" font-family="IBM Plex Mono" font-size="11" text-anchor="middle" fill="#ffc94a" letter-spacing="6">OPEN 24 HRS</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h3>Stepside Open Sign Hoodie</h3>
+        <div class="year">— Heavyweight Fleece —</div>
+        <div class="row">
+          <span class="price">$62</span>
+          <div class="sw"><span style="background:#08080c"></span><span style="background:#14141c"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <span class="tag">HOT</span>
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <rect x="40" y="40" width="320" height="320" fill="#0c0d14"/>
+          <path d="M50,290 L50,220 L130,220 L160,160 L300,160 L330,220 L350,220 L350,290 Z" fill="none" stroke="#38e6ff" stroke-width="2" style="filter:drop-shadow(0 0 6px #38e6ff)"/>
+          <circle cx="100" cy="300" r="22" fill="none" stroke="#ff3a6a" stroke-width="2" style="filter:drop-shadow(0 0 6px #ff3a6a)"/>
+          <circle cx="310" cy="300" r="22" fill="none" stroke="#ff3a6a" stroke-width="2" style="filter:drop-shadow(0 0 6px #ff3a6a)"/>
+          <text x="200" y="360" font-family="Monsieur La Doulaise" font-size="26" text-anchor="middle" fill="#ff58e2" style="filter:drop-shadow(0 0 6px #ff58e2)">after hours</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h3>After Hours Neon Print</h3>
+        <div class="year">— 18×24, Heavyweight —</div>
+        <div class="row">
+          <span class="price">$52</span>
+          <div class="sw"><span style="background:#08080c"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <path d="M100,280 C100,220 120,180 200,180 C280,180 300,220 300,280 L300,320 L100,320 Z" fill="#14141c" stroke="#ffc94a" stroke-width="2"/>
+          <rect x="110" y="180" width="180" height="40" fill="#0c0d14" stroke="#ffc94a" stroke-width="2"/>
+          <text x="200" y="207" font-family="Rubik Mono One" font-size="16" text-anchor="middle" fill="#ffc94a" letter-spacing="5">350 SBC</text>
+          <text x="200" y="260" font-family="Monsieur La Doulaise" font-size="28" text-anchor="middle" fill="#38e6ff" style="filter:drop-shadow(0 0 6px #38e6ff)">small block</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h3>350 Small Block Dad Hat</h3>
+        <div class="year">— Washed Canvas —</div>
+        <div class="row">
+          <span class="price">$32</span>
+          <div class="sw"><span style="background:#08080c"></span><span style="background:#ffc94a"></span><span style="background:#ff3a6a"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <circle cx="200" cy="200" r="120" fill="none" stroke="#ff3a6a" stroke-width="3" style="filter:drop-shadow(0 0 8px #ff3a6a)"/>
+          <circle cx="200" cy="200" r="95" fill="none" stroke="#ffc94a" stroke-width="1"/>
+          <text x="200" y="200" font-family="Monoton" font-size="64" text-anchor="middle" dominant-baseline="central" fill="#fff" style="filter:drop-shadow(0 0 8px #ffc94a)">454</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h3>454 Big Block Tee</h3>
+        <div class="year">— Cubic Inches Club —</div>
+        <div class="row">
+          <span class="price">$32</span>
+          <div class="sw"><span style="background:#08080c"></span><span style="background:#1a1a22"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <span class="tag">LIMITED</span>
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <rect x="60" y="60" width="280" height="280" fill="#14141c" stroke="#38e6ff" stroke-width="2"/>
+          <text x="200" y="180" font-family="Monoton" font-size="46" text-anchor="middle" fill="#fff" style="filter:drop-shadow(0 0 8px #38e6ff)">NIGHT</text>
+          <text x="200" y="230" font-family="Monoton" font-size="46" text-anchor="middle" fill="#fff" style="filter:drop-shadow(0 0 8px #ff58e2)">SHIFT</text>
+          <text x="200" y="280" font-family="IBM Plex Mono" font-size="11" text-anchor="middle" fill="#ffc94a" letter-spacing="6">C10 · GEAR · CO</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h3>Night Shift Wall Print</h3>
+        <div class="year">— 24×36 Signed Print —</div>
+        <div class="row">
+          <span class="price">$68</span>
+          <div class="sw"><span style="background:#08080c"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <rect x="150" y="80" width="100" height="240" rx="10" fill="#1a1a22" stroke="#f2f5ff"/>
+          <rect x="150" y="100" width="100" height="30" fill="#08080c"/>
+          <text x="200" y="121" font-family="Rubik Mono One" font-size="13" text-anchor="middle" fill="#ffc94a">C·10</text>
+          <text x="200" y="220" font-family="Monsieur La Doulaise" font-size="28" text-anchor="middle" fill="#ff58e2" style="filter:drop-shadow(0 0 6px #ff58e2)">fuel</text>
+          <text x="200" y="252" font-family="IBM Plex Mono" font-size="9" text-anchor="middle" fill="#38e6ff" letter-spacing="4">COFFEE + PROGRESS</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h3>Fuel Stainless Mug</h3>
+        <div class="year">— 16 oz, Keeps It Hot —</div>
+        <div class="row">
+          <span class="price">$28</span>
+          <div class="sw"><span style="background:#1a1a22"></span><span style="background:#9aa3bd"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="img">
+        <svg viewBox="0 0 400 400">
+          <text x="200" y="190" font-family="Monoton" font-size="60" text-anchor="middle" fill="#fff" letter-spacing="4" style="filter:drop-shadow(0 0 10px #ff3a6a)">LONGBED</text>
+          <text x="200" y="240" font-family="Monsieur La Doulaise" font-size="34" text-anchor="middle" fill="#ffc94a" style="filter:drop-shadow(0 0 6px #ffc94a)">hauls anything</text>
+          <line x1="80" y1="270" x2="320" y2="270" stroke="#38e6ff" stroke-width="1" style="filter:drop-shadow(0 0 4px #38e6ff)"/>
+          <text x="200" y="296" font-family="IBM Plex Mono" font-size="11" text-anchor="middle" fill="#38e6ff" letter-spacing="6">EST. 1973</text>
+        </svg>
+      </div>
+      <div class="info">
+        <h3>Longbed Anthem Tee</h3>
+        <div class="year">— Ringspun Cotton —</div>
+        <div class="row">
+          <span class="price">$32</span>
+          <div class="sw"><span style="background:#08080c"></span><span style="background:#ffc94a"></span></div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Feature band -->
+  <section class="feature">
+    <div>
+      <div class="label">join the club</div>
+      <h3>Get the newsletter.<br>Skip the algorithm.</h3>
+      <p>New drops hit once a week. Members get first dibs, the occasional behind-the-bay photo, and dibs on one-off commissions. No spam. No affiliate crap. Just trucks.</p>
+      <form style="display:flex; gap:8px; max-width:440px">
+        <input type="email" placeholder="you@shop.com" style="flex:1; padding:14px 16px; background:#0a0b12; border:1px solid var(--edge); color:var(--ink); font-family:inherit; font-size:13px"/>
+        <button class="btn" style="cursor:pointer">Subscribe →</button>
+      </form>
+    </div>
+    <div>
+      <svg viewBox="0 0 420 300" fill="none" style="width:100%">
+        <rect x="10" y="10" width="400" height="280" fill="#0a0b12" stroke="#38e6ff" stroke-width="2"/>
+        <text x="210" y="100" font-family="Monoton" font-size="48" text-anchor="middle" fill="#fff" style="filter:drop-shadow(0 0 10px #38e6ff)">OPEN</text>
+        <text x="210" y="170" font-family="Monsieur La Doulaise" font-size="44" text-anchor="middle" fill="#ff58e2" style="filter:drop-shadow(0 0 8px #ff58e2)">always</text>
+        <text x="210" y="230" font-family="Rubik Mono One" font-size="20" text-anchor="middle" fill="#ffc94a" letter-spacing="6" style="filter:drop-shadow(0 0 6px #ffc94a)">C10·GEAR</text>
+      </svg>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h5>C10·GEAR</h5>
+        <div class="tag">Apparel, prints, and goods for the squarebody faithful. Not affiliated with General Motors. Built in a real shop.</div>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#">All Designs</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">T-Shirts</a></li>
+          <li><a href="#">Hats</a></li>
+          <li><a href="#">Wall Art</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>By Year</h5>
+        <ul>
+          <li><a href="#">1967 – 1972</a></li>
+          <li><a href="#">1973 – 1987</a></li>
+          <li><a href="#">Stepside</a></li>
+          <li><a href="#">Longbed</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Commissions</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Etsy Store</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 C10 Gear Co.</span>
+      <span>// open all night · squarebody forever</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

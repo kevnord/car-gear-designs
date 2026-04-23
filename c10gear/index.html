@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>C10 Gear — 10 Design Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#0e0f14;
+    --bg-2:#16181f;
+    --ink:#f2efe8;
+    --mute:#9aa0b0;
+    --accent:#ff5a1f;
+    --line:#272a35;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0; background:var(--bg); color:var(--ink)}
+  body{ font-family:"Archivo", sans-serif; font-size:15px; line-height:1.5 }
+  .wrap{ max-width:1400px; margin:0 auto; padding:0 32px }
+  header{
+    padding:60px 0 30px; border-bottom:1px solid var(--line);
+    display:flex; align-items:flex-end; justify-content:space-between; gap:40px; flex-wrap:wrap;
+  }
+  header .mono{
+    font-family:"JetBrains Mono", monospace; font-size:12px; letter-spacing:.3em;
+    color:var(--mute); text-transform:uppercase; margin-bottom:14px;
+  }
+  header h1{
+    margin:0; font-family:"Archivo Black", sans-serif; font-size: clamp(42px, 5vw, 72px);
+    line-height:.95; letter-spacing:-.02em;
+  }
+  header h1 em{ font-style:normal; color:var(--accent) }
+  header p{ max-width:58ch; color:var(--mute); font-size:16px; margin:14px 0 0 }
+  header .legend{
+    font-family:"JetBrains Mono", monospace; font-size:12px; letter-spacing:.2em;
+    color:var(--mute); text-transform:uppercase;
+    text-align:right; min-width:200px;
+  }
+  header .legend b{ color:var(--accent); font-family:"Archivo Black",sans-serif; font-size:26px; display:block; letter-spacing:0 }
+
+  .grid{
+    margin:40px 0 80px; display:grid; gap:24px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .card{
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden; text-decoration:none; color:inherit;
+    display:flex; flex-direction:column;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{ transform:translateY(-4px); border-color:var(--accent); box-shadow: 0 20px 60px rgba(0,0,0,.45) }
+  .card .preview{
+    aspect-ratio: 16/10; width:100%; background:#000;
+    border-bottom:1px solid var(--line);
+    position:relative; overflow:hidden;
+  }
+  .card .preview iframe{
+    width:1600px; height:1000px; border:0; transform: scale(.38); transform-origin: top left;
+    pointer-events:none;
+  }
+  .card .preview .gradient{
+    position:absolute; inset:0; background: linear-gradient(180deg, transparent 0%, transparent 55%, rgba(14,15,20,.3) 100%);
+    pointer-events:none;
+  }
+  .card .body{ padding:22px 24px 24px; display:flex; flex-direction:column; gap:6px; flex:1 }
+  .card .num{
+    font-family:"JetBrains Mono", monospace; font-size:12px; letter-spacing:.3em; color:var(--accent);
+    text-transform:uppercase;
+  }
+  .card h2{
+    margin:0; font-family:"Archivo Black", sans-serif; font-size:26px; letter-spacing:-.01em; line-height:1.05;
+  }
+  .card .tag{
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.18em; color:var(--mute);
+    text-transform:uppercase;
+  }
+  .card p{ margin:4px 0 0; color:var(--ink); opacity:.85; font-size:14px; line-height:1.55 }
+  .card .palette{ display:flex; gap:4px; margin-top:10px }
+  .card .sw{ width:18px; height:18px; border-radius:4px; border:1px solid rgba(255,255,255,.1) }
+  .card .foot{
+    margin-top:auto; display:flex; justify-content:space-between; align-items:center;
+    padding-top:12px; border-top:1px dashed var(--line);
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.12em; color:var(--mute);
+  }
+  .card .foot .open{ color:var(--accent); text-transform:uppercase; letter-spacing:.2em }
+
+  footer{
+    padding:30px 0 60px; border-top:1px solid var(--line);
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.18em;
+    color:var(--mute); text-transform:uppercase;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  }
+
+  @media (max-width: 960px){
+    .grid{ grid-template-columns:1fr }
+    .card .preview iframe{ transform:scale(.3) }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="mono">C10<span style="color:var(--accent)">·</span>GEAR · Design Exploration</div>
+      <h1>Ten ways to <em>wear the box.</em></h1>
+      <p>Ten distinct design directions for c10gear.com, each customized for the C10 community instead of the generic modern e-commerce template. Click any card to view full-screen.</p>
+    </div>
+    <div class="legend">
+      <b>10</b>
+      Directions<br>
+      Apr · 2026
+    </div>
+  </header>
+
+  <section class="grid">
+
+    <a class="card" href="01-shop-manual.html" target="_blank">
+      <div class="preview" style="background:#f1ead9"><iframe src="01-shop-manual.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 01</div>
+        <h2>Shop Manual</h2>
+        <div class="tag">// 1970s GM service manual · blueprint · technical</div>
+        <p>Cream paper, blueprint blue, and technical diagrams drawn to spec. Typewriter monospace body paired with condensed industrial headlines. Authoritative, a little nerdy, deeply credible.</p>
+        <div class="palette"><span class="sw" style="background:#f1ead9"></span><span class="sw" style="background:#1a1a1a"></span><span class="sw" style="background:#1e3a6b"></span><span class="sw" style="background:#b53020"></span></div>
+        <div class="foot"><span>Oswald · Special Elite · JetBrains Mono</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="02-patina-chrome.html" target="_blank">
+      <div class="preview" style="background:#ece3d1"><iframe src="02-patina-chrome.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 02</div>
+        <h2>Patina &amp; Chrome</h2>
+        <div class="tag">// weathered americana · rust · chrome badge · heritage</div>
+        <p>Rust textures, distressed paint, and a full chrome badge wordmark. Warm cream paper under heavy slab serifs and italic body. Feels like a reissued heritage catalog — worn, proud, unmistakable.</p>
+        <div class="palette"><span class="sw" style="background:#ece3d1"></span><span class="sw" style="background:#7a2a14"></span><span class="sw" style="background:#c68a3a"></span><span class="sw" style="background:#1c1814"></span></div>
+        <div class="foot"><span>Alfa Slab One · Bebas Neue · Libre Caslon</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="03-neon-garage.html" target="_blank">
+      <div class="preview" style="background:#08080c"><iframe src="03-neon-garage.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 03</div>
+        <h2>Neon Garage</h2>
+        <div class="tag">// after-hours shop sign · neon glow · dark atmospheric</div>
+        <p>Deep midnight ground with glowing neon headlines in amber, red, and electric blue. Confident, cinematic, and unlike anything else in truck-merch. After-hours aesthetic end-to-end.</p>
+        <div class="palette"><span class="sw" style="background:#08080c"></span><span class="sw" style="background:#ffc94a"></span><span class="sw" style="background:#ff3a6a"></span><span class="sw" style="background:#38e6ff"></span></div>
+        <div class="foot"><span>Monoton · Rubik Mono One · Monsieur La Doulaise</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="04-squarebody-brutalist.html" target="_blank">
+      <div class="preview" style="background:#f4f1ea"><iframe src="04-squarebody-brutalist.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 04</div>
+        <h2>Squarebody Brutalist</h2>
+        <div class="tag">// bold geometric · industrial · orange + black blocks</div>
+        <p>The literal squarebody silhouette translated to UI: thick black borders, hard grid cells, heavy Archivo Black display, and orange accents. Reads as a product brand, not a shop template.</p>
+        <div class="palette"><span class="sw" style="background:#f4f1ea"></span><span class="sw" style="background:#0a0a0a"></span><span class="sw" style="background:#ff5a1f"></span><span class="sw" style="background:#e6b800"></span></div>
+        <div class="foot"><span>Archivo Black · Archivo · JetBrains Mono</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="05-dealership-brochure.html" target="_blank">
+      <div class="preview" style="background:#f9f1df"><iframe src="05-dealership-brochure.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 05</div>
+        <h2>'75 Dealership Brochure</h2>
+        <div class="tag">// 70s print ad · harvest gold · editorial · magazine</div>
+        <p>Warm paper, harvest gold, burnt orange, avocado. Big Playfair italic headlines with drop caps and starbursts. The homepage reads like a sales brochure pulled from a '75 Chevy dealership lobby.</p>
+        <div class="palette"><span class="sw" style="background:#f3e7cc"></span><span class="sw" style="background:#c38a1c"></span><span class="sw" style="background:#b45220"></span><span class="sw" style="background:#6a7320"></span></div>
+        <div class="foot"><span>Playfair Display · Lora · Bowlby One SC</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="06-diner-signage.html" target="_blank">
+      <div class="preview" style="background:#fbf3df"><iframe src="06-diner-signage.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 06</div>
+        <h2>Drive-In Diner</h2>
+        <div class="tag">// mid-century signage · checker trim · enamel sign</div>
+        <p>Enamel diner sign up top with bulb-studded border; menu-board nav; checker trim. Brings the drive-in energy of the C10's original era to the homepage. Plays friendly, approachable, and nostalgic.</p>
+        <div class="palette"><span class="sw" style="background:#fbf3df"></span><span class="sw" style="background:#d4352c"></span><span class="sw" style="background:#36a7a0"></span><span class="sw" style="background:#f2b93b"></span></div>
+        <div class="foot"><span>Lobster · Bungee Shade · Staatliches</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="07-desert-southwest.html" target="_blank">
+      <div class="preview" style="background:#f3e9cf"><iframe src="07-desert-southwest.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 07</div>
+        <h2>High Desert</h2>
+        <div class="tag">// southwestern landscape · terracotta · sage · dust</div>
+        <p>Sun-bleached landscape hero with mesas, cacti, and a truck on a two-lane road. Terracotta, sage, and bone palette; Fraunces display italics. For the field-truck, Route 66, parked-in-the-weeds story.</p>
+        <div class="palette"><span class="sw" style="background:#f3e9cf"></span><span class="sw" style="background:#c0572a"></span><span class="sw" style="background:#8a9474"></span><span class="sw" style="background:#3f2a22"></span></div>
+        <div class="foot"><span>Fraunces · Oswald · JetBrains Mono</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="08-motorsport-modern.html" target="_blank">
+      <div class="preview" style="background:#efeae0"><iframe src="08-motorsport-modern.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 08</div>
+        <h2>Motorsport Modern</h2>
+        <div class="tag">// racing livery · tech-sheet · contemporary precision</div>
+        <p>LIVE ticker, race-number branding, livery-style spec blocks, checker-flag tape on every card. Drawn with the same brief as a current Formula E livery. Modern, athletic, zero kitsch.</p>
+        <div class="palette"><span class="sw" style="background:#efeae0"></span><span class="sw" style="background:#e40f20"></span><span class="sw" style="background:#0b0c10"></span><span class="sw" style="background:#ffd60a"></span></div>
+        <div class="foot"><span>Syncopate · Chakra Petch · IBM Plex Mono</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="09-zine-diy.html" target="_blank">
+      <div class="preview" style="background:#f6f3e9"><iframe src="09-zine-diy.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 09</div>
+        <h2>Garage Zine</h2>
+        <div class="tag">// photocopy · tape · marker · cut-and-paste</div>
+        <p>Folded, stapled, cut-and-paste energy. Polaroids, highlighter strikes, Sharpie scrawl, and tape. Says "this is run by a real person, not a dropshipper." Great if the brand wants anti-corporate personality.</p>
+        <div class="palette"><span class="sw" style="background:#f6f3e9"></span><span class="sw" style="background:#0d0d0d"></span><span class="sw" style="background:#e8271d"></span><span class="sw" style="background:#faf34b"></span></div>
+        <div class="foot"><span>Anton · Permanent Marker · Courier Prime</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="10-woodcut-heritage.html" target="_blank">
+      <div class="preview" style="background:#e9dfc9"><iframe src="10-woodcut-heritage.html" loading="lazy"></iframe><div class="gradient"></div></div>
+      <div class="body">
+        <div class="num">Option 10</div>
+        <h2>Woodcut Heritage</h2>
+        <div class="tag">// letterpress · engraving · Filson / Best Made</div>
+        <p>Hand-hatched woodcut illustration, Old Standard TT serif, and a catalog-as-art-book voice ("Plate I · MMXXVI"). The same register as Filson or Best Made, translated to a C10 shop. Premium, careful, built-to-keep.</p>
+        <div class="palette"><span class="sw" style="background:#e9dfc9"></span><span class="sw" style="background:#141210"></span><span class="sw" style="background:#8a211a"></span><span class="sw" style="background:#26372a"></span></div>
+        <div class="foot"><span>Old Standard TT · Cormorant · IM Fell DW</span><span class="open">Open →</span></div>
+      </div>
+    </a>
+
+  </section>
+
+  <footer>
+    <span>// c10gear.com · design study · ten directions</span>
+    <span>// open any card to view full-screen</span>
+  </footer>
+
+</div>
+</body>
+</html>

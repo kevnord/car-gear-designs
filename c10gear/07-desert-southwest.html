@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>C10 Gear — Desert Southwest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500&family=Oswald:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --sand:#e8d9b8;
+    --sand-2:#d6c295;
+    --bone:#f3e9cf;
+    --terracotta:#c0572a;
+    --terracotta-deep:#8b3a18;
+    --sage:#8a9474;
+    --sage-deep:#5d6a4d;
+    --dusk:#3f2a22;
+    --sky:#dfc58a;
+    --rust:#a24223;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bone);
+    color:var(--dusk);
+    font-family:"Fraunces", Georgia, serif;
+    font-size:16px; line-height:1.6;
+    background-image:
+      linear-gradient(180deg, var(--sky) 0%, var(--bone) 50%, var(--sand-2) 100%);
+    min-height:100vh;
+  }
+  /* sun-bleached grain */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:40; opacity:.2;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.7  0 0 0 0 0.5  0 0 0 0 0.25  0 0 0 0.35 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode:multiply;
+  }
+
+  .wrap{ max-width:1280px; margin:0 auto; padding:0 32px; position:relative; z-index:2 }
+
+  /* Top announcement */
+  .announce{
+    padding:12px 0; text-align:center; font-size:13px; letter-spacing:.25em;
+    font-family:"Oswald",sans-serif; text-transform:uppercase; color:var(--terracotta-deep);
+    border-bottom:1px solid rgba(63,42,34,.2);
+  }
+  .announce span{ margin:0 20px }
+  .announce .dot{ color:var(--sage); font-size:10px }
+
+  /* Masthead */
+  header.mast{
+    display:grid; grid-template-columns: 1fr auto 1fr; align-items:center;
+    padding:26px 0;
+  }
+  .mast .left, .mast .right{
+    display:flex; gap:26px;
+    font-family:"Oswald",sans-serif; font-size:13px; letter-spacing:.22em; text-transform:uppercase;
+  }
+  .mast .right{ justify-content:flex-end }
+  .mast a{ color:var(--dusk); text-decoration:none }
+  .mast a:hover{ color:var(--terracotta) }
+  .mast .cart{
+    padding:8px 14px; border:1.5px solid var(--dusk); border-radius:999px;
+  }
+  .logo-block{
+    text-align:center; position:relative;
+  }
+  .logo-arch{
+    font-family:"Fraunces", serif; font-weight:900; font-style:italic;
+    font-size:54px; line-height:.85; letter-spacing:-.01em; color:var(--dusk);
+  }
+  .logo-arch em{ color:var(--terracotta); font-style:italic }
+  .logo-arch small{
+    display:block; font-family:"Oswald",sans-serif; font-weight:400; font-size:11px;
+    letter-spacing:.45em; color:var(--sage-deep); margin-top:6px; font-style:normal;
+  }
+
+  /* Hero — wide desert landscape */
+  .hero{
+    position:relative; overflow:hidden;
+    margin:20px 0 0;
+    border-top:2px solid var(--dusk); border-bottom:2px solid var(--dusk);
+  }
+  .hero .scene{
+    aspect-ratio: 20/9;
+    background: linear-gradient(180deg, #e4c67a 0%, #dfc58a 35%, #d6c295 60%, #e8d9b8 100%);
+    position:relative;
+  }
+  .hero .scene svg{ position:absolute; inset:0; width:100%; height:100%; display:block }
+  .hero .copy{
+    position:absolute; left:8%; top:50%; transform:translateY(-50%);
+    max-width:520px; color:var(--dusk);
+    background: rgba(243,233,207,.85);
+    padding:34px 34px; border:2px solid var(--dusk);
+    backdrop-filter: blur(2px);
+  }
+  .hero .copy .eye{
+    font-family:"Oswald",sans-serif; font-size:12px; letter-spacing:.4em; text-transform:uppercase;
+    color:var(--terracotta); margin-bottom:14px;
+  }
+  .hero .copy h1{
+    margin:0 0 10px; font-family:"Fraunces",serif; font-weight:900;
+    font-size: clamp(46px, 6vw, 78px); line-height:.95; letter-spacing:-.02em;
+  }
+  .hero .copy h1 em{ font-weight:500; font-style:italic; color:var(--terracotta) }
+  .hero .copy p{ font-size:15px; line-height:1.55; margin:0 0 18px; max-width:44ch }
+  .hero .btns{ display:flex; gap:10px; flex-wrap:wrap }
+  .btn{
+    display:inline-block; padding:13px 20px;
+    font-family:"Oswald",sans-serif; font-size:12px; letter-spacing:.24em; text-transform:uppercase;
+    text-decoration:none; color:var(--bone);
+    background:var(--terracotta); border:1.5px solid var(--terracotta-deep);
+    transition: background .2s ease;
+  }
+  .btn:hover{ background:var(--terracotta-deep) }
+  .btn.ghost{ background:transparent; color:var(--dusk); border-color:var(--dusk) }
+  .btn.ghost:hover{ background:var(--dusk); color:var(--bone) }
+
+  /* Navajo-textile stripe divider */
+  .stripe{
+    height:14px; margin:30px 0;
+    background:
+      repeating-linear-gradient(45deg, var(--terracotta) 0 12px, var(--dusk) 12px 14px, var(--sand) 14px 26px, var(--sage-deep) 26px 28px);
+  }
+
+  /* Section head */
+  .sec-head{
+    display:flex; align-items:flex-end; justify-content:space-between; margin:10px 0 24px;
+    border-bottom:1px solid var(--dusk); padding-bottom:16px;
+  }
+  .sec-head h2{
+    margin:0; font-family:"Fraunces",serif; font-weight:900;
+    font-size:44px; letter-spacing:-.01em; line-height:1;
+  }
+  .sec-head h2 em{ font-weight:500; font-style:italic; color:var(--terracotta) }
+  .sec-head .meta{
+    font-family:"Oswald",sans-serif; font-size:12px; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--sage-deep);
+  }
+
+  /* Product grid */
+  .grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:28px;
+    margin-bottom:30px;
+  }
+  .prod{
+    background:var(--bone);
+    border:1px solid var(--dusk);
+    display:flex; flex-direction:column;
+    position:relative;
+    transition:transform .2s ease;
+  }
+  .prod:hover{ transform:translateY(-4px) }
+  .prod .photo{
+    aspect-ratio: 4/5;
+    background:
+      radial-gradient(circle at 30% 30%, var(--bone), var(--sand) 75%);
+    border-bottom:1px solid var(--dusk);
+    position:relative; overflow:hidden;
+  }
+  .prod .photo svg{ position:absolute; inset:0; width:100%; height:100%; display:block }
+  .prod .tag{
+    position:absolute; top:14px; right:14px;
+    background:var(--sage-deep); color:var(--bone);
+    font-family:"Oswald",sans-serif; letter-spacing:.22em; font-size:11px;
+    padding:5px 10px; text-transform:uppercase;
+  }
+  .prod .corner{
+    position:absolute; top:0; left:0;
+    background:
+      linear-gradient(135deg, var(--terracotta) 50%, transparent 50%);
+    width:52px; height:52px;
+  }
+  .prod .corner b{
+    position:relative; z-index:2; color:var(--bone);
+    font-family:"Oswald",sans-serif; font-size:10px; letter-spacing:.2em;
+    padding:6px 0 0 6px; display:block; text-transform:uppercase;
+  }
+  .prod .meta{ padding:20px 22px 22px; display:flex; flex-direction:column; gap:4px }
+  .prod .sub{
+    font-family:"Oswald",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase;
+    color:var(--terracotta);
+  }
+  .prod h3{
+    margin:4px 0 4px; font-family:"Fraunces",serif; font-weight:700; font-size:22px;
+    line-height:1.2; letter-spacing:-.01em;
+  }
+  .prod h3 em{ font-weight:500; font-style:italic; color:var(--sage-deep) }
+  .prod .desc{
+    font-style:italic; font-size:14px; color:var(--dusk); opacity:.85; margin-bottom:8px;
+  }
+  .prod .foot{
+    margin-top:auto; padding-top:10px; border-top:1px solid var(--dusk);
+    display:flex; justify-content:space-between; align-items:baseline;
+  }
+  .prod .price{
+    font-family:"Fraunces",serif; font-weight:700; font-size:22px; color:var(--terracotta-deep);
+  }
+  .prod .colors{ display:flex; gap:5px }
+  .prod .c{ width:14px; height:14px; border:1px solid var(--dusk); border-radius:50% }
+
+  /* Story block */
+  .story{
+    display:grid; grid-template-columns: 1fr 1fr; gap:50px;
+    padding:70px 40px; margin:50px 0;
+    background:var(--terracotta); color:var(--bone);
+    border:2px solid var(--dusk);
+    position:relative; overflow:hidden;
+  }
+  .story::before{
+    content:""; position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 60px, rgba(0,0,0,.03) 60px 61px),
+      radial-gradient(circle at 20% 0%, rgba(0,0,0,.15), transparent 55%);
+  }
+  .story > *{ position:relative; z-index:2 }
+  .story h3{
+    font-family:"Fraunces",serif; font-weight:900; font-size:54px; line-height:.95; margin:0 0 16px;
+  }
+  .story h3 em{ font-weight:500; font-style:italic; color:var(--sky) }
+  .story p{ font-size:16px; line-height:1.6; max-width:46ch; opacity:.95 }
+  .story .quote{
+    font-family:"Fraunces",serif; font-style:italic; font-size:22px; line-height:1.4;
+    border-left:4px solid var(--sky); padding-left:20px; margin:20px 0;
+  }
+
+  /* Eras */
+  .eras{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin:40px 0 20px }
+  .era{
+    background:var(--bone); border:1px solid var(--dusk);
+    padding:30px 26px; position:relative;
+  }
+  .era .year{
+    font-family:"Fraunces",serif; font-weight:900; font-size:40px; line-height:.9;
+    color:var(--terracotta);
+  }
+  .era h4{ margin:8px 0 8px; font-family:"Fraunces",serif; font-size:24px; font-weight:700 }
+  .era h4 em{ font-style:italic; color:var(--sage-deep) }
+  .era p{ font-style:italic; font-size:14px; opacity:.85; margin:0 0 12px }
+  .era a{
+    font-family:"Oswald",sans-serif; letter-spacing:.25em; font-size:12px; text-transform:uppercase;
+    color:var(--dusk); text-decoration:none; border-bottom:1.5px solid var(--terracotta); padding-bottom:2px;
+  }
+
+  /* Footer */
+  footer{
+    margin-top:60px; padding:50px 0 30px;
+    background:var(--dusk); color:var(--sand);
+    border-top:6px solid var(--terracotta);
+  }
+  footer .inner{
+    max-width:1280px; margin:0 auto; padding:0 32px;
+    display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:32px;
+  }
+  footer h5{
+    font-family:"Oswald",sans-serif; letter-spacing:.3em; font-size:13px; color:var(--sky);
+    margin:0 0 12px; text-transform:uppercase;
+  }
+  footer a{ display:block; color:var(--sand); opacity:.85; text-decoration:none; padding:3px 0; font-size:14px }
+  footer a:hover{ color:var(--terracotta); opacity:1 }
+  footer .logo{
+    font-family:"Fraunces",serif; font-weight:900; font-style:italic; font-size:40px; color:var(--bone);
+    line-height:.9;
+  }
+  footer .logo em{ color:var(--terracotta) }
+  .bottom{
+    max-width:1280px; margin:40px auto 0; padding:18px 32px 0; border-top:1px solid rgba(255,255,255,.1);
+    display:flex; justify-content:space-between;
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.22em; opacity:.7;
+  }
+
+  @media (max-width: 980px){
+    .hero .copy{ position:static; transform:none; max-width:100%; margin:20px }
+    .hero .scene{ aspect-ratio: 4/3 }
+    .grid{ grid-template-columns:repeat(2, 1fr) }
+    .story{ grid-template-columns:1fr; padding:40px 24px }
+    .eras{ grid-template-columns:1fr }
+    footer .inner{ grid-template-columns:1fr 1fr }
+  }
+  @media (max-width:620px){
+    .grid{ grid-template-columns:1fr }
+    header.mast{ grid-template-columns:1fr; text-align:center; gap:14px }
+    .mast .left, .mast .right{ justify-content:center }
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">
+  <span>Free U.S. shipping over $75</span>
+  <span class="dot">◆</span>
+  <span>Printed &amp; shipped from the high desert</span>
+  <span class="dot">◆</span>
+  <span>New spring colors in stock</span>
+</div>
+
+<div class="wrap">
+
+  <header class="mast">
+    <div class="left">
+      <a href="#">Shop</a>
+      <a href="#">By Year</a>
+      <a href="#">Lookbook</a>
+    </div>
+    <div class="logo-block">
+      <div class="logo-arch">C10<em>/</em>Gear<small>— HIGH DESERT SQUAREBODY CO. —</small></div>
+    </div>
+    <div class="right">
+      <a href="#">Search</a>
+      <a href="#">Account</a>
+      <a href="#" class="cart">Bag · 0</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="scene">
+      <svg viewBox="0 0 1600 720" preserveAspectRatio="xMidYMid slice">
+        <!-- sun -->
+        <circle cx="1200" cy="240" r="120" fill="#efc76a" opacity=".85"/>
+        <circle cx="1200" cy="240" r="160" fill="#efc76a" opacity=".25"/>
+        <!-- far mountains -->
+        <path d="M0,480 L180,350 L340,420 L480,320 L620,410 L760,330 L900,430 L1060,340 L1200,440 L1360,360 L1500,430 L1600,380 L1600,540 L0,540 Z" fill="#8b3a18" opacity=".35"/>
+        <!-- mid mesa -->
+        <path d="M0,500 L0,440 L120,430 L140,410 L360,408 L380,430 L520,440 L520,500 Z" fill="#a24223"/>
+        <path d="M900,500 L900,460 L1040,448 L1060,432 L1260,428 L1280,450 L1420,458 L1420,500 Z" fill="#a24223" opacity=".9"/>
+        <!-- ground -->
+        <rect x="0" y="500" width="1600" height="220" fill="#d6c295"/>
+        <path d="M0,540 L1600,540" stroke="#8b3a18" stroke-width="1" opacity=".35"/>
+        <path d="M0,580 L1600,580" stroke="#8b3a18" stroke-width="1" opacity=".25"/>
+        <!-- cacti -->
+        <g fill="#5d6a4d">
+          <rect x="240" y="455" width="12" height="55"/>
+          <rect x="232" y="472" width="12" height="20"/>
+          <rect x="252" y="466" width="12" height="28"/>
+          <rect x="1340" y="460" width="14" height="50"/>
+          <rect x="1330" y="476" width="10" height="18"/>
+          <rect x="1354" y="472" width="12" height="22"/>
+        </g>
+        <!-- road vanishing -->
+        <path d="M400,720 L780,510 L820,510 L1200,720 Z" fill="#bfa577"/>
+        <path d="M780,510 L820,510 L810,560 L790,560 Z" fill="#e8d9b8"/>
+        <!-- truck on road -->
+        <g transform="translate(720,460)">
+          <path d="M20,55 L20,32 L90,32 L108,14 L250,14 L268,32 L320,32 L320,55 Z" fill="#3f2a22"/>
+          <path d="M112,30 L126,18 L244,18 L260,30 Z" fill="#dfc58a"/>
+          <rect x="14" y="38" width="16" height="8" fill="#efc76a"/>
+          <circle cx="90" cy="60" r="12" fill="#3f2a22" stroke="#dfc58a" stroke-width="1.5"/>
+          <circle cx="262" cy="60" r="12" fill="#3f2a22" stroke="#dfc58a" stroke-width="1.5"/>
+          <rect x="130" y="46" width="24" height="6" fill="#c0572a"/>
+          <text x="142" y="52" font-family="Oswald" font-size="7" fill="#f3e9cf" text-anchor="middle">C/10</text>
+        </g>
+      </svg>
+    </div>
+    <div class="copy">
+      <div class="eye">— High Desert Squarebody Co. —</div>
+      <h1>The truck that <em>found its own road.</em></h1>
+      <p>Apparel, prints, and gear for the sun-bleached, sand-parked, two-hundred-thousand-mile Chevy C10. Drawn with the landscape in mind. Built for the road you already know.</p>
+      <div class="btns">
+        <a class="btn" href="#">Shop the Collection →</a>
+        <a class="btn ghost" href="#">Shop by Year</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stripe"></div>
+
+  <!-- Section head + grid -->
+  <div class="sec-head">
+    <h2>New <em>arrivals</em></h2>
+    <div class="meta">— Spring · Volume 07 —</div>
+  </div>
+
+  <div class="grid">
+    <article class="prod">
+      <div class="corner"><b>NEW</b></div>
+      <div class="photo">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#e8d9b8"/>
+          <path d="M0,360 L80,320 L160,350 L240,300 L320,340 L400,310 L400,400 L0,400 Z" fill="#a24223" opacity=".35"/>
+          <rect x="0" y="400" width="400" height="100" fill="#c0572a" opacity=".3"/>
+          <g transform="translate(85,230)">
+            <path d="M10,100 L10,60 L68,60 L84,30 L180,30 L196,60 L230,60 L230,100 Z" fill="#3f2a22"/>
+            <path d="M88,58 L98,36 L176,36 L192,58 Z" fill="#dfc58a"/>
+            <circle cx="64" cy="108" r="14" fill="#3f2a22" stroke="#e8d9b8" stroke-width="2"/>
+            <circle cx="194" cy="108" r="14" fill="#3f2a22" stroke="#e8d9b8" stroke-width="2"/>
+          </g>
+          <text x="200" y="160" font-family="Fraunces" font-weight="900" font-size="30" text-anchor="middle" fill="#3f2a22">LOST HORIZON</text>
+          <text x="200" y="186" font-family="Fraunces" font-style="italic" font-size="16" text-anchor="middle" fill="#c0572a">— Squarebody, 1973 —</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <span class="sub">Tee · 1973–1987</span>
+        <h3>Lost Horizon <em>Tee</em></h3>
+        <div class="desc">Drawn at sundown on US Route 50. Burnt-orange print on bone cotton.</div>
+        <div class="foot">
+          <span class="price">$32</span>
+          <div class="colors"><span class="c" style="background:#f3e9cf"></span><span class="c" style="background:#8a9474"></span><span class="c" style="background:#3f2a22"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="photo">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#8a9474"/>
+          <rect x="40" y="40" width="320" height="420" fill="none" stroke="#f3e9cf" stroke-width="2"/>
+          <g fill="#f3e9cf" transform="translate(60,80)">
+            <rect x="0" y="0" width="280" height="8"/>
+            <rect x="0" y="18" width="280" height="3"/>
+            <rect x="0" y="30" width="280" height="6"/>
+            <rect x="0" y="40" width="280" height="3"/>
+          </g>
+          <text x="200" y="210" font-family="Fraunces" font-weight="900" font-size="44" text-anchor="middle" fill="#f3e9cf">MESA</text>
+          <text x="200" y="260" font-family="Fraunces" font-style="italic" font-size="24" text-anchor="middle" fill="#dfc58a">— verde —</text>
+          <g fill="#f3e9cf" transform="translate(60,310)">
+            <rect x="0" y="0" width="280" height="3"/>
+            <rect x="0" y="12" width="280" height="6"/>
+            <rect x="0" y="30" width="280" height="3"/>
+            <rect x="0" y="40" width="280" height="8"/>
+          </g>
+          <text x="200" y="420" font-family="Oswald" font-size="11" text-anchor="middle" fill="#f3e9cf" letter-spacing="8">C10 · GEAR · CO</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <span class="sub">Hoodie · Heavyweight</span>
+        <h3>Mesa Verde <em>Hoodie</em></h3>
+        <div class="desc">Sage fleece, bone print, broken in from day one.</div>
+        <div class="foot">
+          <span class="price">$62</span>
+          <div class="colors"><span class="c" style="background:#5d6a4d"></span><span class="c" style="background:#3f2a22"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="tag">Limited</div>
+      <div class="photo">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#f3e9cf"/>
+          <path d="M0,380 L400,380 L400,420 L0,420 Z" fill="#c0572a" opacity=".3"/>
+          <g transform="translate(50,90)">
+            <!-- cactus -->
+            <rect x="140" y="20" width="16" height="140" fill="#5d6a4d"/>
+            <rect x="124" y="70" width="16" height="50" fill="#5d6a4d"/>
+            <rect x="156" y="60" width="16" height="60" fill="#5d6a4d"/>
+          </g>
+          <text x="200" y="330" font-family="Fraunces" font-weight="900" font-size="26" text-anchor="middle" fill="#3f2a22" letter-spacing="-1">JOSHUA TREE</text>
+          <text x="200" y="358" font-family="Fraunces" font-style="italic" font-size="18" text-anchor="middle" fill="#c0572a">— field truck collection —</text>
+          <line x1="80" y1="380" x2="320" y2="380" stroke="#3f2a22" stroke-dasharray="2 4"/>
+          <text x="200" y="404" font-family="Oswald" font-size="11" text-anchor="middle" fill="#3f2a22" letter-spacing="6">'67 – '87</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <span class="sub">Wall Art · 18×24</span>
+        <h3>Joshua Tree <em>Print</em></h3>
+        <div class="desc">A four-color serigraph, printed in Flagstaff. Edition of 100.</div>
+        <div class="foot">
+          <span class="price">$64</span>
+          <div class="colors"><span class="c" style="background:#f3e9cf"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="photo">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#c0572a"/>
+          <rect x="60" y="80" width="280" height="340" fill="#f3e9cf"/>
+          <text x="200" y="180" font-family="Fraunces" font-weight="900" font-style="italic" font-size="60" text-anchor="middle" fill="#3f2a22">350</text>
+          <text x="200" y="220" font-family="Oswald" font-size="16" text-anchor="middle" fill="#c0572a" letter-spacing="10">SMALL BLOCK</text>
+          <line x1="100" y1="240" x2="300" y2="240" stroke="#3f2a22"/>
+          <text x="200" y="280" font-family="Fraunces" font-style="italic" font-size="16" text-anchor="middle" fill="#3f2a22">“runs on patience”</text>
+          <text x="200" y="370" font-family="Oswald" font-size="11" text-anchor="middle" fill="#3f2a22" letter-spacing="8">C10 · GEAR · HIGH DESERT CO.</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <span class="sub">Cap · 6-Panel</span>
+        <h3>350 <em>Dad Cap</em></h3>
+        <div class="desc">Washed canvas, low profile, runs on patience.</div>
+        <div class="foot">
+          <span class="price">$34</span>
+          <div class="colors"><span class="c" style="background:#c0572a"></span><span class="c" style="background:#5d6a4d"></span><span class="c" style="background:#3f2a22"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="corner"><b>FAV</b></div>
+      <div class="photo">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#dfc58a"/>
+          <circle cx="200" cy="180" r="80" fill="#efc76a" opacity=".9"/>
+          <path d="M40,330 L120,270 L200,310 L280,250 L360,300 L360,400 L40,400 Z" fill="#a24223" opacity=".5"/>
+          <path d="M0,400 L400,400 L400,500 L0,500 Z" fill="#c0572a" opacity=".3"/>
+          <text x="200" y="440" font-family="Fraunces" font-weight="900" font-size="32" text-anchor="middle" fill="#3f2a22">— ROAD LESS —</text>
+          <text x="200" y="472" font-family="Fraunces" font-style="italic" font-size="24" text-anchor="middle" fill="#c0572a">traveled</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <span class="sub">Tee · Soft Ringspun</span>
+        <h3>Road Less <em>Traveled</em></h3>
+        <div class="desc">For the C10 that skipped the interstate.</div>
+        <div class="foot">
+          <span class="price">$32</span>
+          <div class="colors"><span class="c" style="background:#e8d9b8"></span><span class="c" style="background:#8a9474"></span><span class="c" style="background:#c0572a"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="photo">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#e8d9b8"/>
+          <rect x="150" y="80" width="100" height="360" rx="8" fill="#3f2a22"/>
+          <rect x="150" y="100" width="100" height="44" fill="#c0572a"/>
+          <text x="200" y="130" font-family="Fraunces" font-weight="900" font-size="20" text-anchor="middle" fill="#f3e9cf" letter-spacing="2">C/10</text>
+          <text x="200" y="236" font-family="Fraunces" font-style="italic" font-size="20" text-anchor="middle" fill="#dfc58a">high</text>
+          <text x="200" y="260" font-family="Fraunces" font-style="italic" font-size="20" text-anchor="middle" fill="#dfc58a">desert</text>
+          <text x="200" y="340" font-family="Oswald" font-size="9" text-anchor="middle" fill="#dfc58a" letter-spacing="4">STAINLESS · 16 OZ</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <span class="sub">Drinkware · 16 oz</span>
+        <h3>High Desert <em>Travel Mug</em></h3>
+        <div class="desc">Insulated stainless, ready for a gas-station refill.</div>
+        <div class="foot">
+          <span class="price">$28</span>
+          <div class="colors"><span class="c" style="background:#3f2a22"></span><span class="c" style="background:#9a9a9a"></span></div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Story -->
+  <section class="story">
+    <div>
+      <h3>Drawn where <em>the road ends.</em></h3>
+      <p>Every print we ship starts as a pencil sketch from a glove box in Flagstaff, AZ. We draw the trucks the way they actually live — dusty, faded, parked next to a chain-link fence with a blue tarp in the bed.</p>
+      <div class="quote">"Real trucks aren't polished. They're <strong>earned.</strong>"</div>
+      <a class="btn" href="#" style="background:var(--sage-deep); border-color:var(--dusk)">Read the Story →</a>
+    </div>
+    <div>
+      <svg viewBox="0 0 600 400" style="width:100%; height:auto">
+        <rect width="600" height="400" fill="#e8d9b8" stroke="#3f2a22" stroke-width="3"/>
+        <circle cx="450" cy="130" r="50" fill="#efc76a"/>
+        <path d="M0,260 L100,220 L180,250 L280,200 L360,240 L440,195 L520,235 L600,215 L600,290 L0,290 Z" fill="#8b3a18" opacity=".7"/>
+        <rect x="0" y="290" width="600" height="110" fill="#d6c295"/>
+        <g transform="translate(200,230)">
+          <path d="M10,45 L10,26 L60,26 L74,10 L174,10 L188,26 L230,26 L230,45 Z" fill="#3f2a22"/>
+          <path d="M76,24 L86,14 L170,14 L184,24 Z" fill="#dfc58a"/>
+          <circle cx="62" cy="50" r="10" fill="#3f2a22" stroke="#dfc58a" stroke-width="1.2"/>
+          <circle cx="186" cy="50" r="10" fill="#3f2a22" stroke="#dfc58a" stroke-width="1.2"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Eras -->
+  <div class="sec-head" style="margin-top:0">
+    <h2>Shop <em>by the year</em></h2>
+    <div class="meta">— three eras, one truck —</div>
+  </div>
+  <div class="eras">
+    <div class="era">
+      <div class="year">'67–'72</div>
+      <h4>The <em>Action Line</em></h4>
+      <p>Round fenders, long hoods, the opening act of the legend.</p>
+      <a href="#">Browse the era →</a>
+    </div>
+    <div class="era">
+      <div class="year">'73–'87</div>
+      <h4>The <em>Squarebody</em></h4>
+      <p>Fifteen model years of the honest-est sheet metal ever stamped.</p>
+      <a href="#">Browse the era →</a>
+    </div>
+    <div class="era">
+      <div class="year">—</div>
+      <h4>Step / Fleet / <em>Long</em></h4>
+      <p>Filter by the bed that's parked in your driveway.</p>
+      <a href="#">Browse by bed →</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="inner">
+    <div>
+      <div class="logo">C10<em>/</em>Gear</div>
+      <p style="margin:10px 0; font-family:'Oswald',sans-serif; letter-spacing:.3em; font-size:11px; color:var(--sky)">— HIGH DESERT SQUAREBODY CO. —</p>
+      <p style="max-width:34ch; font-style:italic; font-size:14px; opacity:.85">Apparel, prints, and goods for the trucks that live where the road ends. Not affiliated with General Motors.</p>
+    </div>
+    <div>
+      <h5>Shop</h5>
+      <a href="#">All Designs</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">Apparel</a>
+      <a href="#">Wall Art</a>
+      <a href="#">Home Goods</a>
+    </div>
+    <div>
+      <h5>By Year</h5>
+      <a href="#">1967 – 1972</a>
+      <a href="#">1973 – 1987</a>
+      <a href="#">Stepside</a>
+      <a href="#">Longbed</a>
+    </div>
+    <div>
+      <h5>The Shop</h5>
+      <a href="#">About</a>
+      <a href="#">Commissions</a>
+      <a href="#">Shipping</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="bottom">
+    <span>© 2026 C10 Gear Co.</span>
+    <span>// Drawn from the high desert, shipped anywhere</span>
+  </div>
+</footer>
+
+</body>
+</html>

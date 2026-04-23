@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>C10 Gear — Woodcut Heritage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IM+Fell+DW+Pica+SC&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --paper:#e9dfc9;
+    --paper-2:#d8ccb0;
+    --ink:#141210;
+    --red:#8a211a;
+    --forest:#26372a;
+    --mute:#5b5449;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Cormorant Garamond", Georgia, serif;
+    font-size:17px; line-height:1.55;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(20,18,16,.06), transparent 55%),
+      radial-gradient(ellipse at 80% 90%, rgba(138,33,26,.06), transparent 55%);
+  }
+  body::before{
+    /* paper grain */
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:40; opacity:.25;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.15  0 0 0 0 0.12  0 0 0 0 0.08  0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode:multiply;
+  }
+  .wrap{ max-width:1200px; margin:0 auto; padding:0 32px; position:relative; z-index:2 }
+
+  /* Utility bar */
+  .util{
+    padding:10px 0; text-align:center;
+    font-family:"IM Fell DW Pica SC", serif; font-size:13px; letter-spacing:.22em;
+    color:var(--ink); text-transform:uppercase;
+    border-bottom:1px solid var(--ink);
+  }
+  .util em{ color:var(--red); font-style:italic; margin:0 10px }
+
+  /* Masthead */
+  header.mast{
+    padding:36px 0 22px; text-align:center;
+    border-bottom:4px double var(--ink);
+    position:relative;
+  }
+  .mast .rule-top{
+    display:flex; align-items:center; justify-content:center; gap:14px;
+    font-family:"IM Fell DW Pica SC",serif; font-size:13px; letter-spacing:.34em;
+    color:var(--mute); margin-bottom:14px; text-transform:uppercase;
+  }
+  .mast .rule-top .line{ width:80px; height:1px; background:var(--ink); opacity:.4 }
+  .mast h1{
+    margin:0; font-family:"Old Standard TT", serif; font-weight:700;
+    font-size:86px; letter-spacing:.02em; line-height:.9;
+  }
+  .mast h1 .amp{
+    font-family:"Cormorant Garamond",serif; font-style:italic; font-weight:400;
+    color:var(--red); margin:0 .14em;
+  }
+  .mast .sub{
+    margin-top:14px; font-family:"Cormorant Garamond",serif; font-style:italic; font-size:22px; color:var(--mute);
+  }
+  .seal{
+    position:absolute; top:40px; right:6%;
+    width:110px; height:110px;
+    border:2px solid var(--ink); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-family:"IM Fell DW Pica SC",serif; font-size:11px; letter-spacing:.22em;
+    line-height:1.2; padding:6px;
+    transform:rotate(-5deg);
+  }
+  .seal::before{
+    content:""; position:absolute; inset:4px;
+    border:1px dashed var(--ink); border-radius:50%;
+  }
+
+  /* Nav */
+  nav.primary{
+    padding:14px 0; border-bottom:1px solid var(--ink);
+    display:flex; justify-content:center; gap:0; flex-wrap:wrap;
+  }
+  nav.primary a{
+    padding:6px 20px; color:var(--ink); text-decoration:none;
+    font-family:"IM Fell DW Pica SC",serif; font-size:14px; letter-spacing:.24em; text-transform:uppercase;
+    border-right:1px solid rgba(0,0,0,.3);
+  }
+  nav.primary a:last-child{ border-right:0 }
+  nav.primary a:hover{ color:var(--red) }
+
+  /* Hero spread */
+  .spread{
+    display:grid; grid-template-columns: 1.05fr 1fr;
+    padding:50px 0 30px; gap:40px; align-items:stretch;
+    border-bottom:4px double var(--ink);
+  }
+  .spread .copy{
+    padding:10px 20px;
+    position:relative;
+  }
+  .spread .copy::before{
+    content:""; position:absolute; top:0; bottom:0; right:-20px; width:1px;
+    background:var(--ink); opacity:.4;
+  }
+  .spread h2{
+    margin:0 0 12px; font-family:"Old Standard TT",serif; font-weight:700;
+    font-size: clamp(60px, 8vw, 104px); line-height:.92; letter-spacing:-.015em;
+  }
+  .spread h2 em{ font-family:"Cormorant Garamond",serif; font-style:italic; font-weight:400; color:var(--red) }
+  .lede{
+    font-family:"Cormorant Garamond",serif; font-size:21px; line-height:1.6;
+    column-count:2; column-gap:30px; column-rule:1px solid rgba(0,0,0,.2);
+    margin-top:22px;
+  }
+  .lede .dropcap{
+    font-family:"Old Standard TT",serif; font-weight:700;
+    font-size:74px; line-height:.7; float:left; padding:6px 10px 0 0; color:var(--red);
+  }
+
+  .btn-row{
+    display:flex; gap:14px; flex-wrap:wrap; margin-top:20px; padding-top:20px; border-top:1px solid var(--ink);
+  }
+  .btn{
+    display:inline-block; padding:12px 20px;
+    font-family:"IM Fell DW Pica SC", serif; font-size:14px; letter-spacing:.28em; text-transform:uppercase;
+    text-decoration:none; color:var(--paper); background:var(--ink);
+    border:2px solid var(--ink);
+    transition: background .18s ease, color .18s ease;
+  }
+  .btn:hover{ background:var(--red); border-color:var(--red) }
+  .btn.ghost{ background:transparent; color:var(--ink) }
+  .btn.ghost:hover{ background:var(--ink); color:var(--paper); border-color:var(--ink) }
+
+  /* Hero woodcut panel */
+  .woodcut-frame{
+    position:relative;
+    background:var(--paper-2);
+    border:1px solid var(--ink);
+    padding:24px;
+    box-shadow:
+      inset 0 0 0 10px var(--paper-2),
+      inset 0 0 0 11px var(--ink),
+      inset 0 0 0 14px var(--paper-2),
+      inset 0 0 0 15px var(--ink);
+  }
+  .woodcut-frame .caption{
+    position:absolute; bottom:32px; left:0; right:0; text-align:center;
+    font-family:"IM Fell DW Pica SC", serif; font-size:13px; letter-spacing:.3em;
+    color:var(--ink); text-transform:uppercase;
+  }
+  .woodcut-frame .plate{
+    position:absolute; top:32px; left:0; right:0; text-align:center;
+    font-family:"Cormorant Garamond", serif; font-style:italic; font-size:14px;
+    color:var(--mute); letter-spacing:.12em;
+  }
+  .woodcut-frame svg{ display:block; width:100%; background:var(--paper) }
+
+  /* Decorative rule */
+  .ornament-rule{
+    display:flex; align-items:center; justify-content:center; gap:16px;
+    margin:38px 0 30px;
+  }
+  .ornament-rule .line{ flex:1; max-width:160px; height:1px; background:var(--ink) }
+  .ornament-rule .mark{
+    font-family:"Cormorant Garamond", serif; font-style:italic; font-size:22px; color:var(--red);
+  }
+
+  /* Section head */
+  .sec-head{
+    text-align:center; max-width:620px; margin:0 auto 30px;
+  }
+  .sec-head .plate{
+    font-family:"IM Fell DW Pica SC",serif; font-size:13px; letter-spacing:.3em;
+    color:var(--red); text-transform:uppercase; margin-bottom:10px;
+  }
+  .sec-head h3{
+    margin:0 0 10px; font-family:"Old Standard TT",serif; font-weight:700;
+    font-size:52px; letter-spacing:-.01em; line-height:1;
+  }
+  .sec-head h3 em{ font-family:"Cormorant Garamond",serif; font-style:italic; font-weight:400; color:var(--red) }
+  .sec-head p{ font-family:"Cormorant Garamond",serif; font-style:italic; font-size:19px; margin:0; color:var(--mute) }
+
+  /* Product — catalog plates */
+  .plates{ display:grid; grid-template-columns:repeat(2, 1fr); gap:50px; margin-bottom:30px }
+  .plate-card{
+    background:var(--paper);
+    border:1px solid var(--ink);
+    padding:24px;
+    position:relative;
+    display:grid; grid-template-columns: 1fr 1.1fr; gap:24px; align-items:center;
+  }
+  .plate-card::before{
+    content:""; position:absolute; inset:6px;
+    border:1px solid var(--ink); opacity:.3; pointer-events:none;
+  }
+  .plate-card .img{
+    aspect-ratio: 4/5;
+    background:var(--paper-2);
+    border:1px solid var(--ink);
+    position:relative; overflow:hidden;
+  }
+  .plate-card .img svg{ position:absolute; inset:0; width:100%; height:100%; display:block }
+  .plate-card .img::after{
+    /* hatch overlay */
+    content:""; position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(45deg, transparent 0 6px, rgba(20,18,16,.04) 6px 7px);
+    pointer-events:none;
+  }
+  .plate-card .meta .num{
+    font-family:"IM Fell DW Pica SC",serif; font-size:11px; letter-spacing:.28em;
+    color:var(--red); text-transform:uppercase; margin-bottom:4px;
+  }
+  .plate-card h4{
+    margin:0 0 8px; font-family:"Old Standard TT",serif; font-weight:700;
+    font-size:32px; line-height:1.1; letter-spacing:-.005em;
+  }
+  .plate-card h4 em{ font-family:"Cormorant Garamond",serif; font-style:italic; font-weight:400; color:var(--red) }
+  .plate-card .desc{
+    font-family:"Cormorant Garamond",serif; font-style:italic; font-size:16px; margin:0 0 14px;
+    color:var(--ink); opacity:.85;
+  }
+  .plate-card .spec{
+    font-family:"IM Fell DW Pica SC",serif; font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+    border-top:1px solid var(--ink); padding-top:10px; margin-bottom:16px;
+    display:flex; justify-content:space-between; color:var(--mute);
+  }
+  .plate-card .price-line{
+    display:flex; justify-content:space-between; align-items:baseline;
+    border-top:1px solid var(--ink); padding-top:10px;
+  }
+  .plate-card .price{
+    font-family:"Old Standard TT",serif; font-weight:700; font-size:30px;
+    letter-spacing:-.01em;
+  }
+  .plate-card .price small{ font-family:"Cormorant Garamond",serif; font-weight:400; font-size:16px; color:var(--mute) }
+  .plate-card .sw{ display:flex; gap:4px }
+  .plate-card .sw span{ width:14px; height:14px; border:1px solid var(--ink); border-radius:50% }
+  .plate-card .order{
+    font-family:"IM Fell DW Pica SC",serif; font-size:12px; letter-spacing:.28em; text-transform:uppercase;
+    color:var(--paper); background:var(--ink); padding:8px 14px; text-decoration:none;
+  }
+  .plate-card .order:hover{ background:var(--red) }
+
+  /* Essay / story */
+  .essay{
+    margin:50px auto; max-width:820px;
+    padding:30px 40px;
+    border-top:1px solid var(--ink); border-bottom:1px solid var(--ink);
+    text-align:center;
+  }
+  .essay h3{
+    font-family:"Old Standard TT",serif; font-weight:700; font-size:44px;
+    margin:0 0 14px;
+  }
+  .essay h3 em{ font-family:"Cormorant Garamond",serif; font-style:italic; font-weight:400; color:var(--red) }
+  .essay p{
+    font-family:"Cormorant Garamond",serif; font-size:21px; line-height:1.6; max-width:52ch; margin:0 auto;
+  }
+  .essay p + p{ margin-top:16px }
+
+  /* Commission */
+  .commission{
+    display:grid; grid-template-columns: 1fr 1fr; gap:40px;
+    margin:50px 0 40px; padding:40px;
+    background:var(--ink); color:var(--paper);
+    border:4px double var(--paper);
+    box-shadow: 0 0 0 1px var(--ink);
+  }
+  .commission h3{
+    margin:0 0 12px; font-family:"Old Standard TT",serif; font-weight:700; font-size:44px;
+  }
+  .commission h3 em{ font-family:"Cormorant Garamond",serif; font-style:italic; font-weight:400; color:#e2b49a }
+  .commission p{
+    font-family:"Cormorant Garamond",serif; font-size:18px; line-height:1.6;
+    max-width:42ch;
+  }
+  .commission ul{
+    list-style:none; padding:0; margin:18px 0;
+  }
+  .commission li{
+    padding:8px 0; border-bottom:1px dashed rgba(255,255,255,.3);
+    display:flex; justify-content:space-between;
+    font-family:"IM Fell DW Pica SC",serif; font-size:14px; letter-spacing:.2em; text-transform:uppercase;
+  }
+  .commission li b{ color:#e2b49a; font-family:"Old Standard TT",serif; font-weight:700; font-size:20px; letter-spacing:-.01em }
+  .commission .btn{ background:var(--paper); color:var(--ink); border-color:var(--paper) }
+  .commission .btn:hover{ background:var(--red); color:var(--paper); border-color:var(--red) }
+
+  /* Footer */
+  footer{
+    padding:40px 0 30px; margin-top:30px;
+    border-top:4px double var(--ink);
+  }
+  footer .inner{
+    display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px;
+  }
+  footer h5{
+    font-family:"IM Fell DW Pica SC",serif; font-size:14px; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--red); margin:0 0 12px;
+  }
+  footer a{ display:block; color:var(--ink); text-decoration:none; padding:3px 0; font-family:"Cormorant Garamond",serif; font-size:17px }
+  footer a:hover{ color:var(--red); font-style:italic }
+  footer .logo{
+    font-family:"Old Standard TT",serif; font-weight:700; font-size:40px; line-height:.9;
+  }
+  footer .logo .amp{ font-family:"Cormorant Garamond",serif; font-style:italic; font-weight:400; color:var(--red) }
+  .bottom{
+    margin-top:30px; padding:16px 0 0; border-top:1px solid var(--ink);
+    display:flex; justify-content:space-between;
+    font-family:"IM Fell DW Pica SC",serif; font-size:12px; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--mute);
+  }
+
+  @media (max-width: 1000px){
+    .spread{ grid-template-columns:1fr }
+    .spread .copy::before{ display:none }
+    .lede{ column-count:1 }
+    .plates{ grid-template-columns:1fr }
+    .plate-card{ grid-template-columns:1fr }
+    .commission{ grid-template-columns:1fr; padding:28px }
+    footer .inner{ grid-template-columns:1fr 1fr }
+    .seal{ display:none }
+    .mast h1{ font-size:58px }
+  }
+</style>
+</head>
+<body>
+
+<div class="util">
+  <em>—</em> An Independent Apparel House <em>—</em> Postage included on orders of <em>seventy-five dollars</em> and above <em>—</em>
+</div>
+
+<div class="wrap">
+
+  <header class="mast">
+    <div class="rule-top">
+      <div class="line"></div>
+      <span>Est. MMXIX · Portland, Oregon</span>
+      <div class="line"></div>
+    </div>
+    <h1>C<span class="amp">&amp;</span>10<br>Gear</h1>
+    <div class="sub">— Catalogue of Goods, Prints, &amp; Apparel for the Chevrolet C/10 —</div>
+    <div class="seal">
+      <div>C10<br>GEAR<br>CO.<br>MMXIX</div>
+    </div>
+  </header>
+
+  <nav class="primary">
+    <a href="#">Catalogue</a>
+    <a href="#">Apparel</a>
+    <a href="#">Prints</a>
+    <a href="#">Home Goods</a>
+    <a href="#">By the Year</a>
+    <a href="#">Commissions</a>
+    <a href="#">Our Workshop</a>
+    <a href="#">Basket (0)</a>
+  </nav>
+
+  <!-- SPREAD -->
+  <section class="spread">
+    <div class="copy">
+      <h2>The box on <em>the open road.</em></h2>
+      <div class="lede">
+        <p><span class="dropcap">F</span>rom a workshop in Portland, Oregon, we draw and print apparel for a single subject: the Chevrolet C10 pickup, built between the years nineteen hundred sixty-seven and nineteen hundred eighty-seven. We cut no corners.</p>
+        <p>Every plate is drawn by hand, printed on heavyweight cotton, folded, and posted from our door to yours. When the shirt wears out, you'll have worn it well — because it was made like that was the plan.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="#">View the Catalogue →</a>
+        <a class="btn ghost" href="#">Order by the Year</a>
+      </div>
+    </div>
+    <div class="woodcut-frame">
+      <div class="plate">— Plate I · Squarebody in Profile —</div>
+      <svg viewBox="0 0 600 560" fill="none">
+        <!-- backdrop hatching -->
+        <defs>
+          <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="6" y2="6" stroke="#141210" stroke-width="0.5" opacity=".3"/>
+          </pattern>
+          <pattern id="cross" width="6" height="6" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="6" y2="6" stroke="#141210" stroke-width="0.4" opacity=".3"/>
+            <line x1="6" y1="0" x2="0" y2="6" stroke="#141210" stroke-width="0.4" opacity=".3"/>
+          </pattern>
+        </defs>
+        <!-- sky hatch -->
+        <rect x="40" y="40" width="520" height="300" fill="url(#hatch)"/>
+        <!-- sun -->
+        <circle cx="140" cy="120" r="50" fill="none" stroke="#141210" stroke-width="1.5"/>
+        <g stroke="#141210" stroke-width="1">
+          <line x1="140" y1="50" x2="140" y2="70"/>
+          <line x1="140" y1="170" x2="140" y2="190"/>
+          <line x1="70" y1="120" x2="90" y2="120"/>
+          <line x1="190" y1="120" x2="210" y2="120"/>
+          <line x1="90" y1="70" x2="100" y2="80"/>
+          <line x1="180" y1="170" x2="190" y2="180"/>
+          <line x1="90" y1="170" x2="100" y2="160"/>
+          <line x1="180" y1="70" x2="190" y2="80"/>
+        </g>
+        <!-- mountains -->
+        <path d="M40,320 L140,220 L240,290 L340,200 L430,280 L520,230 L560,280 L560,340 L40,340 Z" fill="#141210"/>
+        <path d="M140,220 L180,260 M240,290 L290,250 M340,200 L390,240 M430,280 L460,260" stroke="#e9dfc9" stroke-width="1"/>
+        <!-- ground -->
+        <rect x="40" y="340" width="520" height="180" fill="url(#cross)"/>
+        <line x1="40" y1="380" x2="560" y2="380" stroke="#141210" stroke-width="1"/>
+        <line x1="40" y1="420" x2="560" y2="420" stroke="#141210" stroke-width=".6" opacity=".6"/>
+        <line x1="40" y1="450" x2="560" y2="450" stroke="#141210" stroke-width=".6" opacity=".4"/>
+        <!-- truck -->
+        <g transform="translate(160,300)">
+          <path d="M10,110 L10,70 L80,70 L100,40 L220,40 L240,70 L290,70 L290,110 Z" fill="#e9dfc9" stroke="#141210" stroke-width="2.5"/>
+          <!-- body hatch -->
+          <path d="M10,76 L290,76 M10,82 L290,82 M10,88 L290,88" stroke="#141210" stroke-width=".5" opacity=".6"/>
+          <!-- cab glass -->
+          <path d="M104,68 L118,44 L214,44 L234,68 Z" fill="#141210"/>
+          <path d="M108,52 L218,52 M108,60 L230,60" stroke="#e9dfc9" stroke-width=".6" opacity=".8"/>
+          <!-- door seam -->
+          <line x1="150" y1="70" x2="150" y2="110" stroke="#141210"/>
+          <line x1="240" y1="70" x2="240" y2="110" stroke="#141210"/>
+          <!-- chrome strip -->
+          <rect x="10" y="96" width="280" height="2" fill="#141210"/>
+          <!-- wheels -->
+          <circle cx="70" cy="120" r="22" fill="#141210"/>
+          <circle cx="70" cy="120" r="12" fill="#e9dfc9" stroke="#141210"/>
+          <circle cx="70" cy="120" r="4" fill="#141210"/>
+          <circle cx="230" cy="120" r="22" fill="#141210"/>
+          <circle cx="230" cy="120" r="12" fill="#e9dfc9" stroke="#141210"/>
+          <circle cx="230" cy="120" r="4" fill="#141210"/>
+          <!-- headlight + grille -->
+          <rect x="12" y="80" width="18" height="12" fill="#141210"/>
+          <rect x="16" y="84" width="10" height="4" fill="#e9dfc9"/>
+          <!-- badge -->
+          <rect x="80" y="100" width="22" height="10" fill="#141210"/>
+          <text x="91" y="108" font-family="IM Fell DW Pica SC" font-size="7" fill="#e9dfc9" text-anchor="middle">C/10</text>
+        </g>
+      </svg>
+      <div class="caption">— Chevrolet C/10, Squarebody, 1973 —</div>
+    </div>
+  </section>
+
+  <div class="ornament-rule">
+    <div class="line"></div>
+    <div class="mark">❧ New for this season ❧</div>
+    <div class="line"></div>
+  </div>
+
+  <div class="sec-head">
+    <div class="plate">— Chapter I · Plates I – VI —</div>
+    <h3>From the <em>press,</em> this spring</h3>
+    <p>Six new plates, hand-pulled from our press in Portland. Drawn from reference photographs of actual trucks, printed on heavyweight cotton, and posted in a kraft paper wrap.</p>
+  </div>
+
+  <!-- Plates -->
+  <section class="plates">
+
+    <article class="plate-card">
+      <div class="img">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#e9dfc9"/>
+          <g transform="translate(40,200)">
+            <path d="M10,100 L10,60 L70,60 L90,30 L220,30 L240,60 L300,60 L300,100 Z" fill="#141210"/>
+            <path d="M94,58 L108,36 L216,36 L234,58 Z" fill="#e9dfc9"/>
+            <circle cx="60" cy="108" r="16" fill="#141210" stroke="#e9dfc9" stroke-width="2"/>
+            <circle cx="60" cy="108" r="6" fill="#e9dfc9"/>
+            <circle cx="250" cy="108" r="16" fill="#141210" stroke="#e9dfc9" stroke-width="2"/>
+            <circle cx="250" cy="108" r="6" fill="#e9dfc9"/>
+          </g>
+          <text x="200" y="100" font-family="Old Standard TT" font-weight="700" font-size="40" text-anchor="middle" fill="#141210">SQUAREBODY</text>
+          <text x="200" y="140" font-family="Cormorant Garamond" font-style="italic" font-size="22" text-anchor="middle" fill="#8a211a">in profile</text>
+          <text x="200" y="420" font-family="IM Fell DW Pica SC" font-size="13" text-anchor="middle" fill="#141210" letter-spacing="5">— PLATE I · A.D. 2026 —</text>
+          <line x1="80" y1="440" x2="320" y2="440" stroke="#141210"/>
+          <text x="200" y="462" font-family="Cormorant Garamond" font-style="italic" font-size="16" text-anchor="middle" fill="#141210">Chevrolet C/10, 1973 – 1987</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="num">Plate I · No. 26-001</div>
+        <h4>Squarebody <em>in Profile</em></h4>
+        <p class="desc">A hand-drawn study of the '73–'87 in long profile, printed in charcoal on unbleached ringspun cotton.</p>
+        <div class="spec"><span>Unisex Tee</span><span>Heavyweight · 6.5 oz</span></div>
+        <div class="price-line">
+          <span class="price">$32<small>.00</small></span>
+          <div class="sw"><span style="background:#e9dfc9"></span><span style="background:#141210"></span><span style="background:#26372a"></span></div>
+        </div>
+        <div style="margin-top:14px; text-align:right"><a class="order" href="#">Order →</a></div>
+      </div>
+    </article>
+
+    <article class="plate-card">
+      <div class="img">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#26372a"/>
+          <circle cx="200" cy="220" r="100" fill="#e9dfc9" stroke="#141210" stroke-width="3"/>
+          <circle cx="200" cy="220" r="80" fill="none" stroke="#8a211a" stroke-width="2"/>
+          <text x="200" y="215" font-family="Old Standard TT" font-weight="700" font-size="36" text-anchor="middle" fill="#141210">STEPSIDE</text>
+          <text x="200" y="250" font-family="Cormorant Garamond" font-style="italic" font-size="20" text-anchor="middle" fill="#8a211a">MMXXVI</text>
+          <text x="200" y="380" font-family="IM Fell DW Pica SC" font-size="12" text-anchor="middle" fill="#e9dfc9" letter-spacing="5">— PLATE II —</text>
+          <text x="200" y="420" font-family="Cormorant Garamond" font-style="italic" font-size="16" text-anchor="middle" fill="#e9dfc9">In Celebration of the Stepside Bed</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="num">Plate II · No. 26-002</div>
+        <h4>Stepside <em>Seal</em></h4>
+        <p class="desc">A circular seal celebrating the stepside bed. Printed on heavyweight forest-green fleece.</p>
+        <div class="spec"><span>Hoodie</span><span>Fleece · 12 oz</span></div>
+        <div class="price-line">
+          <span class="price">$62<small>.00</small></span>
+          <div class="sw"><span style="background:#26372a"></span><span style="background:#141210"></span></div>
+        </div>
+        <div style="margin-top:14px; text-align:right"><a class="order" href="#">Order →</a></div>
+      </div>
+    </article>
+
+    <article class="plate-card">
+      <div class="img">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#e9dfc9"/>
+          <rect x="30" y="30" width="340" height="440" fill="none" stroke="#141210" stroke-width="2"/>
+          <rect x="40" y="40" width="320" height="420" fill="none" stroke="#141210" stroke-width="0.5" stroke-dasharray="3 3"/>
+          <text x="200" y="110" font-family="Old Standard TT" font-weight="700" font-size="32" text-anchor="middle" fill="#141210">The Family Tree</text>
+          <text x="200" y="140" font-family="Cormorant Garamond" font-style="italic" font-size="16" text-anchor="middle" fill="#8a211a">— option codes of note —</text>
+          <g font-family="Old Standard TT" font-size="15" fill="#141210">
+            <text x="70" y="200">LS5</text><text x="330" y="200" text-anchor="end">454 BIG BLOCK</text>
+            <line x1="70" y1="210" x2="330" y2="210" stroke="#141210" stroke-dasharray="1 4"/>
+            <text x="70" y="240">K5</text><text x="330" y="240" text-anchor="end">BLAZER</text>
+            <line x1="70" y1="250" x2="330" y2="250" stroke="#141210" stroke-dasharray="1 4"/>
+            <text x="70" y="280">YE9</text><text x="330" y="280" text-anchor="end">SILVERADO TRIM</text>
+            <line x1="70" y1="290" x2="330" y2="290" stroke="#141210" stroke-dasharray="1 4"/>
+            <text x="70" y="320">Z60</text><text x="330" y="320" text-anchor="end">SUPER COOLING</text>
+            <line x1="70" y1="330" x2="330" y2="330" stroke="#141210" stroke-dasharray="1 4"/>
+            <text x="70" y="360">V76</text><text x="330" y="360" text-anchor="end">14-BOLT REAR</text>
+          </g>
+          <text x="200" y="440" font-family="IM Fell DW Pica SC" font-size="11" text-anchor="middle" fill="#141210" letter-spacing="5">— C10 GEAR · PLATE III —</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="num">Plate III · No. 26-003</div>
+        <h4>The <em>Family Tree</em></h4>
+        <p class="desc">A typeset plate of the RPO codes that defined the squarebody's fifteen model years. Suitable for framing.</p>
+        <div class="spec"><span>Wall Print</span><span>24 × 36 · Archival</span></div>
+        <div class="price-line">
+          <span class="price">$64<small>.00</small></span>
+          <div class="sw"><span style="background:#e9dfc9"></span></div>
+        </div>
+        <div style="margin-top:14px; text-align:right"><a class="order" href="#">Order →</a></div>
+      </div>
+    </article>
+
+    <article class="plate-card">
+      <div class="img">
+        <svg viewBox="0 0 400 500">
+          <rect width="400" height="500" fill="#8a211a"/>
+          <rect x="40" y="40" width="320" height="420" fill="#e9dfc9"/>
+          <text x="200" y="160" font-family="Old Standard TT" font-weight="700" font-size="64" text-anchor="middle" fill="#141210">350</text>
+          <text x="200" y="200" font-family="Cormorant Garamond" font-style="italic" font-size="26" text-anchor="middle" fill="#8a211a">Small Block</text>
+          <line x1="100" y1="220" x2="300" y2="220" stroke="#141210"/>
+          <text x="200" y="280" font-family="Cormorant Garamond" font-style="italic" font-size="16" text-anchor="middle" fill="#141210">"a patient engine, rewarded by a patient hand"</text>
+          <text x="200" y="400" font-family="IM Fell DW Pica SC" font-size="11" text-anchor="middle" fill="#141210" letter-spacing="5">— PLATE IV · A.D. MMXXVI —</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <div class="num">Plate IV · No. 26-004</div>
+        <h4>The <em>Small Block</em></h4>
+        <p class="desc">A tribute to the 350 cubic-inch V8 that outlasted most of its rivals. Printed on unbleached cotton.</p>
+        <div class="spec"><span>Unisex Tee</span><span>Heavyweight</span></div>
+        <div class="price-line">
+          <span class="price">$32<small>.00</small></span>
+          <div class="sw"><span style="background:#e9dfc9"></span><span style="background:#141210"></span><span style="background:#8a211a"></span></div>
+        </div>
+        <div style="margin-top:14px; text-align:right"><a class="order" href="#">Order →</a></div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Essay -->
+  <section class="essay">
+    <h3>A word on <em>the work.</em></h3>
+    <p>We are not a heritage brand. We do not manufacture authenticity. We are a workshop of three — two illustrators and a printer — and every piece in this catalogue was drawn from a reference photograph of a real truck, often one of our own.</p>
+    <p>If you are the owner of a C10 and you would like us to draw it: we keep four commissions open each month. The rest of the time, we are in the workshop, making what we can.</p>
+  </section>
+
+  <!-- Commission -->
+  <section class="commission">
+    <div>
+      <div class="plate" style="font-family:'IM Fell DW Pica SC',serif; font-size:12px; letter-spacing:.3em; color:#e2b49a; text-transform:uppercase; margin-bottom:12px">— On commissions —</div>
+      <h3>A plate drawn of <em>your own truck.</em></h3>
+      <p>Send us a photograph of your C10 and the year. Our illustrator will draw a plate in the style of this catalogue — plate, patina, stance, and all. Four slots each month; each plate is signed, numbered, and posted in a rigid tube.</p>
+      <a class="btn" href="#" style="margin-top:10px">Request a Commission →</a>
+    </div>
+    <div>
+      <ul>
+        <li><span>Turnaround</span><b>XXI days</b></li>
+        <li><span>Print size</span><b>18 × 24 in.</b></li>
+        <li><span>Revisions</span><b>Two rounds</b></li>
+        <li><span>From</span><b>$240.00</b></li>
+        <li><span>Slots this month</span><b>IV open</b></li>
+        <li><span>Plates shipped to date</span><b>CCCXII</b></li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="inner">
+      <div>
+        <div class="logo">C<span class="amp">&amp;</span>10 Gear</div>
+        <p style="margin:10px 0 0; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:17px; max-width:34ch">An independent workshop of apparel &amp; prints for the Chevrolet C10 pickup. Posted from Portland, Oregon. Not affiliated with General Motors.</p>
+      </div>
+      <div>
+        <h5>Catalogue</h5>
+        <a href="#">All Plates</a>
+        <a href="#">New for Spring</a>
+        <a href="#">Apparel</a>
+        <a href="#">Prints</a>
+        <a href="#">Home Goods</a>
+      </div>
+      <div>
+        <h5>By the Year</h5>
+        <a href="#">1967 – 1972</a>
+        <a href="#">1973 – 1987</a>
+        <a href="#">Stepside</a>
+        <a href="#">Longbed</a>
+      </div>
+      <div>
+        <h5>The Workshop</h5>
+        <a href="#">About Us</a>
+        <a href="#">Commissions</a>
+        <a href="#">Posting &amp; Returns</a>
+        <a href="#">Letters</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© MMXXVI · C10 Gear Co.</span>
+      <span>— Engraved &amp; posted in Portland —</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

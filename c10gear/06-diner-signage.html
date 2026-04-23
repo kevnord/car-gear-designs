@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>C10 Gear — Drive-In Diner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Bungee+Shade&family=Staatliches&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --cream:#fbf3df;
+    --red:#d4352c;
+    --red-deep:#981f1a;
+    --teal:#36a7a0;
+    --teal-deep:#1e6f6a;
+    --mustard:#f2b93b;
+    --ink:#1a1613;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"DM Mono", ui-monospace, monospace;
+    font-size:15px; line-height:1.5;
+  }
+
+  /* Checkerboard trim */
+  .checker{
+    height:22px;
+    background:
+      repeating-linear-gradient(45deg, var(--ink) 0 16px, var(--cream) 16px 32px);
+  }
+
+  .wrap{ max-width:1280px; margin:0 auto; padding:0 28px; position:relative }
+
+  /* Top strip */
+  .top{
+    background:var(--ink); color:var(--cream);
+    text-align:center; padding:8px 0;
+    font-family:"Staatliches", sans-serif; letter-spacing:.3em; font-size:13px;
+  }
+  .top em{ color:var(--mustard); font-style:normal }
+
+  /* Masthead — enamel sign */
+  header.mast{
+    padding:40px 0 20px; text-align:center; position:relative;
+  }
+  .sign{
+    display:inline-block;
+    background: radial-gradient(ellipse at 50% 30%, #f7544a, var(--red) 60%, var(--red-deep));
+    color:var(--cream);
+    padding:26px 48px 22px;
+    border-radius:20px;
+    border:4px solid var(--cream);
+    box-shadow:
+      0 0 0 4px var(--ink),
+      0 14px 0 -2px rgba(0,0,0,.2),
+      0 18px 40px rgba(0,0,0,.3);
+    position:relative;
+  }
+  .sign::before{
+    /* bulbs around border */
+    content:""; position:absolute; inset:-20px;
+    background:
+      radial-gradient(circle, var(--mustard) 3px, transparent 4px) 0 0/30px 30px;
+    mask: linear-gradient(#000 0 0) top/100% 20px no-repeat,
+          linear-gradient(#000 0 0) bottom/100% 20px no-repeat,
+          linear-gradient(#000 0 0) left/20px 100% no-repeat,
+          linear-gradient(#000 0 0) right/20px 100% no-repeat;
+    -webkit-mask: linear-gradient(#000 0 0) top/100% 20px no-repeat,
+                  linear-gradient(#000 0 0) bottom/100% 20px no-repeat,
+                  linear-gradient(#000 0 0) left/20px 100% no-repeat,
+                  linear-gradient(#000 0 0) right/20px 100% no-repeat;
+  }
+  .sign h1{
+    margin:0;
+    font-family:"Lobster", cursive;
+    font-size:64px; line-height:.9; letter-spacing:.01em;
+    text-shadow: 2px 2px 0 var(--ink), -1px -1px 0 rgba(255,255,255,.15);
+  }
+  .sign h1 span{ color:var(--mustard); display:inline-block; transform:rotate(-4deg) }
+  .sign .est{
+    font-family:"Staatliches",sans-serif; font-size:14px; letter-spacing:.4em;
+    color:var(--cream); margin-top:6px;
+  }
+  .mast .tag{
+    font-family:"Staatliches",sans-serif; letter-spacing:.35em; font-size:14px;
+    color:var(--teal-deep); margin-top:20px;
+  }
+
+  /* Nav — menu board */
+  nav.menu{
+    background:var(--ink); color:var(--cream);
+    border-top:4px solid var(--mustard); border-bottom:4px solid var(--mustard);
+    display:flex; justify-content:center; flex-wrap:wrap;
+  }
+  nav.menu a{
+    padding:16px 22px; color:var(--cream); text-decoration:none;
+    font-family:"Staatliches", sans-serif; font-size:16px; letter-spacing:.22em; text-transform:uppercase;
+    position:relative;
+  }
+  nav.menu a::after{
+    content:"•"; position:absolute; right:-2px; color:var(--mustard);
+  }
+  nav.menu a:last-child::after{ display:none }
+  nav.menu a:hover{ color:var(--mustard) }
+
+  /* Hero — carhop menu */
+  .hero{
+    display:grid; grid-template-columns: 1.2fr 1fr;
+    padding:60px 0 40px; gap:40px; align-items:center;
+  }
+  .hero .burst{
+    display:inline-block; background:var(--mustard); color:var(--ink);
+    padding:10px 18px; border-radius:999px;
+    font-family:"Staatliches",sans-serif; letter-spacing:.3em; font-size:13px;
+    transform:rotate(-2deg); margin-bottom:18px;
+    box-shadow:3px 3px 0 var(--ink);
+  }
+  .hero h2{
+    margin:0; font-family:"Bungee Shade", sans-serif;
+    font-size: clamp(56px, 8vw, 110px);
+    line-height:.95; letter-spacing:.01em; color:var(--red);
+  }
+  .hero h2 span{ display:block; font-family:"Lobster",cursive; color:var(--teal-deep); font-size:.7em; transform:rotate(-3deg); margin:8px 0 }
+  .hero p{ font-size:17px; max-width:48ch; margin:22px 0 28px }
+  .btn-row{ display:flex; gap:12px; flex-wrap:wrap }
+  .btn{
+    display:inline-block; padding:16px 26px;
+    font-family:"Staatliches",sans-serif; font-size:16px; letter-spacing:.28em; text-transform:uppercase;
+    text-decoration:none; color:var(--cream);
+    background:var(--red); border:3px solid var(--ink);
+    box-shadow:5px 5px 0 var(--ink);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{ transform:translate(-2px,-2px); box-shadow:7px 7px 0 var(--ink) }
+  .btn.alt{ background:var(--teal); color:var(--cream) }
+  .btn.alt:hover{ background:var(--teal-deep) }
+
+  /* Carhop circle */
+  .carhop{
+    position:relative; aspect-ratio:1/1; max-width:500px; margin:0 auto;
+  }
+  .carhop .plate{
+    position:absolute; inset:0;
+    background: radial-gradient(circle at 40% 40%, #4fbcb5, var(--teal) 60%, var(--teal-deep));
+    border-radius:50%;
+    border:6px solid var(--cream);
+    box-shadow: 0 0 0 6px var(--ink), 0 18px 40px rgba(0,0,0,.3);
+    overflow:hidden;
+  }
+  .carhop svg{ position:absolute; inset:0; width:100%; height:100% }
+  .carhop .badge{
+    position:absolute; top:-6%; right:-6%;
+    background:var(--mustard); color:var(--ink);
+    width:130px; height:130px; border-radius:50%;
+    border:4px solid var(--ink);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-family:"Staatliches",sans-serif; font-size:18px; line-height:1; letter-spacing:.08em;
+    transform:rotate(15deg);
+    box-shadow:4px 4px 0 var(--ink);
+  }
+
+  /* Section strip */
+  .strip{
+    background:var(--red); color:var(--cream);
+    padding:18px 0; text-align:center;
+    font-family:"Staatliches", sans-serif; font-size:28px; letter-spacing:.35em;
+    border-top:4px solid var(--ink); border-bottom:4px solid var(--ink);
+    position:relative;
+  }
+  .strip::before, .strip::after{
+    content:"★"; color:var(--mustard); margin:0 18px;
+  }
+
+  /* Product grid */
+  .section-head{ text-align:center; padding:50px 0 20px }
+  .section-head .kick{
+    display:inline-block; background:var(--mustard); color:var(--ink);
+    padding:8px 16px; border-radius:999px;
+    font-family:"Staatliches",sans-serif; letter-spacing:.3em; font-size:13px;
+    border:2px solid var(--ink);
+  }
+  .section-head h3{
+    margin:18px 0 6px; font-family:"Lobster",cursive; font-size:60px; color:var(--red);
+    letter-spacing:.01em;
+  }
+  .section-head p{ font-size:16px; opacity:.8; margin:0 }
+
+  .grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; padding-bottom:30px;
+  }
+  .prod{
+    background:var(--cream); border:3px solid var(--ink);
+    border-radius:14px;
+    position:relative; overflow:hidden;
+    box-shadow:6px 6px 0 var(--ink);
+    transition: transform .18s ease;
+  }
+  .prod:hover{ transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--red) }
+  .prod .ribbon{
+    position:absolute; top:14px; left:-14px; z-index:3;
+    background:var(--mustard); color:var(--ink);
+    font-family:"Staatliches",sans-serif; padding:6px 22px;
+    letter-spacing:.25em; font-size:12px;
+    border:2px solid var(--ink); transform:rotate(-6deg);
+    box-shadow:2px 2px 0 var(--ink);
+  }
+  .prod .photo{
+    aspect-ratio: 4/3;
+    background: repeating-linear-gradient(45deg, rgba(0,0,0,.04) 0 10px, transparent 10px 20px), var(--cream);
+    border-bottom:3px solid var(--ink);
+    position:relative; overflow:hidden;
+  }
+  .prod .photo svg{ position:absolute; inset:0; width:100%; height:100%; display:block }
+  .prod .meta{ padding:18px 20px }
+  .prod h4{
+    margin:0; font-family:"Lobster",cursive; font-size:26px; color:var(--teal-deep); line-height:1.1;
+  }
+  .prod .sub{
+    font-family:"DM Mono", monospace; font-size:12px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--red); margin:4px 0 12px;
+  }
+  .prod .foot{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:10px; border-top:2px dashed var(--ink);
+  }
+  .prod .price{
+    font-family:"Bungee Shade",sans-serif; font-size:22px; color:var(--red);
+  }
+  .prod .add{
+    font-family:"Staatliches",sans-serif; letter-spacing:.22em; font-size:12px;
+    background:var(--ink); color:var(--cream); text-decoration:none;
+    padding:8px 14px; border-radius:999px;
+  }
+  .prod .add:hover{ background:var(--red) }
+
+  /* Specials board */
+  .specials{
+    margin:60px 0 40px; padding:40px;
+    background:var(--ink); color:var(--cream);
+    border-radius:22px;
+    border:4px solid var(--cream);
+    box-shadow: 0 0 0 4px var(--ink), 10px 14px 0 var(--red);
+    display:grid; grid-template-columns: 1fr 1fr; gap:30px; align-items:center;
+  }
+  .specials h3{
+    font-family:"Lobster",cursive; color:var(--mustard); font-size:52px; margin:0 0 10px;
+  }
+  .specials .list{ list-style:none; padding:0; margin:10px 0 }
+  .specials .list li{
+    padding:10px 0; display:flex; justify-content:space-between; border-bottom:1px dashed rgba(255,255,255,.25);
+    font-family:"Staatliches", sans-serif; font-size:20px; letter-spacing:.05em;
+  }
+  .specials .list li b{ color:var(--mustard) }
+
+  /* Footer */
+  footer{
+    background:var(--teal-deep); color:var(--cream);
+    border-top:6px solid var(--mustard);
+    padding:50px 0 24px;
+    margin-top:40px;
+  }
+  footer .inner{ max-width:1280px; margin:0 auto; padding:0 28px; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:30px}
+  footer h5{ font-family:"Staatliches",sans-serif; letter-spacing:.3em; color:var(--mustard); font-size:16px; margin:0 0 10px }
+  footer a{ display:block; color:var(--cream); text-decoration:none; padding:3px 0; opacity:.85; font-size:14px }
+  footer a:hover{ color:var(--mustard) }
+  footer .logo{
+    font-family:"Lobster",cursive; font-size:48px; color:var(--cream); margin-bottom:6px; line-height:1;
+  }
+  footer .logo span{ color:var(--mustard) }
+  .bottom{ max-width:1280px; margin:30px auto 0; padding:18px 28px 0; border-top:1px solid rgba(255,255,255,.2);
+    display:flex; justify-content:space-between; font-family:"Staatliches",sans-serif; letter-spacing:.3em; font-size:13px }
+
+  @media(max-width:980px){
+    .hero{ grid-template-columns:1fr; text-align:center }
+    .carhop{ max-width:360px }
+    .grid{ grid-template-columns:repeat(2,1fr) }
+    .specials{ grid-template-columns:1fr }
+    footer .inner{ grid-template-columns:1fr 1fr }
+  }
+  @media(max-width:580px){
+    .grid{ grid-template-columns:1fr }
+    .sign h1{ font-size:44px }
+    .hero h2{ font-size:52px }
+  }
+</style>
+</head>
+<body>
+
+<div class="top">OPEN DAILY · <em>★</em> · FREE SHIPPING OVER $75 · <em>★</em> · MADE IN THE U.S.A.</div>
+<div class="checker"></div>
+
+<div class="wrap">
+  <header class="mast">
+    <div class="sign">
+      <h1>C10·<span>Gear</span></h1>
+      <div class="est">— SQUAREBODY DRIVE-IN · EST. 1973 —</div>
+    </div>
+    <div class="tag">★ Apparel · Prints · Shop Goods · Curb Service ★</div>
+  </header>
+
+  <nav class="menu">
+    <a href="#">Menu</a>
+    <a href="#">New Arrivals</a>
+    <a href="#">By Year</a>
+    <a href="#">Tees</a>
+    <a href="#">Hats</a>
+    <a href="#">Prints</a>
+    <a href="#">Specials</a>
+    <a href="#">Cart · 0</a>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="burst">Now Serving '73–'87</div>
+      <h2>Park it.<span>Order at the sign.</span>Wear it home.</h2>
+      <p>Drive-in-era apparel &amp; goods for the C10 faithful. Served up in squarebody, stepside, and longbed — on cotton that's actually worth wearing. Pull around back, we'll bring it out on a tray.</p>
+      <div class="btn-row">
+        <a class="btn" href="#">Shop the Menu →</a>
+        <a class="btn alt" href="#">This Week's Specials</a>
+      </div>
+    </div>
+    <div class="carhop">
+      <div class="plate"></div>
+      <svg viewBox="0 0 400 400">
+        <!-- inner ring -->
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#fbf3df" stroke-width="3" stroke-dasharray="4 6"/>
+        <!-- truck -->
+        <g transform="translate(60,170)">
+          <path d="M10,70 L10,40 L60,40 L80,10 L200,10 L220,40 L280,40 L280,70 Z" fill="#1a1613"/>
+          <path d="M84,40 L96,18 L190,18 L210,40 Z" fill="#fbf3df"/>
+          <circle cx="60" cy="78" r="14" fill="#1a1613" stroke="#fbf3df" stroke-width="2"/>
+          <circle cx="230" cy="78" r="14" fill="#1a1613" stroke="#fbf3df" stroke-width="2"/>
+          <rect x="30" y="46" width="24" height="10" fill="#f2b93b"/>
+          <text x="145" y="40" font-family="Lobster" font-size="14" text-anchor="middle" fill="#d4352c">C/10</text>
+        </g>
+        <!-- top text curve -->
+        <defs>
+          <path id="topArc" d="M 60 200 A 140 140 0 0 1 340 200"/>
+          <path id="botArc" d="M 60 200 A 140 140 0 0 0 340 200"/>
+        </defs>
+        <text fill="#fbf3df" font-family="Staatliches" font-size="26" letter-spacing="6">
+          <textPath href="#topArc" startOffset="50%" text-anchor="middle">SQUAREBODY DRIVE-IN</textPath>
+        </text>
+        <text fill="#f2b93b" font-family="Lobster" font-size="22">
+          <textPath href="#botArc" startOffset="50%" text-anchor="middle">— open late, parked out back —</textPath>
+        </text>
+      </svg>
+      <div class="badge">NEW<br>SPRING<br>MENU</div>
+    </div>
+  </section>
+</div>
+
+<div class="strip">TODAY'S SPECIAL — FREE STICKER WITH EVERY ORDER</div>
+
+<div class="wrap">
+  <div class="section-head">
+    <span class="kick">Now Serving</span>
+    <h3>Fresh off the grill</h3>
+    <p>Hand-printed designs, popping up weekly. While they last.</p>
+  </div>
+
+  <div class="grid">
+    <article class="prod">
+      <span class="ribbon">NEW</span>
+      <div class="photo">
+        <svg viewBox="0 0 400 300">
+          <circle cx="200" cy="150" r="110" fill="#d4352c"/>
+          <circle cx="200" cy="150" r="90" fill="none" stroke="#fbf3df" stroke-width="3"/>
+          <text x="200" y="140" font-family="Lobster" font-size="42" text-anchor="middle" fill="#fbf3df">C/10</text>
+          <text x="200" y="170" font-family="Staatliches" font-size="16" text-anchor="middle" fill="#f2b93b" letter-spacing="6">DRIVE-IN</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <h4>Drive-In Logo Tee</h4>
+        <div class="sub">— Squarebody classic —</div>
+        <div class="foot"><span class="price">$29.95</span><a class="add" href="#">Add +</a></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="photo">
+        <svg viewBox="0 0 400 300">
+          <rect x="40" y="40" width="320" height="220" fill="#1a1613"/>
+          <text x="200" y="130" font-family="Bungee Shade" font-size="46" text-anchor="middle" fill="#d4352c" letter-spacing="2">OPEN</text>
+          <text x="200" y="176" font-family="Lobster" font-size="28" text-anchor="middle" fill="#f2b93b">late night</text>
+          <text x="200" y="220" font-family="Staatliches" font-size="14" text-anchor="middle" fill="#fbf3df" letter-spacing="8">C10 GEAR</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <h4>Late Night Hoodie</h4>
+        <div class="sub">— Heavyweight fleece —</div>
+        <div class="foot"><span class="price">$58.00</span><a class="add" href="#">Add +</a></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <span class="ribbon">HOT</span>
+      <div class="photo">
+        <svg viewBox="0 0 400 300">
+          <rect x="40" y="40" width="320" height="220" fill="#36a7a0"/>
+          <rect x="60" y="60" width="280" height="180" fill="none" stroke="#fbf3df" stroke-width="2"/>
+          <text x="200" y="130" font-family="Lobster" font-size="38" text-anchor="middle" fill="#fbf3df">Stepside</text>
+          <text x="200" y="170" font-family="Staatliches" font-size="38" text-anchor="middle" fill="#f2b93b" letter-spacing="4">CLUB</text>
+          <rect x="130" y="190" width="140" height="2" fill="#fbf3df"/>
+          <text x="200" y="216" font-family="Staatliches" font-size="12" text-anchor="middle" fill="#fbf3df" letter-spacing="6">EST. 1967</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <h4>Stepside Club Cap</h4>
+        <div class="sub">— 6-panel canvas —</div>
+        <div class="foot"><span class="price">$32.95</span><a class="add" href="#">Add +</a></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="photo">
+        <svg viewBox="0 0 400 300">
+          <rect x="40" y="40" width="320" height="220" fill="#fbf3df" stroke="#1a1613" stroke-width="3"/>
+          <rect x="40" y="40" width="320" height="50" fill="#d4352c"/>
+          <text x="200" y="74" font-family="Lobster" font-size="28" text-anchor="middle" fill="#fbf3df">Today's Menu</text>
+          <g font-family="Staatliches" font-size="16" letter-spacing="4">
+            <text x="70" y="120" fill="#1a1613">SQUAREBODY</text><text x="330" y="120" text-anchor="end" fill="#d4352c">— '73–'87</text>
+            <text x="70" y="150" fill="#1a1613">STEPSIDE</text><text x="330" y="150" text-anchor="end" fill="#d4352c">— '67–'87</text>
+            <text x="70" y="180" fill="#1a1613">LONGBED</text><text x="330" y="180" text-anchor="end" fill="#d4352c">— ALL YRS</text>
+            <text x="70" y="210" fill="#1a1613">350 SBC</text><text x="330" y="210" text-anchor="end" fill="#d4352c">— SMALL BLOCK</text>
+            <text x="70" y="240" fill="#1a1613">454 BBC</text><text x="330" y="240" text-anchor="end" fill="#d4352c">— BIG BLOCK</text>
+          </g>
+        </svg>
+      </div>
+      <div class="meta">
+        <h4>Menu Board Print</h4>
+        <div class="sub">— 18×24 wall art —</div>
+        <div class="foot"><span class="price">$48.00</span><a class="add" href="#">Add +</a></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <div class="photo">
+        <svg viewBox="0 0 400 300">
+          <rect x="140" y="50" width="120" height="220" rx="14" fill="#1a1613"/>
+          <rect x="140" y="60" width="120" height="40" fill="#d4352c"/>
+          <text x="200" y="87" font-family="Lobster" font-size="22" text-anchor="middle" fill="#fbf3df">Fuel</text>
+          <text x="200" y="160" font-family="Staatliches" font-size="18" text-anchor="middle" fill="#f2b93b" letter-spacing="5">C/10</text>
+          <text x="200" y="186" font-family="DM Mono" font-size="10" text-anchor="middle" fill="#fbf3df" letter-spacing="4">FREE REFILLS</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <h4>Fuel Stainless Mug</h4>
+        <div class="sub">— 16 oz insulated —</div>
+        <div class="foot"><span class="price">$27.95</span><a class="add" href="#">Add +</a></div>
+      </div>
+    </article>
+
+    <article class="prod">
+      <span class="ribbon">FAV</span>
+      <div class="photo">
+        <svg viewBox="0 0 400 300">
+          <rect x="40" y="40" width="320" height="220" fill="#fbf3df" stroke="#1a1613" stroke-width="3"/>
+          <text x="200" y="150" font-family="Lobster" font-size="64" text-anchor="middle" fill="#d4352c">Squarebody</text>
+          <text x="200" y="195" font-family="Staatliches" font-size="18" text-anchor="middle" fill="#36a7a0" letter-spacing="10">— SINCE '73 —</text>
+          <line x1="60" y1="220" x2="340" y2="220" stroke="#1a1613" stroke-width="1" stroke-dasharray="4 6"/>
+          <text x="200" y="242" font-family="Staatliches" font-size="11" text-anchor="middle" fill="#1a1613" letter-spacing="8">C10 · GEAR · CO</text>
+        </svg>
+      </div>
+      <div class="meta">
+        <h4>Diner Script Tee</h4>
+        <div class="sub">— Soft ringspun cotton —</div>
+        <div class="foot"><span class="price">$29.95</span><a class="add" href="#">Add +</a></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Specials board -->
+  <section class="specials">
+    <div>
+      <h3>This week's specials</h3>
+      <ul class="list">
+        <li>Squarebody Tee · any color<b>$24.95</b></li>
+        <li>Sticker pack of 6<b>FREE w/ $50</b></li>
+        <li>18×24 print + frame combo<b>$64.00</b></li>
+        <li>New member sign-up<b>10% OFF</b></li>
+      </ul>
+    </div>
+    <div>
+      <svg viewBox="0 0 400 400">
+        <circle cx="200" cy="200" r="170" fill="#f2b93b"/>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#1a1613" stroke-width="4" stroke-dasharray="6 8"/>
+        <text x="200" y="160" font-family="Lobster" font-size="46" text-anchor="middle" fill="#1a1613">Specials</text>
+        <text x="200" y="210" font-family="Bungee Shade" font-size="54" text-anchor="middle" fill="#d4352c">LIMITED</text>
+        <text x="200" y="250" font-family="Staatliches" font-size="16" text-anchor="middle" fill="#1a1613" letter-spacing="8">THIS WEEK ONLY</text>
+      </svg>
+    </div>
+  </section>
+
+</div>
+
+<div class="checker"></div>
+
+<footer>
+  <div class="inner">
+    <div>
+      <div class="logo">C10<span>·</span>Gear</div>
+      <div style="font-family:Staatliches; letter-spacing:.3em; font-size:13px; margin-bottom:8px">— SQUAREBODY DRIVE-IN —</div>
+      <p style="font-size:14px; opacity:.85; max-width:34ch; margin:0">Apparel, prints &amp; goods for the Chevy C10 faithful. Curb service since 2019. Not affiliated with General Motors.</p>
+    </div>
+    <div>
+      <h5>Menu</h5>
+      <a href="#">All Designs</a>
+      <a href="#">Tees</a>
+      <a href="#">Hoodies</a>
+      <a href="#">Hats</a>
+      <a href="#">Prints</a>
+    </div>
+    <div>
+      <h5>By Year</h5>
+      <a href="#">1967 – 1972</a>
+      <a href="#">1973 – 1987</a>
+      <a href="#">Stepside</a>
+      <a href="#">Longbed</a>
+    </div>
+    <div>
+      <h5>Drive-In</h5>
+      <a href="#">About</a>
+      <a href="#">Commissions</a>
+      <a href="#">Shipping</a>
+      <a href="#">Returns</a>
+    </div>
+  </div>
+  <div class="bottom">
+    <span>© 2026 C10 Gear Co.</span>
+    <span>★ Curb service · Open late ★</span>
+  </div>
+</footer>
+
+</body>
+</html>
